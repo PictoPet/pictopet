@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:light-dark(#f3f6ff,#12142a);--ink:light-dark(#1d2040,#eef0ff);--card:light-dark(#ffffff,#1e2246);--line:light-dark(#dfe4f5,#33386a);--soft:light-dark(#5a5f86,#b6bae0);--m:#ffb703;--t:#2ec4b6;--n:#6c63ff;--ok:#2fbf71;--star:#ffc93c;--sec:var(--m);--secink:#1d2040;--thbg:#D9F2E2}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
