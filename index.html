@@ -331,6 +331,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .row :is(svg,img){width:40px;height:40px;flex:none}
 .row .nm{flex:1;font-weight:800;min-width:110px}
+.row .mv{display:flex;flex-direction:column;gap:2px;flex:none}.row .mv button{border:2px solid var(--line);background:var(--card);border-radius:8px;width:34px;height:24px;font-size:12px;line-height:1;padding:0;color:var(--ink)}.row .mv button:disabled{opacity:.3}
 .row .nm small{display:block;color:var(--soft);font-size:13px}
 .sw{border:0;width:58px;height:34px;border-radius:999px;background:var(--line);position:relative;flex:none}
 .sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
@@ -1003,7 +1004,7 @@ const DL=['D','L','M','M','J','V','S'],ORD=[1,2,3,4,5,6,0];
 const TYPES={vac:{i:'vacaciones',t:'Vacaciones',l:'Estoy de vacaciones, me quedo en casa'},casa:{i:'casa',t:'Casa',l:'Hoy no hay colegio, me quedo en casa'},col:{i:'colegio',t:'Colegio',l:'Hoy voy al colegio'}};
 const PCOL=['#F48FB1','#4DD0E1','#B39DDB','#FFD54F','#A5D6A7'];
 const DEST={terapia:{t:'Terapia',i:'terapia'},colegio:{t:'Colegio',i:'colegio',sc:1},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'}};
-const ITEMS={agua:'Botella de agua',colacion:'Colación',estuche:'Estuche',cuaderno:'Cuaderno',libreta:'Libreta de comunicaciones',dibujar:'Cuaderno de dibujo',chaqueta:'Chaqueta',audifonos:'Audífonos',juguete:'Peluche',panuelos:'Pañuelos'};
+const ITEMS={tablet:'Tablet',agua:'Botella de agua',colacion:'Colación',estuche:'Estuche',cuaderno:'Cuaderno',libreta:'Libreta de comunicaciones',dibujar:'Cuaderno de dibujo',chaqueta:'Chaqueta',audifonos:'Audífonos',juguete:'Peluche',panuelos:'Pañuelos'};
 const ITI={dibujar:'dibujar'};
 const PDEF={terapia:['agua','colacion','panuelos'],colegio:['estuche','cuaderno','libreta','colacion','agua'],paseo:[],compras:[],medico:[],visita:[]};
 const STG=[0,5,30,80,160],SN=['Apagado','Versión 1.0','Versión 2.0','Versión 3.0','Versión Súper'];
@@ -1034,7 +1035,8 @@ const mon=()=>S.theme==='auto'?new Date().getMonth():+S.theme;
 const expected=w=>S.mode==='vac'?'vac':(w===0||w===6)?'casa':'col';
 const fits=d=>!(S.mode==='vac'&&d.sc)&&!(S.mode==='col'&&d.va);
 const isCx=(id,k)=>(S.cancel[k||today]||[]).includes(id);
-const forDay=(w,k)=>DEF.filter(d=>fits(d)&&S.items[d.id].on&&S.items[d.id].days.includes(w)&&!(k&&isCx(d.id,k)));
+const ODEF=()=>{const o=S.ord||[];return DEF.slice().sort((a,b)=>{const x=o.indexOf(a.id),y=o.indexOf(b.id);return (x<0?999+DEF.indexOf(a):x)-(y<0?999+DEF.indexOf(b):y)})};
+const forDay=(w,k)=>ODEF().filter(d=>fits(d)&&S.items[d.id].on&&S.items[d.id].days.includes(w)&&!(k&&isCx(d.id,k)));
 const done=()=>S.log[today]||[];
 let VOICES=[];
 const loadVoices=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if($('ovSet').classList.contains('on'))drawVoice()}}catch(e){}
@@ -1499,11 +1501,13 @@ function drawSet(){
   const tm=new Date();tm.setDate(tm.getDate()+1);
   $('citaset').innerHTML=[[today,new Date(),'Hoy'],[dk(tm),tm,'Mañana']].map(([k,d,l])=>{const its=forDay(d.getDay()).filter(x=>x.hr);return `<div class="pkd">${l} · ${DN[d.getDay()]}</div>`+(its.length?its.map(x=>{const cx=isCx(x.id,k);return `<div class="row">${svg(x.i,'')}<span class="nm">${esc(x.t)}<small>A las ${x.hr}</small></span><span class="seg"><button data-ck="${k}" data-ci="${x.id}" data-cv="1" aria-pressed="${!cx}">Va</button><button data-ck="${k}" data-ci="${x.id}" data-cv="0" aria-pressed="${cx}">No va</button></span></div>`}).join(''):'<p class="hint2">No hay citas.</p>')}).join('');
   $('packset').innerHTML=Object.keys(DEST).map(d=>`<div class="pkd">${svg(DEST[d].i,'')}${DEST[d].t}</div><div class="pk">${Object.keys(ITEMS).map(it=>`<button data-pd="${d}" data-pi="${it}" aria-pressed="${S.pack[d].includes(it)}">${svg(itI(it),'')}${ITEMS[it]}</button>`).join('')}</div>`).join('');
-  $('list').innerHTML=Object.keys(SEC).map(k=>`<h3>${SEC[k].n}</h3>`+DEF.filter(d=>d.s===k).map(d=>{const c=S.items[d.id],note=d.sc?'Solo en período de clases':d.va?'Solo en vacaciones':d.hr?'A las '+d.hr:d.med?'Remedio':'';return `<div class="row">${svg(d.i,'')}<span class="nm">${esc(d.t)}${note?`<small>${note}</small>`:''}</span><span class="chips">${ORD.map(w=>`<button class="chip" data-id="${d.id}" data-w="${w}" aria-pressed="${c.days.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('')}</span><button class="sw" data-on="${d.id}" aria-pressed="${c.on}" aria-label="Mostrar ${esc(d.t)}"></button></div>`}).join('')).join('');
+  $('list').innerHTML=Object.keys(SEC).map(k=>`<h3>${SEC[k].n}</h3>`+ODEF().filter(d=>d.s===k).map((d,ix,arr)=>{const c=S.items[d.id],note=d.sc?'Solo en período de clases':d.va?'Solo en vacaciones':d.hr?'A las '+d.hr:d.med?'Remedio':'';return `<div class="row"><span class="mv"><button data-up="${d.id}" ${ix===0?'disabled':''} aria-label="Subir ${esc(d.t)}">▲</button><button data-dn="${d.id}" ${ix===arr.length-1?'disabled':''} aria-label="Bajar ${esc(d.t)}">▼</button></span>${svg(d.i,'')}<span class="nm">${esc(d.t)}${note?`<small>${note}</small>`:''}</span><span class="chips">${ORD.map(w=>`<button class="chip" data-id="${d.id}" data-w="${w}" aria-pressed="${c.days.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('')}</span><button class="sw" data-on="${d.id}" aria-pressed="${c.on}" aria-label="Mostrar ${esc(d.t)}"></button></div>`}).join('')).join('');
 }
 function openSet(){drawSet();drawVoice();$('ovSet').classList.add('on')}
 $('list').addEventListener('click',e=>{
   const c=e.target.closest('.chip'),s=e.target.closest('.sw');
+  const mv=e.target.closest('[data-up],[data-dn]');
+  if(mv){const id=mv.dataset.up||mv.dataset.dn,up=!!mv.dataset.up,o=ODEF().map(x=>x.id),d=DEF.find(x=>x.id===id),same=o.filter(x=>DEF.find(y=>y.id===x).s===d.s),j=same.indexOf(id),t=same[up?j-1:j+1];if(!t)return;const a=o.indexOf(id),b=o.indexOf(t);o[a]=t;o[b]=id;S.ord=o;save();drawSet();render();return}
   if(c){const it=S.items[c.dataset.id],w=+c.dataset.w,i=it.days.indexOf(w);i>-1?it.days.splice(i,1):it.days.push(w)}
   else if(s){const it=S.items[s.dataset.on];it.on=!it.on}
   else return;
