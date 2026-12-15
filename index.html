@@ -1329,6 +1329,8 @@ function place(){
   if(WIDE.matches){m.prepend(hero2);m.append(dcol);dcol.append(td,pg,$('tabs'),$('grid'));top.append(hst);hero2.style.display='';document.querySelector('.h2c').style.display=''}
   else{hw.append(td,pg);m.append($('tabs'),$('grid'));hero2.remove();dcol.remove();hst.remove();document.querySelector('.h2c').style.display='none'}
 }
+const POSE={sol:'k_sleepy',cama:'p_cleaning',bano:'p_cleaning',dientes:'p_cleaning',dientes2:'p_cleaning',pelo:'p_cleaning',manos:'p_cleaning',juguetes:'p_cleaning',ropa:'p_ready',zapatos:'p_ready',mochila:'p_ready',colegio:'p_ready',pijama:'k_sleepy',desayuno:'p_charging',almuerzo:'p_charging',cena:'p_charging',remedio:'p_charging',libro:'p_thinking',tarea:'p_thinking',numeros:'p_thinking',terapia:'p_wave',difer:'p_wave',tablet:'p_playing',dibujar:'p_playing',dormir:'p_sleeping'};
+const actPose=id=>{const d=DEF.find(x=>x.id===id);return (d&&POSE[d.i])||'k_happy'};
 const momNow=()=>{const h=new Date().getHours();return h<12?'m':h<18?'t':'n'};
 let momLast=momNow();
 const momTag=()=>{const k=momNow();return `<span class="mom mom-${k}">${svg(SEC[k].i,'')}<span>Es de ${SEC[k].n.toLowerCase()}</span></span>`};
@@ -1339,7 +1341,7 @@ function heroDraw(){
   const pend=cards.filter(c=>!c.classList.contains('ok')&&!c.classList.contains('cx'));
   const cur=pend[0],nx=pend[1];cards.forEach(c=>{if(c.classList.contains('now')!==(c===cur))c.classList.toggle('now',c===cur)});const sec=document.querySelector('#tabs .tab[aria-pressed=true]');const sn=sec?sec.textContent.replace(/\d+ de \d+/,'').trim().toLowerCase():'rutina';
   if(cur){const ic=cur.querySelector('svg,img');
-    hero2.innerHTML=momTag()+`<span class="kbp"><img src="${KI('p_present')}" alt=""><span class="scr">${ic?ic.outerHTML:''}</span></span><span class="lab">AHORA</span><p class="now"><b>${esc(cur.querySelector('span').textContent)}</b></p><span class="nx">${nx?'Después: '+esc(nx.querySelector('span').textContent.toLowerCase()):'Es lo último de la '+esc(sn)}</span><button class="ok2" id="hok">¡Listo!</button>`;
+    hero2.innerHTML=momTag()+`<span class="kbp"><img src="${KI(actPose(cur.dataset.id))}" alt="Kirbu: ${esc(cur.querySelector('span').textContent)}"></span><span class="lab">AHORA</span><p class="now"><b>${esc(cur.querySelector('span').textContent)}</b></p><span class="nx">${nx?'Después: '+esc(nx.querySelector('span').textContent.toLowerCase()):'Es lo último de la '+esc(sn)}</span><button class="ok2" id="hok">¡Listo!</button>`;
     $('hok').onclick=()=>cur.click();}
   else hero2.innerHTML=momTag()+`<span class="kbp"><img src="${KI(cards.length?'p_celebrate':'k_happy')}" alt=""></span><span class="lab">${cards.length?'¡MUY BIEN!':'NADA POR AHORA'}</span><p class="now"><b>${cards.length?'¡Terminaste la '+esc(sn)+'!':'Descansa un ratito'}</b></p>`;
 }
