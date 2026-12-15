@@ -541,6 +541,10 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
   .hero2{display:flex;grid-row:1/span 9;position:sticky;top:16px;flex-direction:column;align-items:center;gap:10px;text-align:center;background-color:#5A1A6E!important;background-image:radial-gradient(#6E2A84 1.6px,transparent 1.8px);background-size:11px 11px;border:4px solid var(--ol);border-radius:36px;padding:24px;color:#fff}
   .hero2 .mom{display:inline-flex;align-items:center;gap:10px;padding:6px 20px 6px 8px;border:4px solid #1B1420;border-radius:999px;font:800 24px/1 'Baloo 2',Nunito,sans-serif;box-shadow:0 5px 0 #1B1420;color:#1B1420}
   .hero2 .mom svg{width:44px;height:44px;flex:none}
+  .dcol .tabs{display:none!important}
+  .hero2 .mom{cursor:pointer;min-height:60px}
+  .hero2 .mom i{font-style:normal;font-size:30px;line-height:1;margin-left:2px;opacity:.7}
+  .hero2 .mom.away{border-style:dashed}
   .hero2 .mom-m{background:#FFE08A}.hero2 .mom-t{background:#FFB98A}.hero2 .mom-n{background:#2B2F6B;color:#fff}
   .hero2 .kbp{width:250px}
   .hero2 .lab{font-weight:900;font-size:16px;letter-spacing:1px;color:#7FD6C9}
@@ -1334,18 +1338,19 @@ const POSE={sol:'k_sleepy',cama:'p_cleaning',bano:'p_cleaning',dientes:'p_cleani
 const actPose=id=>{const d=DEF.find(x=>x.id===id);return (d&&POSE[d.i])||'k_happy'};
 const momNow=()=>{const h=new Date().getHours();return h<12?'m':h<18?'t':'n'};
 let momLast=momNow();
-const momTag=()=>{const k=momNow();return `<span class="mom mom-${k}">${svg(SEC[k].i,'')}<span>Es de ${SEC[k].n.toLowerCase()}</span></span>`};
+const momTag=()=>{const k=sec,live=k===momNow();return `<button class="mom mom-${k}${live?'':' away'}" id="momb" aria-label="Cambiar entre mañana, tarde y noche">${svg(SEC[k].i,'')}<span>${live?'Es de '+SEC[k].n.toLowerCase():'Viendo la '+SEC[k].n.toLowerCase()}</span><i aria-hidden="true">›</i></button>`};
 setInterval(()=>{const k=momNow();if(k!==momLast){momLast=k;sec=k;render()}heroDraw()},60000);
 function heroDraw(){
   const st=`${svg('estrella','')}<span>${S&&S.pet?S.pet.tok:0}</span>`;hst.innerHTML=st;$('hstar2').innerHTML=st;
   const cards=[...document.querySelectorAll('#grid .card')];
   const pend=cards.filter(c=>!c.classList.contains('ok')&&!c.classList.contains('cx'));
-  const cur=pend[0],nx=pend[1];cards.forEach(c=>{if(c.classList.contains('now')!==(c===cur))c.classList.toggle('now',c===cur)});const sec=document.querySelector('#tabs .tab[aria-pressed=true]');const sn=sec?sec.textContent.replace(/\d+ de \d+/,'').trim().toLowerCase():'rutina';
+  const cur=pend[0],nx=pend[1];cards.forEach(c=>{if(c.classList.contains('now')!==(c===cur))c.classList.toggle('now',c===cur)});const secB=document.querySelector('#tabs .tab[aria-pressed=true]');const sn=secB?secB.textContent.replace(/\d+ de \d+/,'').trim().toLowerCase():'rutina';
   if(cur){const ic=cur.querySelector('svg,img');
-    hero2.innerHTML=momTag()+`<span class="kbp"><img src="${KI(actPose(cur.dataset.id))}" alt="Kirbu: ${esc(cur.querySelector('span').textContent)}"></span><span class="lab">AHORA</span><p class="now"><b>${esc(cur.querySelector('span').textContent)}</b></p><span class="nx">${nx?'Después: '+esc(nx.querySelector('span').textContent.toLowerCase()):'Es lo último de la '+esc(sn)}</span><button class="ok2" id="hok">¡Listo!</button>`;
+    hero2.innerHTML=momTag()+`<span class="kbp"><img src="${KI(actPose(cur.dataset.id))}" alt="Kirbu: ${esc(cur.querySelector('span').textContent)}"></span><span class="lab">${sec===momNow()?'AHORA':'PRIMERO EN LA '+SEC[sec].n.toUpperCase()}</span><p class="now"><b>${esc(cur.querySelector('span').textContent)}</b></p><span class="nx">${nx?'Después: '+esc(nx.querySelector('span').textContent.toLowerCase()):'Es lo último de la '+esc(sn)}</span><button class="ok2" id="hok">¡Listo!</button>`;
     $('hok').onclick=()=>cur.click();}
   else hero2.innerHTML=momTag()+`<span class="kbp"><img src="${KI(cards.length?'p_celebrate':'k_happy')}" alt=""></span><span class="lab">${cards.length?'¡MUY BIEN!':'NADA POR AHORA'}</span><p class="now"><b>${cards.length?'¡Terminaste la '+esc(sn)+'!':'Descansa un ratito'}</b></p>`;
 }
+hero2.addEventListener('click',e=>{if(!e.target.closest('#momb'))return;const o=['m','t','n'];sec=o[(o.indexOf(sec)+1)%3];say(SEC[sec].n);render();heroDraw()});
 place();WIDE.addEventListener('change',()=>{place();heroDraw()});
 new MutationObserver(heroDraw).observe($('grid'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 new MutationObserver(heroDraw).observe($('tok'),{childList:true,subtree:true});
