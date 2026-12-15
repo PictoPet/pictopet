@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f6ff,#12142a);--ink:light-dark(#1d2040,#eef0ff);--card:light-dark(#ffffff,#1e2246);--line:light-dark(#dfe4f5,#33386a);--soft:light-dark(#5a5f86,#b6bae0);--m:#ffb703;--t:#2ec4b6;--n:#6c63ff;--ok:#2fbf71;--star:#ffc93c;--sec:var(--m);--secink:#1d2040;--thbg:#D9F2E2}
+:root{color-scheme:light;--bg:light-dark(#f3f6ff,#12142a);--ink:light-dark(#1d2040,#eef0ff);--card:light-dark(#ffffff,#1e2246);--line:light-dark(#dfe4f5,#33386a);--soft:light-dark(#5a5f86,#b6bae0);--m:#ffb703;--t:#2ec4b6;--n:#6c63ff;--ok:#2fbf71;--star:#ffc93c;--sec:var(--m);--secink:#1d2040;--thbg:#D9F2E2}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -133,7 +133,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .salir small{display:block;font-size:16px;font-weight:800;color:var(--soft)}
 </style>
 <main class="wrap">
-  <button class="salir" id="salir"><span id="salpic"></span><span><b>Voy a salir</b><small id="salsub">Prepararme paso a paso</small></span></button>
+  <button class="salir" id="salir"><span id="salpic"></span><span class="salic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6q2-3 4 0"/><rect x="5" y="6" width="14" height="15" rx="4"/><path d="M9 14h6"/></svg></span><span><b>Voy a salir</b><small id="salsub">Prepararme paso a paso</small></span></button>
   <nav class="tabs" id="tabs"></nav>
   <section class="grid" id="grid" aria-live="polite"></section>
 </main>
@@ -708,7 +708,9 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .dcol .salir{display:flex!important;justify-content:center;margin:4px 0 0;background:#E85281!important;border:4px solid #1B1420!important;box-shadow:0 5px 0 #1B1420!important;border-radius:26px;min-height:70px;color:#1B1420}
   .dcol .salir :is(small,.sub,p){display:none}
   .dcol .salir b{font:800 26px 'Baloo 2',Nunito,sans-serif}
-  .dcol .salir svg,.dcol .salir img{width:40px;height:40px}
+  .dcol .salir #salpic{display:none}
+  .dcol .salir .salic{display:block}.dcol .salir .salic svg{width:34px;height:34px}
+  .dcol .salir{gap:12px;align-items:center}
   /* Cuidar a Kirbu */
   body[data-view=kirbu] .petbox .stage{position:relative;background-color:#3A3D3F!important}
   .kver{position:absolute;left:20px;top:20px;background:#7FD6C9;border:3px solid #1B1420;border-radius:999px;padding:6px 16px;font-weight:900;font-size:16px;color:#1B1420}
@@ -755,6 +757,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .obot{margin-top:auto;border:4px solid #1B1420;border-radius:999px;background:#5C5F61;color:#FFF4EA;text-align:center;padding:18px;font:800 24px 'Baloo 2',Nunito,sans-serif}
   .obot.go{background:#7FD6C9;color:#1B1420;box-shadow:0 5px 0 #1B1420;cursor:pointer}
 }
+.salic{display:none}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .oprog,.oback,.olisten,.obot:not(.go){}
 @media (max-width:759px){.oback,.olisten,.oprog{display:none}.obot:not(.go){display:none}.obot.go{display:block;width:100%;margin-top:12px;border:0;background:var(--ok);color:#fff;font-weight:900;font-size:22px;border-radius:999px;padding:14px}.ostep{display:none}}
