@@ -79,11 +79,11 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .prog .n{font:900 21px Nunito,sans-serif;white-space:nowrap}
 </style>
 <nav class="rail" id="rail" aria-label="Menú">
-  <span class="logo">Picto<i>Pet</i></span>
+  <button class="logo" id="rlogo" aria-label="Cambiar de niño">Picto<i>Pet</i></button>
   <button data-v="dia" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Mi día</span></button>
   <button class="rsal" id="rsal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6q2-3 4 0"/><rect x="5" y="6" width="14" height="15" rx="4"/><path d="M9 14h6"/></svg><span>Salir</span></button>
   <button data-v="kirbu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L7 2M15 6l2-4"/><rect x="3" y="6" width="18" height="14" rx="4"/><rect x="7" y="9" width="10" height="8" rx="2"/></svg><span>Kirbu</span></button>
-  <button class="rpad" id="rpad" data-v="padres" aria-label="Padres: mantener presionado"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Padres</span></button>
+  <button class="rpad" id="rpad" data-v="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Padres</span></button>
 </nav>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="thm"><div class="wrap"><span class="lab" id="thlab"></span><span class="cd" id="thcd"></span><div class="deco" id="throw"></div></div></div>
@@ -232,7 +232,19 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .tip{background:color-mix(in srgb,var(--star) 22%,var(--card));border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
 </style>
 <section class="plan wrap" aria-label="Plan para adultos">
-  <div class="vhead"><h2>Zona de padres</h2><button class="big" id="rset">Ajustes</button></div>
+  <div class="vhead"><h2>Zona de padres</h2><div class="pchips" id="pchips"></div></div>
+  <div class="gate" id="gate"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b>Solo para adultos</b><p id="gq"></p><div class="gans" id="gans"></div><p class="gbad" id="gbad" hidden>Esa no es. Inténtalo de nuevo.</p></div>
+  <div class="pdash" id="pdash" hidden>
+    <div class="pcol">
+      <div class="pcard"><b class="pt">Esta semana</b><div class="pstats" id="pstats"></div></div>
+      <div class="pcard"><b class="pt">Rutinas de la semana</b><div id="pbars"></div></div>
+    </div>
+    <div class="pcol">
+      <div class="pcard"><b class="pt">Kirbu se va a dormir a las</b><div class="pbed"><button id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button id="bedp" aria-label="Más tarde">+</button></div><small>Kirbu avisa antes de dormir y duerme hasta las 7:00.</small></div>
+      <button class="pedit" id="rset">Editar rutinas y pictogramas</button>
+      <button class="pedit pout" id="pout">Salir de la zona de padres</button>
+    </div>
+  </div>
   <details>
     <summary>Para adultos: plan de lectura (mañana)</summary>
     <div class="pb">
@@ -573,7 +585,67 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
   body[data-view=kirbu] .petbox>*,body[data-view=kirbu] .petbox .stage{grid-column:1;grid-row:auto}
   body[data-view=kirbu] .petbox .stage{min-height:380px}
 }
+
+/* bienvenida y perfiles */
+.wel{background-color:#5A1A6E;background-image:radial-gradient(#6A2A80 1.6px,transparent 1.8px);background-size:12px 12px;padding:24px;z-index:20}
+.welin{display:flex;align-items:center;gap:48px;max-width:1100px;width:100%;color:#fff;flex-wrap:wrap;justify-content:center}
+.wl{display:flex;flex-direction:column;align-items:center;gap:16px;flex:0 1 380px}
+.wlogo{font:800 60px/1 'Baloo 2',Nunito,sans-serif}.wlogo i{font-style:normal;color:#7FD6C9}
+.wl img{width:min(320px,60vw);height:auto}
+.wr{flex:1 1 420px;display:flex;flex-direction:column;gap:16px}
+.wr h1{font:800 clamp(34px,5vw,52px)/1.05 'Baloo 2',Nunito,sans-serif;margin:0}
+.wr>p{margin:0;font-size:22px;font-weight:800;color:#F4D8C2}
+.profs{display:flex;flex-wrap:wrap;gap:28px;margin-top:10px}
+.prof{border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:900;font-size:22px;padding:0}
+.prof i{width:132px;height:132px;border-radius:50%;border:5px solid #1B1420;display:grid;place-items:center;font:800 56px/1 'Baloo 2',Nunito,sans-serif;font-style:normal;color:#1B1420}
+.prof.add i{border:5px dashed #F4D8C2;color:#fff}
+.prof.on i{outline:5px solid #7FD6C9;outline-offset:4px}
+.addp{display:flex;gap:10px;flex-wrap:wrap}.addp input{font:inherit;font-size:20px;padding:12px 16px;border-radius:16px;border:3px solid #1B1420;flex:1;min-width:200px}
+.wadult{align-self:flex-start;margin-top:20px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:2px solid #F4D8C2;color:#fff;border-radius:999px;padding:12px 22px;font-weight:900;font-size:18px;min-height:56px}
+.wadult svg{width:24px;height:24px}
+/* zona de padres */
+.pchips{display:flex;gap:10px;flex-wrap:wrap}
+.pchips button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 20px;font-weight:900;font-size:17px;min-height:48px}
+.pchips button[aria-pressed=true]{background:#1B1420;color:#fff;border-color:#1B1420}
+.gate{max-width:520px;margin:40px auto;background:var(--card);border:3px solid var(--ol);border-radius:32px;padding:32px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.gate svg{width:68px;height:68px}.gate b{font-size:26px}.gate p{margin:0;font-size:19px;color:var(--soft)}
+.gans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.gans button{min-height:72px;border-radius:20px;border:3px solid var(--line);background:var(--card);font-weight:900;font-size:28px}
+.gate .gbad{color:#B53864;font-weight:800}
+.pdash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin:22px 0}
+.pdash[hidden]{display:none}
+.pcol{display:flex;flex-direction:column;gap:22px}
+.pcard{background:var(--card);border:3px solid var(--ol);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.pcard .pt{font-size:19px}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pstats div{display:flex;flex-direction:column}.pstats strong{font:800 38px/1 'Baloo 2',Nunito,sans-serif}.pstats span{font-size:15px;color:var(--soft);font-weight:800}
+.pbar{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:12px;align-items:center;font-weight:800;margin-top:8px}
+.pbar i{height:14px;border-radius:99px;background:var(--line);overflow:hidden;display:block}.pbar i b{display:block;height:100%;background:#5A1A6E;border-radius:99px}
+.pbar em{font-style:normal;text-align:right;color:var(--soft)}
+.pbed{display:flex;align-items:center;justify-content:space-between}
+.pbed button{width:60px;height:60px;border-radius:50%;border:3px solid var(--line);background:var(--card);font-size:28px;font-weight:900}
+.pbed strong{font:800 44px 'Baloo 2',Nunito,sans-serif}
+.pcard small{color:var(--soft);font-weight:800;font-size:15px}
+.pedit{background:#5A1A6E;color:#fff;border:0;border-radius:20px;padding:18px;font-weight:900;font-size:20px;min-height:64px}
+.pedit.pout{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+body[data-view=padres]:not(.padok) .plan details{display:none}
+body.padok .gate{display:none}
+body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
+.rail .logo{display:block;width:auto;min-height:0;border:0;background:none;color:inherit;padding:4px;white-space:nowrap;font:900 22px/1 Nunito,sans-serif}
+.addp[hidden]{display:none}
 </style>
+<div class="ov wel" id="ovWel" role="dialog" aria-label="Bienvenida">
+  <div class="welin">
+    <div class="wl"><span class="wlogo">Picto<i>Pet</i></span><img src="kirbu/p_wave.webp" alt="Kirbu saludando"></div>
+    <div class="wr">
+      <h1>¿Quién va a jugar hoy?</h1>
+      <p>Toca tu foto. Kirbu te está esperando.</p>
+      <div class="profs" id="profs"></div>
+      <form class="addp" id="addp" hidden><input id="addn" maxlength="20" placeholder="Nombre del niño o niña" aria-label="Nombre"><button class="big" type="submit">Guardar</button><button class="btn2" type="button" id="addx">Cancelar</button></form>
+      <button class="wadult" id="wadult"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Soy adulto · Zona de padres</button>
+    </div>
+  </div>
+</div>
 <div class="ov" id="ovKid"><div class="party"><h2>¿Cómo te llamas?</h2><p>Escribe el nombre que aparecerá en PictoPet.</p><input id="kin" maxlength="20" aria-label="Nombre"><div class="tacts" style="margin-top:14px"><button class="big" id="kok">Guardar</button><button class="btn2" id="kx">Cancelar</button></div></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Deshacer</button></div>
 <button class="pill" id="pill"><span id="ppic"></span><span id="ptxt"></span></button>
@@ -816,18 +888,22 @@ const ITI={dibujar:'dibujar'};
 const PDEF={terapia:['agua','colacion','panuelos'],colegio:['estuche','cuaderno','libreta','colacion','agua'],paseo:[],compras:[],medico:[],visita:[]};
 const STG=[0,5,30,80,160],SN=['Apagado','Versión 1.0','Versión 2.0','Versión 3.0','Versión Súper'];
 
-const KEY='rutina-rafaela-v1';
+const PKEY='pictopet-perfiles-v1';let PR=null;try{PR=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
+if(!PR||!Array.isArray(PR.list)||!PR.list.length){let nm='Rafaela';try{const o=JSON.parse(localStorage.getItem('rutina-rafaela-v1'));if(o&&o.name)nm=o.name}catch(e){}PR={list:[{id:'p1',name:nm,k:'rutina-rafaela-v1'}],cur:'p1'}}
+const PCUR=PR.list.find(p=>p.id===PR.cur)||PR.list[0];
+const savePR=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};savePR();
+const KEY=PCUR.k;
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||typeof S!=='object')S={};
-S.name=S.name||'Rafaela';if(S.sound===undefined)S.sound=true;S.items=S.items||{};S.log=S.log||{};S.mode=S.mode||'vac';
+S.name=S.name||PCUR.name;if(S.sound===undefined)S.sound=true;S.items=S.items||{};S.log=S.log||{};S.mode=S.mode||'vac';
 S.choice=S.choice||{};S.theme=S.theme||'auto';S.prize=S.prize||{name:'',goal:400};
 S.pet=S.pet||{name:'Kirbu',col:PCOL[0],xp:0,tok:0,h:60,a:60,l:60,day:null};
 if(S.pet.name==='Pompón')S.pet.name='Kirbu';
 S.pack=S.pack||{};S.out=S.out||{};S.cancel=S.cancel||{};
 Object.keys(PDEF).forEach(k=>{if(!S.pack[k])S.pack[k]=PDEF[k].slice()});
 DEF.forEach(d=>{if(!S.items[d.id])S.items[d.id]={on:true,days:(d.days||ALL).slice()}});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(PCUR.name!==S.name){PCUR.name=S.name;savePR()}};
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -885,7 +961,7 @@ function petInner(eat,blink){
   s+=hatSVG(hat,100,top+8,1);
   return s;
 }
-const sleeping=()=>{const h=new Date().getHours();return h>=21||h<7};
+const sleeping=()=>{const h=new Date().getHours();return h>=(S.bed||21)||h<7};
 /* Kirbu */
 const KI=n=>'kirbu/'+n+'.webp';
 ['k_happy','k_blink','k_talkopen','k_talkclosed','p_sleeping','p_lowbat','p_wave','p_charging','p_playing','p_cleaning','p_celebrate','p_present','p_ready','p_almost','p_thinking'].forEach(n=>{const im=new Image();im.src=KI(n)});
@@ -1195,12 +1271,38 @@ if(location.hash==='#kirbu'){b2=document.querySelector('#rail [data-v=kirbu]');d
 $('rsal').addEventListener('click',openOut);
 $('mini').addEventListener('click',()=>{if(getComputedStyle($('rail')).display!=='none'){b2=document.querySelector('#rail [data-v=kirbu]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('kirbu')}});
 $('rset').addEventListener('click',openSet);
-{const rp=$('rpad');let rt=null;
-const go=()=>{document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=rp;setView('padres')};
-rp.addEventListener('pointerdown',e=>{e.preventDefault();rp.classList.add('hold');rt=setTimeout(()=>{rp.classList.remove('hold');go()},1500)});
-['pointerup','pointerleave','pointercancel'].forEach(t=>rp.addEventListener(t,()=>{if(rt&&rp.classList.contains('hold'))say('Mantén presionado para entrar.');clearTimeout(rt);rp.classList.remove('hold')}));
-rp.addEventListener('contextmenu',e=>e.preventDefault());
-rp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});}
+
+/* zona de padres */
+let gA=0;
+function drawGate(){const x=3+Math.floor(Math.random()*6),y=3+Math.floor(Math.random()*6);gA=x*y;const nm=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];$('gq').textContent='Para entrar, responde: ¿cuánto es '+nm[x]+' por '+nm[y]+'?';const o=[gA,gA+x,gA-y].sort(()=>Math.random()-.5);$('gans').innerHTML=o.map(n=>`<button data-n="${n}">${n}</button>`).join('');$('gbad').hidden=true}
+function drawDash(){
+  $('pchips').innerHTML=PR.list.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===PCUR.id}">${esc(p.name)}</button>`).join('');
+  const now=new Date();let full=0,got=0;const sx={m:[0,0],t:[0,0],n:[0,0]};
+  for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=dk(d),l=forDay(d.getDay(),k),dn=S.log[k]||[];got+=dn.length;if(l.length&&l.every(x=>dn.includes(x.id)))full++;l.forEach(x=>{if(sx[x.s]){sx[x.s][1]++;if(dn.includes(x.id))sx[x.s][0]++}})}
+  $('pstats').innerHTML=`<div><strong>${got}</strong><span>logros</span></div><div><strong>${full}</strong><span>días completos</span></div><div><strong>${S.pet.xp}</strong><span>cuidados a ${esc(S.pet.name)}</span></div>`;
+  $('pbars').innerHTML=Object.keys(SEC).map(k=>{const v=sx[k][1]?Math.round(sx[k][0]/sx[k][1]*100):0;return `<div class="pbar"><span>${SEC[k].n}</span><i><b style="width:${v}%"></b></i><em>${v}%</em></div>`}).join('');
+  $('bedv').textContent=(S.bed||21)+':00';
+}
+function openPadres(){document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=$('rpad');document.body.classList.remove('padok');$('pdash').hidden=true;setView('padres');drawGate();drawDash()}
+$('rpad').addEventListener('click',openPadres);
+$('gans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.n===gA){document.body.classList.add('padok');$('pdash').hidden=false;drawDash()}else{$('gbad').hidden=false;drawGate();$('gbad').hidden=false}});
+$('bedm').addEventListener('click',()=>{S.bed=Math.max(19,(S.bed||21)-1);save();drawDash();renderPet()});
+$('bedp').addEventListener('click',()=>{S.bed=Math.min(22,(S.bed||21)+1);save();drawDash();renderPet()});
+$('pout').addEventListener('click',()=>{document.body.classList.remove('padok');b2=document.querySelector('#rail [data-v=dia]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('dia')});
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)pickProf(b.dataset.p)});
+/* bienvenida y perfiles */
+const PC=['#E85281','#7FD6C9','#FFC93C','#A99BFF','#FF8A65'];
+function drawWel(){$('profs').innerHTML=PR.list.map((p,i)=>`<button class="prof${p.id===PCUR.id?' on':''}" data-p="${p.id}"><i style="background:${PC[i%PC.length]}">${esc(p.name.trim().charAt(0).toUpperCase()||'?')}</i>${esc(p.name)}</button>`).join('')+`<button class="prof add" id="padd"><i>+</i>Agregar</button>`}
+function showWel(){drawWel();$('addp').hidden=true;$('ovWel').classList.add('on')}
+function pickProf(id){try{sessionStorage.setItem('pp-wel','1')}catch(e){}if(id===PCUR.id){$('ovWel').classList.remove('on');say('¡Hola, '+S.name+'!');return}PR.cur=id;savePR();location.reload()}
+$('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='padd'){$('addp').hidden=false;$('addn').value='';$('addn').focus();return}pickProf(b.dataset.p)});
+$('addp').addEventListener('submit',e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return;const id='p'+Date.now();PR.list.push({id,name:n,k:'rutina-'+id+'-v1'});savePR();pickProf(id)});
+$('addx').addEventListener('click',()=>{$('addp').hidden=true});
+$('wadult').addEventListener('click',()=>{try{sessionStorage.setItem('pp-wel','1')}catch(e){}$('ovWel').classList.remove('on');if(getComputedStyle($('rail')).display!=='none')openPadres();else say('Mantén presionado el botón Adultos.')});
+$('rlogo').addEventListener('click',showWel);
+let welSeen=null;try{welSeen=sessionStorage.getItem('pp-wel')}catch(e){}
+if(!welSeen)showWel();
+
 
 /* pantallas del prototipo en iPad */
 const WIDE=matchMedia('(min-width:760px)');
