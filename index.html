@@ -344,7 +344,6 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 </style>
 <style>
 :root{--ol:light-dark(#2b2d42,#c9cbf5);--bg:light-dark(#f6f1ff,#16142b)}
-*{border-radius:0!important}
 body{font-family:Nunito,sans-serif;background-image:linear-gradient(light-dark(rgba(43,45,66,.05),rgba(255,255,255,.04)) 1px,transparent 1px),linear-gradient(90deg,light-dark(rgba(43,45,66,.05),rgba(255,255,255,.04)) 1px,transparent 1px);background-size:16px 16px}
 img.px{image-rendering:pixelated;image-rendering:crisp-edges;display:inline-block}
 h1,h2,h3,.card span,.tab,.big,.btn2,.prog .n,.pts b,.pts span,.cal b,.cal .num,.cal em,.cal .q,.dia,.opt,.ob,.salir b,.clock .mid b,.thm .lab,.cita,.modo,.care button,.prize p b,.adult,.toast,.pill,.tag,.mt,.tok,.d,.tinfo p,.plan summary{font-family:Nunito,sans-serif!important;font-weight:900!important}
@@ -467,6 +466,33 @@ header{border-bottom:4px solid var(--ol)}
 .kedit{border:3px solid currentColor;background:rgba(255,255,255,.35);width:44px;height:44px;padding:5px;flex:none;border-radius:12px}
 .kedit svg{width:100%;height:100%}
 #kin{font:900 24px Nunito,sans-serif;text-align:center;width:100%;padding:12px;border:4px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px;border-radius:12px}
+</style>
+<style id="kirbu-ipad">
+/* Diseño Kirbu: paleta, estilo cómic y diseño para iPad horizontal */
+:root{--bg:light-dark(#FFF4EA,#1B1420);--ink:light-dark(#1B1420,#FFF4EA);--card:light-dark(#ffffff,#2A1F33);--line:light-dark(#E6D6CC,#4A3A55);--soft:light-dark(#5C4E63,#D9C8D6);--ol:light-dark(#1B1420,#F4D8C2);--m:#FFC93C;--t:#7FD6C9;--n:#5A1A6E;--ok:#2FA89A;--star:#FFC93C;--pink:#E85281;--cream:#F4D8C2}
+body{background-color:var(--bg);background-image:radial-gradient(light-dark(rgba(232,82,129,.13),rgba(255,255,255,.06)) 1.4px,transparent 1.7px);background-size:14px 14px}
+header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8px);background-size:10px 10px;border-bottom:4px solid var(--ol)}
+.card,.tab,.today,.panel,.opt,.dia,.ob,.salir,.party,.tmr,.out,.set,.prize,.cal,.plan details,.big,.btn2,.adult,.care button,.cita{border-radius:24px}
+.card{border-radius:28px}.panel,.party,.tmr,.out,.set,.today{border-radius:32px}.big,.btn2,.adult,.toast,.pill{border-radius:999px}
+.bar,.gbar,.mt .tr,.bar b,.gbar b,.mt .tr b{border-radius:999px}
+.mini,.kedit,.edit{border-radius:50%}
+.salir{background:var(--pink);color:#1B1420;border-color:var(--ol)}.salir small{color:#3D2236}
+.petbox{background-image:radial-gradient(rgba(90,26,110,.14) 1.6px,transparent 1.8px);background-size:12px 12px}
+.big{background:var(--ok);color:#1B1420}
+.tab[aria-pressed=true]{background:var(--cream);border-color:var(--n);color:#1B1420}
+.card.ok{background:color-mix(in srgb,var(--t) 30%,var(--card))}
+@media (min-width:1000px) and (orientation:landscape){
+  body{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,34vw,440px);align-items:start}
+  body>*{grid-column:1}
+  body>.duo{grid-column:2;grid-row:1/span 8;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:16px 16px 24px;max-width:none;margin:0;border-left:4px solid var(--ol);background:var(--bg)}
+  body>.duo .panel{padding:16px}
+  body>.duo .stage button{width:min(260px,80%)}
+  body>.ov,body>.snow,body>.toast,body>.pill{grid-column:auto}
+  .wrap{max-width:none;width:100%;margin:0;padding:0 28px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+  .card .p{width:min(120px,80%)}
+  .top h1{font-size:40px}
+}
 </style>
 <div class="ov" id="ovKid"><div class="party"><h2>¿Cómo te llamas?</h2><p>Escribe el nombre que aparecerá en PictoPet.</p><input id="kin" maxlength="20" aria-label="Nombre"><div class="tacts" style="margin-top:14px"><button class="big" id="kok">Guardar</button><button class="btn2" id="kx">Cancelar</button></div></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Deshacer</button></div>
