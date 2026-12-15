@@ -400,8 +400,13 @@ header{border-bottom:4px solid var(--ol)}
 <style>
 .top h1 small{display:block;font-size:clamp(16px,2.6vw,20px);margin-top:6px;opacity:.9}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.snow i{position:absolute;top:-20px;background:#fff;box-shadow:0 0 0 2px rgba(120,160,200,.35);animation:fall linear infinite,sway steps(2) infinite}
-@keyframes fall{to{transform:translateY(110vh)}}
+.snow i{position:absolute;top:-40px;font-style:normal;line-height:1;color:#9CC9E8;text-shadow:0 0 3px #fff;will-change:transform;animation:snowfall var(--d,9s) linear var(--dl,0s) infinite}
+.snow i::before{content:'❄'}
+.snow i:nth-child(3n){color:#7FD6C9}
+.snow i:nth-child(4n){color:#C9B8E8}
+.snow i:nth-child(5n){color:#fff;text-shadow:0 0 2px #7aa6c8}
+@keyframes snowfall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(3vw,30vh) rotate(90deg)}50%{transform:translate(-2vw,60vh) rotate(180deg)}75%{transform:translate(3vw,90vh) rotate(270deg)}100%{transform:translate(0,calc(100vh + 60px)) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow i{animation:snowfall calc(var(--d,9s)*2) linear calc(var(--dl,0s)*2) infinite!important}}
 @keyframes sway{50%{margin-left:8px}}
 .lights{display:none}
 :root[data-th=navidad] .lights{display:flex;justify-content:space-between;padding:0 10px 6px;background:linear-gradient(#2b2d42,#2b2d42) top/100% 4px no-repeat,#c62828;position:relative;z-index:1}
@@ -690,10 +695,6 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .rail .rkid{width:80px;min-height:96px;font-size:13px;box-shadow:0 4px 0 #1B1420;border-width:3px}
   .rail .rkid .kav{width:44px;height:44px;font-size:22px}
   :root[data-th] .card::before,:root[data-th] .panel::before,:root[data-th] .salir::before,:root[data-th] header::after,:root[data-th] header::before{display:none!important}
-  .snow i{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;color:#9CC9E8;font-size:22px;line-height:1}
-  .snow i::before{content:'❄'}
-  .snow i:nth-child(3n){color:#7FD6C9;font-size:16px}
-  .snow i:nth-child(4n){color:#C9B8E8;font-size:28px}
   .thpill:not(:empty){display:flex;align-items:center;gap:8px;background:#2E7D32;color:#fff;border:3px solid #1B1420;border-radius:999px;padding:6px 18px 6px 8px;font-weight:900;font-size:18px;margin-left:auto}
   .thpill svg{width:34px;height:34px}
   .thpill:not(:empty)~.hstar{margin-left:0}
@@ -959,7 +960,7 @@ const THK=['verano','verano','clases','otono','mar','invierno','cumple','inviern
 function deco(th){
   const sn=$('snow'),li=$('lights');
   const snowy=th==='navidad'||th==='invierno';
-  sn.innerHTML=snowy?Array.from({length:30},(_,i)=>{const z=[6,8,10][i%3];return `<i style="left:${(i*37)%100}%;width:${z}px;height:${z}px;animation-duration:${8+(i*7)%9}s,${3+(i%4)}s;animation-delay:-${(i*13)%14}s,-${i%3}s"></i>`}).join(''):'';
+  sn.innerHTML=snowy?Array.from({length:55},(_,i)=>{const z=12+(i*7)%20,d=7+(i*5)%8;return `<i style="left:${(i*37+i%7*3)%100}%;font-size:${z}px;opacity:${.55+((i*3)%5)/10};--d:${d}s;--dl:-${((i*11)%d+(i%3)/3).toFixed(2)}s"></i>`}).join(''):'';
   li.innerHTML=th==='navidad'?Array.from({length:26},(_,i)=>`<i style="--b:${['#ff4b4b','#ffd23f','#3ddc84','#4fa9ff'][i%4]}"></i>`).join(''):'';
 }
 const HAT={
