@@ -674,6 +674,91 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
 @media (max-width:759px){.top .kidsw{order:9;flex:1 1 100%;justify-content:center}.top .adult{order:10}}
 @media (min-width:760px){.top .kidsw{display:none}}
 </style>
+<style id="pdf-look">
+/* Aspecto del PDF de diseño (iPad) */
+@media (min-width:760px){
+  body{background:#FFF4EA!important;background-image:none!important;padding-left:104px}
+  .rail{width:104px;background:#fff!important;border-right:4px solid #1B1420;gap:10px;padding:16px 0}
+  .rail .logo{font-size:19px!important;margin-bottom:10px}
+  .rail button{width:80px;min-height:78px;border-radius:18px;border:3px solid transparent;font-size:14px;color:#5C4E63;gap:6px}
+  .rail button svg{width:30px;height:30px}
+  .rail button[aria-current=page]{background:#F4D8C2;border-color:#5A1A6E;color:#5A1A6E}
+  .rail .rsal{background:transparent;border-color:transparent;box-shadow:none;color:#5C4E63}
+  .rail .rpad{margin-top:0}
+  .rail .rkid{width:80px;min-height:96px;font-size:13px;box-shadow:0 4px 0 #1B1420;border-width:3px}
+  .rail .rkid .kav{width:44px;height:44px;font-size:22px}
+  :root[data-th] .card::before,:root[data-th] .panel::before,:root[data-th] .salir::before,:root[data-th] header::after,:root[data-th] header::before,.snow{display:none!important}
+  :root[data-th] .grid{padding-top:6px;row-gap:16px}
+  header{padding:22px 0 6px}
+  .top{gap:14px}
+  .top h1{font-size:30px!important;display:flex;flex-direction:column-reverse;gap:2px}
+  .top h1 small{font:800 15px/1 Nunito,sans-serif!important;color:#5C4E63;margin:0;opacity:1}
+  .mini{width:52px;height:52px;border:3px solid #1B1420!important;box-shadow:none!important}
+  .hstar,.kedit{box-shadow:none!important}
+  .hstar{border:3px solid #1B1420;background:#fff;padding:6px 16px;font-size:19px}
+  .dcol .today,.dcol .prog{display:none!important}
+  .mdh{display:flex;align-items:baseline;justify-content:space-between}
+  .mdh h3{font:800 28px/1 'Baloo 2',Nunito,sans-serif;margin:0;color:#1B1420}
+  .mdh span{font-weight:900;color:#5C4E63;font-size:16px}
+  .grid .card{border:3px solid #EADCD0!important;box-shadow:none!important;background:#fff}
+  .grid .card.now{background:#F4D8C2!important;border-color:#5A1A6E!important}
+  .grid .card.ok{background:#fff!important;border-color:#EADCD0!important}
+  .grid .card.ok span{color:#5C4E63}
+  .grid .card .p{border:2px solid #1B1420;border-radius:14px}
+  .dcol .salir{display:flex!important;justify-content:center;margin:4px 0 0;background:#E85281!important;border:4px solid #1B1420!important;box-shadow:0 5px 0 #1B1420!important;border-radius:26px;min-height:70px;color:#1B1420}
+  .dcol .salir :is(small,.sub,p){display:none}
+  .dcol .salir b{font:800 26px 'Baloo 2',Nunito,sans-serif}
+  .dcol .salir svg,.dcol .salir img{width:40px;height:40px}
+  /* Cuidar a Kirbu */
+  body[data-view=kirbu] .petbox .stage{position:relative;background-color:#3A3D3F!important}
+  .kver{position:absolute;left:20px;top:20px;background:#7FD6C9;border:3px solid #1B1420;border-radius:999px;padding:6px 16px;font-weight:900;font-size:16px;color:#1B1420}
+  .kbub{position:absolute;right:20px;top:20px;max-width:46%;background:#FFF4EA;border:3px solid #1B1420;border-radius:18px;padding:10px 16px;font-weight:900;font-size:17px;color:#1B1420;text-align:left}
+  body[data-view=kirbu] .petbox .meters{border:3px solid #1B1420!important}
+  body[data-view=kirbu] .mt svg{display:none}
+  body[data-view=kirbu] .mt{display:grid!important;grid-template-columns:1fr!important;gap:6px;margin-bottom:10px}
+  body[data-view=kirbu] .mt span:not(.tr){font-weight:900;font-size:17px}
+  body[data-view=kirbu] .mt .tr{width:100%!important;height:18px;border-radius:999px;background:#F4D8C2;background-image:none!important}
+  body[data-view=kirbu] .mt .tr b{border-radius:999px;background-image:none!important}
+  body[data-view=kirbu] #tok{display:none}
+  body[data-view=kirbu] .mt .tr{border:2px solid #1B1420}
+  body[data-view=kirbu] .care button{position:relative}
+  body[data-view=kirbu] .care button em{margin-left:auto;font-style:normal;font-weight:900;font-size:17px;display:flex;align-items:center;gap:4px}
+  body[data-view=kirbu] .care button em svg{width:24px!important;height:24px!important}
+  body[data-view=kirbu] #grow,body[data-view=kirbu] .pnrow,body[data-view=kirbu] #pstage{display:none}
+  .kprog div{display:flex;justify-content:space-between;font-size:15px;font-weight:900;color:#5C4E63;margin-bottom:6px}.kprog div b{color:#1B1420}
+  .kprog i{display:block;height:16px;border:2px solid #1B1420;border-radius:999px;background:#F4D8C2;overflow:hidden}.kprog u{display:block;height:100%;background:#5A1A6E}
+  /* Zona de padres */
+  .gate{border:3px solid #EADCD0!important;box-shadow:none!important;background:#fff}
+  .gate button{background:#FFF4EA!important;border:3px solid #EADCD0!important;box-shadow:none!important;color:#1B1420!important}
+  /* Voy a salir */
+  #ovOut .out{display:grid!important;grid-template-columns:330px minmax(0,1fr);gap:28px;padding:28px!important;background:transparent!important;align-content:stretch;justify-content:stretch}
+  #ovOut .ohead{display:none}
+  #ovOut .out{border:0!important;border-radius:0!important;box-shadow:none!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important}
+  #obody{display:contents}
+  .oL{background:#FFF4EA;border:4px solid #1B1420;border-radius:32px;padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .oL .oback{align-self:flex-start;border:3px solid #1B1420;background:#fff;border-radius:999px;padding:8px 18px;font-weight:900;font-size:17px}
+  .oL .kbp{width:200px!important;margin-top:8px}
+  .oL h2{font:800 32px/1.05 'Baloo 2',Nunito,sans-serif!important;margin:8px 0 0!important}
+  .oL .sub2{font-size:17px!important;margin:4px 0 0!important}
+  .oL .olisten{margin-top:auto;background:#7FD6C9;border:4px solid #1B1420;box-shadow:0 5px 0 #1B1420;border-radius:999px;padding:12px 26px;font-weight:900;font-size:19px}
+  .oR{display:flex;flex-direction:column;gap:20px;min-height:0}
+  .oprog{display:flex;align-items:center;gap:14px;color:#fff;font-weight:900;font-size:19px}
+  .oprog b{flex:1;height:18px;border:3px solid #1B1420;border-radius:999px;background:#5C5F61;overflow:hidden}.oprog i{display:block;height:100%;background:#7FD6C9;transition:width .4s}
+  #ovOut .og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
+  #ovOut .og.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ovOut .ob{background:#FFF4EA;border:4px solid #1B1420!important;box-shadow:0 5px 0 #1B1420!important;border-radius:26px;min-height:160px;justify-content:center;font-size:19px;color:#1B1420}
+  #ovOut .ob svg{width:72px!important;height:72px!important}
+  #ovOut .ob.ok{background:#CFF1EA}
+  #ovOut .ob.no{animation:shk .4s}
+  .ostep{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#FFF4EA;border:4px solid #1B1420;border-radius:32px;font:800 34px 'Baloo 2',Nunito,sans-serif;color:#1B1420}
+  .ostep svg{width:220px;height:220px}
+  .obot{margin-top:auto;border:4px solid #1B1420;border-radius:999px;background:#5C5F61;color:#FFF4EA;text-align:center;padding:18px;font:800 24px 'Baloo 2',Nunito,sans-serif}
+  .obot.go{background:#7FD6C9;color:#1B1420;box-shadow:0 5px 0 #1B1420;cursor:pointer}
+}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.oprog,.oback,.olisten,.obot:not(.go){}
+@media (max-width:759px){.oback,.olisten,.oprog{display:none}.obot:not(.go){display:none}.obot.go{display:block;width:100%;margin-top:12px;border:0;background:var(--ok);color:#fff;font-weight:900;font-size:22px;border-radius:999px;padding:14px}.ostep{display:none}}
+</style>
 <div class="ov" id="ovKid"><div class="party"><h2>¿Cómo te llamas?</h2><p>Escribe el nombre que aparecerá en PictoPet.</p><input id="kin" maxlength="20" aria-label="Nombre"><div class="tacts" style="margin-top:14px"><button class="big" id="kok">Guardar</button><button class="btn2" id="kx">Cancelar</button></div></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Deshacer</button></div>
 <button class="pill" id="pill"><span id="ppic"></span><span id="ptxt"></span></button>
@@ -1013,12 +1098,18 @@ function renderPet(){
   $('kbbar').style.width=Math.min(100,p.xp/STG[1]*100)+'%';
   {const pi=Math.max(0,PR.list.findIndex(p=>p.id===PCUR.id)),pc=['#E85281','#7FD6C9','#FFC93C','#A99BFF','#FF8A65'][pi%5];$('mini').innerHTML=PCUR.img?`<img class="mph" src="${PCUR.img}" alt="">`:`<b class="mini0" style="background:${pc}">${esc((S.name||PCUR.name||'?').trim().charAt(0).toUpperCase()||'?')}</b>`}
   $('pedit').innerHTML=svg('lapiz','');
-  const M=[['h','bateria','Batería','#2fbf71'],['a','corazon','Alegría','#EC407A'],['l','burbujas','Limpieza','#29B6F6']];
+  const M=[['h','bateria','Batería','#E0A31A'],['a','corazon','Alegría','#E85281'],['l','burbujas','Limpieza','#3AAFA0']];
   $('meters').innerHTML=M.map(m=>`<div class="mt">${svg(m[1],'')}<span>${m[2]}</span><span class="tr"><b style="width:${p[m[0]]}%;background:${m[3]}"></b></span></div>`).join('');
   $('tok').innerHTML=`${svg('estrella','')}<span>${p.tok} ${p.tok===1?'estrellita':'estrellitas'} para cuidarlo</span>`;
   const L={h:['bateria','Cargar'],a:['control','Jugar'],l:['burbujas','Limpiar']};
   ['h','a','l'].forEach(k=>{const b=$('c-'+k);b.innerHTML=svg(L[k][0],'')+L[k][1];b.disabled=p.tok<1});
   const nx=STG[st+1];
+  {const stg=$('stage');let v=$('kver'),bb=$('kbub');if(!v){v=document.createElement('span');v.id='kver';v.className='kver';stg.append(v);bb=document.createElement('span');bb.id='kbub';bb.className='kbub';stg.append(bb)}
+   v.textContent=st===0?'Apagado':SN[st];
+   bb.textContent=st===0?'¡Cuídame para encenderme!':sl?'Zzz… estoy durmiendo':p.h<40?'Tengo poca batería, ¿me cargas?':p.a<40?'¿Jugamos un ratito?':p.l<40?'Estoy sucio, ¿me limpias?':'¡Hola! Hoy estoy feliz.';
+   ['h','a','l'].forEach(k=>{const b=$('c-'+k);if(!b.querySelector('em'))b.insertAdjacentHTML('beforeend',`<em>−1 ${svg('estrella','')}</em>`)});
+   let kp=$('kprog');if(!kp){kp=document.createElement('div');kp.id='kprog';kp.className='kprog';$('grow').after(kp)}
+   const pv=STG[st]||0;kp.innerHTML=nx?`<div><b>Hacia la ${SN[st+1]}</b><span>${p.xp}/${nx} cuidados</span></div><i><u style="width:${Math.round((p.xp-pv)/(nx-pv)*100)}%"></u></i>`:`<div><b>¡Versión Súper!</b><span>${p.xp} cuidados</span></div><i><u style="width:100%"></u></i>`;}
   $('grow').textContent=nx?'Le faltan '+(nx-p.xp)+' cuidados para '+(st===0?'encenderse':'actualizarse')+'. Cada logro te da 1 estrellita.':'¡Ya es Versión Súper! Sigue cuidándolo para que esté feliz.';
 }
 function care(k){
@@ -1247,29 +1338,40 @@ function openOut(){O={st:0,dest:null,packed:[],busy:false};$('ovOut').classList.
 function outRender(){
   const steps=outSteps(),k=steps[O.st];
   $('odots').innerHTML=steps.map((s,i)=>`<i class="${i<O.st?'on':i===O.st?'cur':''}"></i>`).join('');
-  let h='';
-  if(k==='dest'){
-    h=`<h2>¿A dónde vamos?</h2><div class="og">${Object.keys(DEST).filter(d=>!(DEST[d].sc&&S.mode==='vac')).map(d=>`<button class="ob" data-dest="${d}">${svg(DEST[d].i,'')}${DEST[d].t}</button>`).join('')}</div>`;
-    say('¿A dónde vamos?');
-  }else if(STEPTX[k]){
-    h=`<h2>${STEPTX[k][0]}</h2><div class="hero"><span class="kbp"><img src="${KI('p_present')}" alt=""><span class="scr">${svg(STEPTX[k][1],'')}</span></span></div><p class="sub2">Antes de ir a ${esc(DEST[O.dest].t.toLowerCase())}</p><button class="big" data-next="1">¡Listo!</button>`;
-    say(STEPTX[k][0]);
-  }else if(k==='mochila'){
-    h=`<h2>¿Llevo mochila?</h2><div class="hero"><span class="kbp"><img id="bagk" src="${KI('p_present')}" alt=""><span class="scr" id="bags">${svg('mochila','')}</span></span></div><div class="og" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="ob" data-bag="1">${svg('si','')}Sí</button><button class="ob" data-bag="0">${svg('no','')}No</button></div>`;
-    say('¿Llevo mochila para ir a '+DEST[O.dest].t.toLowerCase()+'?');
-  }else if(k==='pack'){
-    h=`<h2>¿Qué llevo en la mochila?</h2><p class="sub2">Toca cada cosa cuando la guardes.</p><div class="og">${S.pack[O.dest].map(it=>`<button class="ob${O.packed.includes(it)?' ok':''}" data-it="${it}">${svg(itI(it),'')}${esc(ITEMS[it])}<b class="tk">${svg('si','')}</b></button>`).join('')}</div>`;
-    say('¿Qué llevo en la mochila? Toca cada cosa cuando la guardes.');
-  }else{
-    h=`<h2>¡Lista para ir a ${esc(DEST[O.dest].t.toLowerCase())}!</h2><div class="hero"><span class="kbp"><img src="${KI('p_ready')}" alt=""></span></div><p class="sub2">Ganaste 2 puntos y una estrellita para ${esc(S.pet.name)}.</p><button class="big" id="ovamos">¡Vamos!</button>`;
+  const lug=O.dest?DEST[O.dest].t.toLowerCase():'';
+  const kb=(pic,id)=>`<span class="kbp"><img ${id?'id="bagk"':''} src="${KI(pic?'p_present':'p_ready')}" alt="">${pic?`<span class="scr" ${id?'id="bags"':''}>${svg(pic,'')}</span>`:''}</span>`;
+  let L,R,tx,cnt='';
+  if(k==='dest'){tx='¿A dónde vamos?';
+    L=[kb('puerta'),tx,'Elige el lugar.'];
+    R=`<div class="og">${Object.keys(DEST).filter(d=>!(DEST[d].sc&&S.mode==='vac')).map(d=>`<button class="ob" data-dest="${d}">${svg(DEST[d].i,'')}${DEST[d].t}</button>`).join('')}</div><div class="obot">Toca a dónde vamos</div>`;
+  }else if(STEPTX[k]){tx=STEPTX[k][0];
+    L=[kb(STEPTX[k][1]),tx,'Antes de ir a '+esc(lug)+'.'];
+    R=`<div class="ostep">${svg(STEPTX[k][1],'')}<b>${tx}</b></div><button class="obot go" data-next="1">¡Listo!</button>`;
+  }else if(k==='mochila'){tx='¿Llevo mochila?';
+    L=[kb('mochila',1),tx,'Para ir a '+esc(lug)+'.'];
+    R=`<div class="og two"><button class="ob" data-bag="1">${svg('si','')}Sí</button><button class="ob" data-bag="0">${svg('no','')}No</button></div><div class="obot">Toca sí o no</div>`;
+    tx='¿Llevo mochila para ir a '+lug+'?';
+  }else if(k==='pack'){const need=S.pack[O.dest];
+    if(!O.mix){const ex=Object.keys(ITEMS).filter(x=>!need.includes(x)).sort(()=>Math.random()-.5).slice(0,2);O.mix=[...need,...ex].sort(()=>Math.random()-.5)}
+    tx=O.dest==='colegio'?'¿Qué llevo al colegio?':'¿Qué llevo en la mochila?';
+    L=[kb('mochila'),tx,O.dest==='colegio'?'Hoy es '+DN[new Date().getDay()]+'. Vamos al colegio.':'Vamos a '+esc(lug)+'.'];
+    cnt=`${O.packed.length}/${need.length}`;
+    R=`<div class="og three">${O.mix.map(it=>`<button class="ob${O.packed.includes(it)?' ok':''}" data-it="${it}">${svg(itI(it),'')}${esc(ITEMS[it])}<b class="tk">${svg('si','')}</b></button>`).join('')}</div><div class="obot">Toca lo que va en la mochila</div>`;
+  }else{tx='¡Lista para ir a '+lug+'!';
+    L=[kb(null),tx,'Ganaste 2 puntos y una estrellita para '+esc(S.pet.name)+'.'];
+    R=`<div class="ostep">${svg(DEST[O.dest].i,'')}<b>${esc(DEST[O.dest].t)}</b></div><button class="obot go" id="ovamos">¡Vamos!</button>`;
     (S.out[today]||(S.out[today]=[])).push(O.dest);S.pet.tok++;save();render();
-    say('¡Muy bien! Estás lista para ir a '+DEST[O.dest].t.toLowerCase()+'.');
+    tx='¡Muy bien! Estás lista para ir a '+lug+'.';
   }
-  $('obody').innerHTML=h;
+  O.tx=tx;
+  const pr=k==='pack'?O.packed.length/S.pack[O.dest].length:O.st/(steps.length-1);
+  $('obody').innerHTML=`<div class="oL"><button class="oback" id="oback"><span>‹</span> Mi día</button>${L[0]}<h2>${L[1]}</h2><p class="sub2">${L[2]}</p><button class="olisten" id="olisten">🔊 Escuchar</button></div><div class="oR"><div class="oprog"><b><i style="width:${Math.round(pr*100)}%"></i></b><span>${cnt||(O.st+1)+'/'+steps.length}</span></div>${R}</div>`;
+  say(tx);
 }
 $('obody').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!O||O.busy)return;
-  if(b.id==='ovamos'){$('ovOut').classList.remove('on');O=null;return}
+  if(b.id==='ovamos'||b.id==='oback'){$('ovOut').classList.remove('on');O=null;try{speechSynthesis.cancel()}catch(e){}return}
+  if(b.id==='olisten'){say(O.tx);return}
   if(b.dataset.dest){O.dest=b.dataset.dest;O.st++;outRender();return}
   if(b.dataset.next){O.st++;outRender();return}
   if(b.dataset.bag!==undefined){
@@ -1280,7 +1382,8 @@ $('obody').addEventListener('click',e=>{
   }
   if(b.dataset.it){
     const it=b.dataset.it;if(O.packed.includes(it))return;
-    O.packed.push(it);b.classList.add('ok');say(ITEMS[it]);
+    if(!S.pack[O.dest].includes(it)){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');say(ITEMS[it]+' no va hoy.');return}
+    O.packed.push(it);b.classList.add('ok');say(ITEMS[it]);{const n=S.pack[O.dest].length,q=$('obody').querySelector('.oprog');if(q){q.querySelector('i').style.width=Math.round(O.packed.length/n*100)+'%';q.querySelector('span').textContent=O.packed.length+'/'+n}}
     if(S.pack[O.dest].every(x=>O.packed.includes(x))){O.busy=true;setTimeout(()=>{if(!O)return;O.busy=false;O.st++;outRender()},1000)}
   }
 });
@@ -1348,10 +1451,11 @@ const WIDE=matchMedia('(min-width:760px)');
 const hero2=document.createElement('section');hero2.className='hero2';hero2.id='hero2';hero2.setAttribute('aria-live','polite');
 const dcol=document.createElement('div');dcol.className='dcol';
 const hst=document.createElement('div');hst.className='hstar';hst.id='hstar';
+const mdh=document.createElement('div');mdh.className='mdh';const salHome=$('salir').parentNode,salNext=$('salir').nextSibling;
 function place(){
   const m=document.querySelector('main.wrap'),hw=document.querySelector('header .wrap'),td=document.querySelector('.today'),pg=document.querySelector('.prog'),top=document.querySelector('.top');
-  if(WIDE.matches){m.prepend(hero2);m.append(dcol);dcol.append(td,pg,$('tabs'),$('grid'));top.append(hst);hero2.style.display='';document.querySelector('.h2c').style.display=''}
-  else{hw.append(td,pg);m.append($('tabs'),$('grid'));hero2.remove();dcol.remove();hst.remove();document.querySelector('.h2c').style.display='none'}
+  if(WIDE.matches){m.prepend(hero2);m.append(dcol);dcol.append(td,pg,$('tabs'),mdh,$('grid'),$('salir'));top.append(hst);hero2.style.display='';document.querySelector('.h2c').style.display=''}
+  else{hw.append(td,pg);m.append($('tabs'),$('grid'));mdh.remove();(salNext&&salNext.parentNode===salHome?salHome.insertBefore($("salir"),salNext):salHome.append($("salir")));hero2.remove();dcol.remove();hst.remove();document.querySelector('.h2c').style.display='none'}
 }
 const POSE={sol:'k_sleepy',cama:'p_cleaning',bano:'p_cleaning',dientes:'p_cleaning',dientes2:'p_cleaning',pelo:'p_cleaning',manos:'p_cleaning',juguetes:'p_cleaning',ropa:'p_ready',zapatos:'p_ready',mochila:'p_ready',colegio:'p_ready',pijama:'k_sleepy',desayuno:'p_charging',almuerzo:'p_charging',cena:'p_charging',remedio:'p_charging',libro:'p_thinking',tarea:'p_thinking',numeros:'p_thinking',terapia:'p_wave',difer:'p_wave',tablet:'p_playing',dibujar:'p_playing',dormir:'p_sleeping'};
 const actPose=id=>{const d=DEF.find(x=>x.id===id);return (d&&POSE[d.i])||'k_happy'};
@@ -1362,6 +1466,7 @@ setInterval(()=>{const k=momNow();if(k!==momLast){momLast=k;sec=k;render()}heroD
 function heroDraw(){
   const st=`${svg('estrella','')}<span>${S&&S.pet?S.pet.tok:0}</span>`;hst.innerHTML=st;$('hstar2').innerHTML=st;
   const cards=[...document.querySelectorAll('#grid .card')];
+  {const okn=cards.filter(c=>c.classList.contains('ok')).length;mdh.innerHTML=`<h3>Mi ${SEC[sec].n.toLowerCase()}</h3><span>${okn} de ${cards.length}</span>`}
   const pend=cards.filter(c=>!c.classList.contains('ok')&&!c.classList.contains('cx'));
   const cur=pend[0],nx=pend[1];cards.forEach(c=>{if(c.classList.contains('now')!==(c===cur))c.classList.toggle('now',c===cur)});const secB=document.querySelector('#tabs .tab[aria-pressed=true]');const sn=secB?secB.textContent.replace(/\d+ de \d+/,'').trim().toLowerCase():'rutina';
   if(cur){const ic=cur.querySelector('svg,img');
