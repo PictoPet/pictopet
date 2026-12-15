@@ -14,7 +14,7 @@
 <title>PictoPet</title>
 <meta name="claude:search" content="Tablero de rutinas diarias con pictogramas para niños, pensado para tablet. El niño elige si hoy toca colegio, casa o vacaciones, toca cada pictograma al terminar una tarea, junta puntos del mes para un premio y cuida una mascota virtual que crece con sus logros. Tiene temas por mes (Navidad, Halloween, cumpleaños, Fiestas Patrias), temporizador visual, voz y un plan de actividades para adultos. Parecido a una agenda visual, tabla de recompensas o tamagotchi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f6ff,#12142a);--ink:light-dark(#1d2040,#eef0ff);--card:light-dark(#ffffff,#1e2246);--line:light-dark(#dfe4f5,#33386a);--soft:light-dark(#5a5f86,#b6bae0);--m:#ffb703;--t:#2ec4b6;--n:#6c63ff;--ok:#2fbf71;--star:#ffc93c;--sec:var(--m);--secink:#1d2040;--thbg:#D9F2E2}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -172,6 +172,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .prize p b{font-weight:900;font-size:19px;display:block}
 .how{display:grid;gap:4px;margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft);font-weight:800}
 </style>
+<div class="wrap h2c" style="display:none"><h2>Cuidar a Kirbu</h2><div class="hstar" id="hstar2"></div></div>
 <section class="wrap duo">
   <div class="panel petbox" id="petp">
     <div class="pnrow"><h2 id="pname"></h2><button class="edit" id="pedit" aria-label="Cambiar el nombre de la mascota"></button></div><p class="sub" id="pstage"></p>
@@ -515,9 +516,62 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
   .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
   .card .p{width:min(124px,80%)}
   .top h1{font-size:42px}
+  /* --- pantallas como el prototipo --- */
+  .thm,.lights{display:none!important}
+  header{background:transparent!important;color:var(--ink)!important;border-bottom:0!important;padding:24px 0 8px}
+  .top h1,.vhead h2,.h2c h2,#pname,.hero2 .now b{font-family:'Baloo 2',Nunito,sans-serif!important;text-shadow:none!important}
+  .top h1{font-size:38px;line-height:1}
+  .hstar{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--ol);border-radius:999px;padding:8px 18px;font-weight:900;font-size:20px;margin-left:auto}
+  .hstar svg{width:26px;height:26px}
+  main.wrap{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start;padding-bottom:28px}
+  .hero2{display:flex;grid-row:1/span 9;position:sticky;top:16px;flex-direction:column;align-items:center;gap:10px;text-align:center;background-color:#5A1A6E!important;background-image:radial-gradient(#6E2A84 1.6px,transparent 1.8px);background-size:11px 11px;border:4px solid var(--ol);border-radius:36px;padding:24px;color:#fff}
+  .hero2 .kbp{width:250px}
+  .hero2 .lab{font-weight:900;font-size:16px;letter-spacing:1px;color:#7FD6C9}
+  .hero2 .now b{display:block;font-size:34px;line-height:1.05}
+  .hero2 .nx{font-size:18px;font-weight:800;color:#F4D8C2}
+  .hero2 .ok2{width:100%;margin-top:8px;border:4px solid #1B1420;background:#7FD6C9;color:#1B1420;font:800 26px 'Baloo 2',Nunito,sans-serif;border-radius:999px;padding:10px;box-shadow:0 5px 0 #1B1420;min-height:64px}
+  .hero2 .ok2:disabled{opacity:.5}
+  .dcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .dcol .today{margin-top:0}
+  .dcol .prog{margin-top:0}
+  .dcol .bar{background:var(--line)}
+  .dcol .tabs{margin:0}
+  .grid{grid-template-columns:minmax(0,1fr)!important;gap:10px;padding:0 0 12px}
+  .grid .card{flex-direction:row;justify-content:flex-start;gap:16px;padding:8px 18px 8px 8px;border-radius:24px;min-height:88px;text-align:left}
+  .grid .card .p{width:68px!important;height:68px;flex:none;background:#fff;border:2px solid var(--ol);border-radius:18px;padding:6px}
+  .grid .card span{font-size:22px;text-align:left;flex:1}
+  .grid .card .tk{position:static;width:42px;height:42px;flex:none;display:none;transform:none}
+  .grid .card.ok .tk{display:grid}
+  .grid .card.now{background:var(--cream);border-color:var(--n)}
+  .grid .card.now::after{content:"Ahora";background:#5A1A6E;color:#fff;font-weight:900;font-size:15px;padding:6px 14px;border-radius:999px}
+  body[data-view=kirbu] .duo{grid-template-columns:minmax(0,1fr)!important}
+  .h2c{display:flex;align-items:center;justify-content:space-between;padding-top:24px}.h2c h2{margin:0;font-size:38px}
+  body:not([data-view=kirbu]) .h2c{display:none!important}
+  body[data-view=kirbu] .petbox{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:28px;row-gap:14px;align-items:start}
+  body[data-view=kirbu] .petbox::before,body[data-view=kirbu] .petbox::after{display:none!important}
+  body[data-view=kirbu] .petbox>*{grid-column:2}
+  body[data-view=kirbu] .petbox .stage{grid-column:1;grid-row:1/span 7;margin:0;min-height:520px;align-content:end;padding:24px 0;border:4px solid var(--ol);border-radius:36px;background-color:#3A3D3F!important;background-image:radial-gradient(#4A4E50 1.6px,transparent 1.8px)!important;background-size:12px 12px!important}
+  body[data-view=kirbu] .petbox .stage button{width:min(340px,80%)}
+  body[data-view=kirbu] .petbox .meters{background:var(--card);border:3px solid var(--ol);border-radius:26px;padding:16px;margin:0}
+  body[data-view=kirbu] .care{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  body[data-view=kirbu] .care button{flex-direction:row;justify-content:flex-start;gap:14px;min-height:76px;font-size:22px;padding:10px 18px;border:3px solid var(--ol);box-shadow:0 5px 0 var(--ol)}
+  body[data-view=kirbu] .care button:nth-child(1){background:#FFC93C}body[data-view=kirbu] .care button:nth-child(2){background:#E85281}body[data-view=kirbu] .care button:nth-child(3){background:#7FD6C9}
+  body[data-view=kirbu] .care button :is(svg,img){width:44px;height:44px}
+  body[data-view=kirbu] .care button:disabled{opacity:.55}
+  #ovOut{background-color:#3A3D3F;background-image:radial-gradient(#4A4E50 1.6px,transparent 1.8px);background-size:12px 12px;padding:28px!important}
+  #ovOut .out{max-width:980px!important;height:auto!important;min-height:86vh;border:4px solid var(--ol)!important;border-radius:36px!important;background:#FFF4EA}
+  #ovOut .kbp{width:min(300px,38vh)}
   #ovOut{padding:0}
   #ovOut .out{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;border:0;padding:32px 48px;display:flex;flex-direction:column;justify-content:center}
   #ovOut .out .hero :is(svg,img){width:min(300px,40vh)}
+}
+@media (min-width:760px) and (max-width:1000px){
+  main.wrap{grid-template-columns:minmax(0,1fr)}
+  .hero2{grid-row:auto;position:static;display:grid;grid-template-columns:200px minmax(0,1fr);text-align:left;justify-items:start;column-gap:20px;row-gap:6px}
+  .hero2 .kbp{width:200px;grid-row:1/span 4}
+  body[data-view=kirbu] .petbox{grid-template-columns:minmax(0,1fr)}
+  body[data-view=kirbu] .petbox>*,body[data-view=kirbu] .petbox .stage{grid-column:1;grid-row:auto}
+  body[data-view=kirbu] .petbox .stage{min-height:380px}
 }
 </style>
 <div class="ov" id="ovKid"><div class="party"><h2>¿Cómo te llamas?</h2><p>Escribe el nombre que aparecerá en PictoPet.</p><input id="kin" maxlength="20" aria-label="Nombre"><div class="tacts" style="margin-top:14px"><button class="big" id="kok">Guardar</button><button class="btn2" id="kx">Cancelar</button></div></div></div>
@@ -1147,6 +1201,31 @@ rp.addEventListener('pointerdown',e=>{e.preventDefault();rp.classList.add('hold'
 ['pointerup','pointerleave','pointercancel'].forEach(t=>rp.addEventListener(t,()=>{if(rt&&rp.classList.contains('hold'))say('Mantén presionado para entrar.');clearTimeout(rt);rp.classList.remove('hold')}));
 rp.addEventListener('contextmenu',e=>e.preventDefault());
 rp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});}
+
+/* pantallas del prototipo en iPad */
+const WIDE=matchMedia('(min-width:760px)');
+const hero2=document.createElement('section');hero2.className='hero2';hero2.id='hero2';hero2.setAttribute('aria-live','polite');
+const dcol=document.createElement('div');dcol.className='dcol';
+const hst=document.createElement('div');hst.className='hstar';hst.id='hstar';
+function place(){
+  const m=document.querySelector('main.wrap'),hw=document.querySelector('header .wrap'),td=document.querySelector('.today'),pg=document.querySelector('.prog'),top=document.querySelector('.top');
+  if(WIDE.matches){m.prepend(hero2);m.append(dcol);dcol.append(td,pg,$('tabs'),$('grid'));top.append(hst);hero2.style.display='';document.querySelector('.h2c').style.display=''}
+  else{hw.append(td,pg);m.append($('tabs'),$('grid'));hero2.remove();dcol.remove();hst.remove();document.querySelector('.h2c').style.display='none'}
+}
+function heroDraw(){
+  const st=`${svg('estrella','')}<span>${S&&S.pet?S.pet.tok:0}</span>`;hst.innerHTML=st;$('hstar2').innerHTML=st;
+  const cards=[...document.querySelectorAll('#grid .card')];
+  const pend=cards.filter(c=>!c.classList.contains('ok')&&!c.classList.contains('cx'));
+  const cur=pend[0],nx=pend[1];cards.forEach(c=>{if(c.classList.contains('now')!==(c===cur))c.classList.toggle('now',c===cur)});const sec=document.querySelector('#tabs .tab[aria-pressed=true]');const sn=sec?sec.textContent.replace(/\d+ de \d+/,'').trim().toLowerCase():'rutina';
+  if(cur){const ic=cur.querySelector('svg,img');
+    hero2.innerHTML=`<span class="kbp"><img src="${KI('p_present')}" alt=""><span class="scr">${ic?ic.outerHTML:''}</span></span><span class="lab">AHORA</span><p class="now"><b>${esc(cur.querySelector('span').textContent)}</b></p><span class="nx">${nx?'Después: '+esc(nx.querySelector('span').textContent.toLowerCase()):'Es lo último de la '+esc(sn)}</span><button class="ok2" id="hok">¡Listo!</button>`;
+    $('hok').onclick=()=>cur.click();}
+  else hero2.innerHTML=`<span class="kbp"><img src="${KI(cards.length?'p_celebrate':'k_happy')}" alt=""></span><span class="lab">${cards.length?'¡MUY BIEN!':'NADA POR AHORA'}</span><p class="now"><b>${cards.length?'¡Terminaste la '+esc(sn)+'!':'Descansa un ratito'}</b></p>`;
+}
+place();WIDE.addEventListener('change',()=>{place();heroDraw()});
+new MutationObserver(heroDraw).observe($('grid'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(heroDraw).observe($('tok'),{childList:true,subtree:true});
+heroDraw();
 /* ajustes: mantener presionado 1.5 s */
 const ad=$('adult');let ht=null;
 const start=e=>{e.preventDefault();ad.classList.add('hold');ht=setTimeout(()=>{ad.classList.remove('hold');openSet()},1500)};
