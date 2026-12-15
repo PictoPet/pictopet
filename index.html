@@ -643,6 +643,14 @@ body.padok .gate{display:none}
 body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
 .rail .logo{display:block;width:auto;min-height:0;border:0;background:none;color:inherit;padding:4px;white-space:nowrap;font:900 22px/1 Nunito,sans-serif}
 .addp[hidden]{display:none}
+.pwr{position:relative}
+.pcam{position:absolute;top:92px;right:-6px;width:52px;height:52px;border-radius:50%;border:4px solid #1B1420;background:#FFC93C;color:#1B1420;display:grid;place-items:center;padding:0;box-shadow:0 4px 0 #1B1420;cursor:pointer}
+.pcam svg{width:28px;height:28px}
+.addph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:92px;height:92px;border-radius:50%;border:4px dashed #F4D8C2;background:rgba(255,255,255,.12) center/cover;color:#fff;font-weight:900;font-size:12px;padding:6px;flex:none}
+.addph svg{width:32px;height:32px}.addph.has{border:4px solid #1B1420}.addph.has>*{visibility:hidden}
+.addp{align-items:center}
+.kav{background-size:cover!important;background-position:center!important}
+
 </style>
 <div class="ov wel" id="ovWel" role="dialog" aria-label="Bienvenida">
   <div class="welin">
@@ -650,8 +658,8 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
     <div class="wr">
       <h1>¿Quién va a jugar hoy?</h1>
       <p>Toca tu foto. Kirbu te está esperando.</p>
-      <div class="profs" id="profs"></div>
-      <form class="addp" id="addp" hidden><input id="addn" maxlength="20" placeholder="Nombre del niño o niña" aria-label="Nombre"><button class="big" type="submit">Guardar</button><button class="btn2" type="button" id="addx">Cancelar</button></form>
+      <div class="profs" id="profs"></div><input type="file" id="phin" accept="image/*" hidden>
+      <form class="addp" id="addp" hidden><button type="button" class="addph" id="addph" aria-label="Agregar foto o dibujo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Foto o dibujo</span></button><input id="addn" maxlength="20" placeholder="Nombre del niño o niña" aria-label="Nombre"><button class="big" type="submit">Guardar</button><button class="btn2" type="button" id="addx">Cancelar</button></form>
       <button class="wadult" id="wadult"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Soy adulto · Zona de padres</button>
     </div>
   </div>
@@ -1311,15 +1319,23 @@ $('pout').addEventListener('click',()=>{document.body.classList.remove('padok');
 $('pchips').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)pickProf(b.dataset.p)});
 /* bienvenida y perfiles */
 const PC=['#E85281','#7FD6C9','#FFC93C','#A99BFF','#FF8A65'];
-function drawWel(){$('profs').innerHTML=PR.list.map((p,i)=>`<button class="prof${p.id===PCUR.id?' on':''}" data-p="${p.id}"><i style="background:${PC[i%PC.length]}">${esc(p.name.trim().charAt(0).toUpperCase()||'?')}</i>${esc(p.name)}</button>`).join('')+`<button class="prof add" id="padd"><i>+</i>Agregar</button>`}
+const avBg=(p,i)=>p.img?`background:${PC[i%PC.length]} url(${p.img}) center/cover`:`background:${PC[i%PC.length]}`;
+const avTx=p=>p.img?'':esc(p.name.trim().charAt(0).toUpperCase()||'?');
+function drawWel(){$('profs').innerHTML=PR.list.map((p,i)=>`<div class="pwr"><button class="prof${p.id===PCUR.id?' on':''}" data-p="${p.id}"><i style="${avBg(p,i)}">${avTx(p)}</i>${esc(p.name)}</button><button class="pcam" data-ph="${p.id}" aria-label="Poner foto o dibujo de ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>`).join('')+`<button class="prof add" id="padd"><i>+</i>Agregar</button>`}
 function showWel(){drawWel();$('addp').hidden=true;$('ovWel').classList.add('on')}
 function pickProf(id){try{sessionStorage.setItem('pp-wel','1')}catch(e){}if(id===PCUR.id){$('ovWel').classList.remove('on');say('¡Hola, '+S.name+'!');return}PR.cur=id;savePR();location.reload()}
-$('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='padd'){$('addp').hidden=false;$('addn').value='';$('addn').focus();return}pickProf(b.dataset.p)});
-$('addp').addEventListener('submit',e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return;const id='p'+Date.now();PR.list.push({id,name:n,k:'rutina-'+id+'-v1'});savePR();pickProf(id)});
+$('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='padd'){phNew=null;$('addph').style.backgroundImage='';$('addph').classList.remove('has');$('addp').hidden=false;$('addn').value='';$('addn').focus();return}pickProf(b.dataset.p)});
+$('addp').addEventListener('submit',e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return;const id='p'+Date.now();PR.list.push(Object.assign({id,name:n,k:'rutina-'+id+'-v1'},phNew?{img:phNew}:{}));phNew=null;savePR();pickProf(id)});
 $('addx').addEventListener('click',()=>{$('addp').hidden=true});
 $('wadult').addEventListener('click',()=>{try{sessionStorage.setItem('pp-wel','1')}catch(e){}$('ovWel').classList.remove('on');if(getComputedStyle($('rail')).display!=='none')openPadres();else say('Mantén presionado el botón Adultos.')});
 $('rlogo').addEventListener('click',showWel);
-(function(){const i=Math.max(0,PR.list.findIndex(p=>p.id===PCUR.id)),c=PC[i%PC.length],l=(S.name||PCUR.name||'?').trim().charAt(0).toUpperCase()||'?';['rkav','hkav'].forEach(id=>{const e=$(id);e.textContent=l;e.style.background=c});['rkid','kidsw'].forEach(id=>$(id).addEventListener('click',showWel))})();
+function drawKav(){const i=Math.max(0,PR.list.findIndex(p=>p.id===PCUR.id));['rkav','hkav'].forEach(id=>{const e=$(id);e.textContent=PCUR.img?'':(S.name||PCUR.name||'?').trim().charAt(0).toUpperCase()||'?';e.style.cssText=avBg(PCUR,i)})}
+drawKav();['rkid','kidsw'].forEach(id=>$(id).addEventListener('click',showWel));
+let phFor=null,phNew=null;
+function readPh(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
+$('profs').addEventListener('click',e=>{const b=e.target.closest('.pcam');if(!b)return;e.stopPropagation();phFor=b.dataset.ph;$('phin').click()},true);
+$('addph').addEventListener('click',()=>{phFor='new';$('phin').click()});
+$('phin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;readPh(f,url=>{if(phFor==='new'){phNew=url;$('addph').style.backgroundImage=`url(${url})`;$('addph').classList.add('has');return}const p=PR.list.find(x=>x.id===phFor);if(!p)return;p.img=url;savePR();drawWel();drawKav();say('¡Qué linda foto!')})});
 let welSeen=null;try{welSeen=sessionStorage.getItem('pp-wel')}catch(e){}
 if(!welSeen)showWel();
 
