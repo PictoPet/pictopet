@@ -92,7 +92,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 <header>
   <div class="wrap">
     <div class="top">
-      <button class="mini" id="mini" aria-label="Ver mi mascota"></button>
+      <button class="mini" id="mini" aria-label="Mi foto: cambiar de niño"></button>
       <h1 id="hola">¡Hola, Rafaela!</h1>
       <button class="kidsw" id="kidsw" aria-label="Cambiar de niño"><b class="kav" id="hkav">R</b><span>Cambiar niño</span></button>
       <button class="kedit" id="kedit" aria-label="Cambiar el nombre"></button>
@@ -649,6 +649,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
 .addph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:92px;height:92px;border-radius:50%;border:4px dashed #F4D8C2;background:rgba(255,255,255,.12) center/cover;color:#fff;font-weight:900;font-size:12px;padding:6px;flex:none}
 .addph svg{width:32px;height:32px}.addph.has{border:4px solid #1B1420}.addph.has>*{visibility:hidden}
 .addp{align-items:center}
+.mini{overflow:hidden;padding:0!important}.mini img.mph{width:100%;height:100%;object-fit:cover;border-radius:50%;animation:none}.mini0{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;color:#fff;font:900 30px/1 'Baloo 2',Nunito,sans-serif}
 .kav{background-size:cover!important;background-position:center!important}
 
 </style>
@@ -1008,7 +1009,7 @@ function renderPet(){
   kb.className='kb'+(st===0?' egg':sl&&!petAct?' sleep':(n.startsWith('k_')?' walk':''));
   if(!(talking&&idleFace()))setKb(n);
   $('kbbar').style.width=Math.min(100,p.xp/STG[1]*100)+'%';
-  $('mini').innerHTML=`<img src="${KI(sl?'p_sleeping':'k_happy')}" alt="">`;
+  {const pi=Math.max(0,PR.list.findIndex(p=>p.id===PCUR.id)),pc=['#E85281','#7FD6C9','#FFC93C','#A99BFF','#FF8A65'][pi%5];$('mini').innerHTML=PCUR.img?`<img class="mph" src="${PCUR.img}" alt="">`:`<b class="mini0" style="background:${pc}">${esc((S.name||PCUR.name||'?').trim().charAt(0).toUpperCase()||'?')}</b>`}
   $('pedit').innerHTML=svg('lapiz','');
   const M=[['h','bateria','Batería','#2fbf71'],['a','corazon','Alegría','#EC407A'],['l','burbujas','Limpieza','#29B6F6']];
   $('meters').innerHTML=M.map(m=>`<div class="mt">${svg(m[1],'')}<span>${m[2]}</span><span class="tr"><b style="width:${p[m[0]]}%;background:${m[3]}"></b></span></div>`).join('');
@@ -1221,7 +1222,7 @@ $('undo').addEventListener('click',()=>{const dn=S.log[today]||[];const i=dn.ind
 $('pclose').addEventListener('click',()=>{$('ovParty').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}});
 document.querySelector('.care').addEventListener('click',e=>{const b=e.target.closest('button');if(b)care(b.dataset.k)});
 $('petbtn').addEventListener('click',()=>{const b=$('petbtn');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');const st=stage(S.pet.xp);hearts();if(st>0&&sleeping()){say('Shh. '+S.pet.name+' está durmiendo. ¡Buenas noches!');return}if(st===0){say(S.pet.name+' está apagado. Cuídalo para que se encienda.');return}if(mood()!=='triste')act('p_wave',1600);say('¡Hola! Soy '+S.pet.name+'. '+(mood()==='triste'?'Tengo poca batería, ¿me cargas?':'¡Te quiero mucho!'))});
-$('mini').addEventListener('click',()=>$('petp').scrollIntoView({behavior:'smooth',block:'center'}));
+
 
 /* nombre del niño */
 $('kedit').addEventListener('click',()=>{$('kin').value=S.name;$('ovKid').classList.add('on');setTimeout(()=>{try{$('kin').focus()}catch(e){}},50)});
@@ -1296,7 +1297,7 @@ document.querySelectorAll('#rail [data-v]').forEach(b=>b.removeAttribute('aria-c
 b2=document.querySelector('#rail [data-v=dia]');setView('dia');
 if(location.hash==='#kirbu'){b2=document.querySelector('#rail [data-v=kirbu]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('kirbu')}
 $('rsal').addEventListener('click',openOut);
-$('mini').addEventListener('click',()=>{if(getComputedStyle($('rail')).display!=='none'){b2=document.querySelector('#rail [data-v=kirbu]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('kirbu')}});
+$('mini').addEventListener('click',()=>showWel());
 $('rset').addEventListener('click',openSet);
 
 /* zona de padres */
@@ -1335,7 +1336,7 @@ let phFor=null,phNew=null;
 function readPh(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
 $('profs').addEventListener('click',e=>{const b=e.target.closest('.pcam');if(!b)return;e.stopPropagation();phFor=b.dataset.ph;$('phin').click()},true);
 $('addph').addEventListener('click',()=>{phFor='new';$('phin').click()});
-$('phin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;readPh(f,url=>{if(phFor==='new'){phNew=url;$('addph').style.backgroundImage=`url(${url})`;$('addph').classList.add('has');return}const p=PR.list.find(x=>x.id===phFor);if(!p)return;p.img=url;savePR();drawWel();drawKav();say('¡Qué linda foto!')})});
+$('phin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;readPh(f,url=>{if(phFor==='new'){phNew=url;$('addph').style.backgroundImage=`url(${url})`;$('addph').classList.add('has');return}const p=PR.list.find(x=>x.id===phFor);if(!p)return;p.img=url;savePR();drawWel();drawKav();if(p===PCUR)renderPet();say('¡Qué linda foto!')})});
 let welSeen=null;try{welSeen=sessionStorage.getItem('pp-wel')}catch(e){}
 if(!welSeen)showWel();
 
@@ -1363,7 +1364,7 @@ function heroDraw(){
   const cur=pend[0],nx=pend[1];cards.forEach(c=>{if(c.classList.contains('now')!==(c===cur))c.classList.toggle('now',c===cur)});const secB=document.querySelector('#tabs .tab[aria-pressed=true]');const sn=secB?secB.textContent.replace(/\d+ de \d+/,'').trim().toLowerCase():'rutina';
   if(cur){const ic=cur.querySelector('svg,img');
     hero2.innerHTML=momTag()+`<span class="kbp"><img src="${KI(actPose(cur.dataset.id))}" alt="Kirbu: ${esc(cur.querySelector('span').textContent)}"></span><span class="lab">${sec===momNow()?'AHORA':'PRIMERO EN LA '+SEC[sec].n.toUpperCase()}</span><p class="now"><b>${esc(cur.querySelector('span').textContent)}</b></p><span class="nx">${nx?'Después: '+esc(nx.querySelector('span').textContent.toLowerCase()):'Es lo último de la '+esc(sn)}</span><button class="ok2" id="hok">¡Listo!</button>`;
-    $('hok').onclick=()=>cur.click();}
+    hero2.querySelector('#hok').onclick=()=>cur.click();}
   else hero2.innerHTML=momTag()+`<span class="kbp"><img src="${KI(cards.length?'p_celebrate':'k_happy')}" alt=""></span><span class="lab">${cards.length?'¡MUY BIEN!':'NADA POR AHORA'}</span><p class="now"><b>${cards.length?'¡Terminaste la '+esc(sn)+'!':'Descansa un ratito'}</b></p>`;
 }
 hero2.addEventListener('click',e=>{if(!e.target.closest('#momb'))return;const o=['m','t','n'];sec=o[(o.indexOf(sec)+1)%3];say(SEC[sec].n);render();heroDraw()});
