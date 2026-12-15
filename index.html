@@ -94,6 +94,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="top">
       <button class="mini" id="mini" aria-label="Mi foto: cambiar de niño"></button>
       <h1 id="hola">¡Hola, Rafaela!</h1>
+      <span class="thpill" id="thpill"></span>
       <button class="kidsw" id="kidsw" aria-label="Cambiar de niño"><b class="kav" id="hkav">R</b><span>Cambiar niño</span></button>
       <button class="kedit" id="kedit" aria-label="Cambiar el nombre"></button>
       <button class="adult" id="adult" aria-label="Ajustes para adultos: mantener presionado"><i></i><span>Adultos · mantener</span></button>
@@ -688,7 +689,14 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .rail .rpad{margin-top:0}
   .rail .rkid{width:80px;min-height:96px;font-size:13px;box-shadow:0 4px 0 #1B1420;border-width:3px}
   .rail .rkid .kav{width:44px;height:44px;font-size:22px}
-  :root[data-th] .card::before,:root[data-th] .panel::before,:root[data-th] .salir::before,:root[data-th] header::after,:root[data-th] header::before,.snow{display:none!important}
+  :root[data-th] .card::before,:root[data-th] .panel::before,:root[data-th] .salir::before,:root[data-th] header::after,:root[data-th] header::before{display:none!important}
+  .snow i{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;color:#9CC9E8;font-size:22px;line-height:1}
+  .snow i::before{content:'❄'}
+  .snow i:nth-child(3n){color:#7FD6C9;font-size:16px}
+  .snow i:nth-child(4n){color:#C9B8E8;font-size:28px}
+  .thpill:not(:empty){display:flex;align-items:center;gap:8px;background:#2E7D32;color:#fff;border:3px solid #1B1420;border-radius:999px;padding:6px 18px 6px 8px;font-weight:900;font-size:18px;margin-left:auto}
+  .thpill svg{width:34px;height:34px}
+  .thpill:not(:empty)~.hstar{margin-left:0}
   :root[data-th] .grid{padding-top:6px;row-gap:16px}
   header{padding:22px 0 6px}
   .top{gap:14px}
@@ -697,7 +705,8 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .mini{width:52px;height:52px;border:3px solid #1B1420!important;box-shadow:none!important}
   .hstar,.kedit{box-shadow:none!important}
   .hstar{border:3px solid #1B1420;background:#fff;padding:6px 16px;font-size:19px}
-  .dcol .today,.dcol .prog{display:none!important}
+  .dcol .prog{display:none!important}
+  .dcol .today{background:#fff;border:3px solid #EADCD0;box-shadow:none!important;border-radius:28px;color:#1B1420}
   .mdh{display:flex;align-items:baseline;justify-content:space-between}
   .mdh h3{font:800 28px/1 'Baloo 2',Nunito,sans-serif;margin:0;color:#1B1420}
   .mdh span{font-weight:900;color:#5C4E63;font-size:16px}
@@ -761,6 +770,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .obot.go{background:#7FD6C9;color:#1B1420;box-shadow:0 5px 0 #1B1420;cursor:pointer}
 }
 .salic{display:none}
+.thpill{display:none}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .oprog,.oback,.olisten,.obot:not(.go){}
 @media (max-width:759px){.oback,.olisten,.oprog{display:none}.obot:not(.go){display:none}.obot.go{display:block;width:100%;margin-top:12px;border:0;background:var(--ok);color:#fff;font-weight:900;font-size:22px;border-radius:999px;padding:14px}.ostep{display:none}}
@@ -1167,6 +1177,7 @@ function renderTheme(){
   if(mon()===9&&n.getMonth()===9&&n.getDate()<31){const d=31-n.getDate();cd='Faltan '+d+' días para Halloween'}
   if(mon()===8&&n.getMonth()===8&&n.getDate()<18){const d=18-n.getDate();cd='Faltan '+d+' días para el 18'}
   $('thcd').textContent=cd;
+  $('thpill').innerHTML=cd?svg(t.d[0],'')+'<span>'+cd+'</span>':'';
   const r=[];for(let i=0;i<14;i++)r.push(svg(t.d[i%t.d.length],''));
   $('throw').innerHTML=r.join('');
 }
