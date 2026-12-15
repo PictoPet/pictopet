@@ -78,6 +78,13 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .bar b{display:block;height:100%;width:0;background:var(--ok);border-radius:999px;transition:width .5s}
 .prog .n{font:900 21px Nunito,sans-serif;white-space:nowrap}
 </style>
+<nav class="rail" id="rail" aria-label="Menú">
+  <span class="logo">Picto<i>Pet</i></span>
+  <button data-v="dia" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Mi día</span></button>
+  <button class="rsal" id="rsal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6q2-3 4 0"/><rect x="5" y="6" width="14" height="15" rx="4"/><path d="M9 14h6"/></svg><span>Salir</span></button>
+  <button data-v="kirbu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L7 2M15 6l2-4"/><rect x="3" y="6" width="18" height="14" rx="4"/><rect x="7" y="9" width="10" height="8" rx="2"/></svg><span>Kirbu</span></button>
+  <button class="rpad" id="rpad" data-v="padres" aria-label="Padres: mantener presionado"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Padres</span></button>
+</nav>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="thm"><div class="wrap"><span class="lab" id="thlab"></span><span class="cd" id="thcd"></span><div class="deco" id="throw"></div></div></div>
 <div class="lights" id="lights" aria-hidden="true"></div>
@@ -224,6 +231,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .tip{background:color-mix(in srgb,var(--star) 22%,var(--card));border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
 </style>
 <section class="plan wrap" aria-label="Plan para adultos">
+  <div class="vhead"><h2>Zona de padres</h2><button class="big" id="rset">Ajustes</button></div>
   <details>
     <summary>Para adultos: plan de lectura (mañana)</summary>
     <div class="pb">
@@ -481,17 +489,35 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .big{background:var(--ok);color:#1B1420}
 .tab[aria-pressed=true]{background:var(--cream);border-color:var(--n);color:#1B1420}
 .card.ok{background:color-mix(in srgb,var(--t) 30%,var(--card))}
-@media (min-width:1000px) and (orientation:landscape){
-  body{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,34vw,440px);align-items:start}
-  body>*{grid-column:1}
-  body>.duo{grid-column:2;grid-row:1/span 8;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:16px 16px 24px;max-width:none;margin:0;border-left:4px solid var(--ol);background:var(--bg)}
-  body>.duo .panel{padding:16px}
-  body>.duo .stage button{width:min(260px,80%)}
-  body>.ov,body>.snow,body>.toast,body>.pill{grid-column:auto}
-  .wrap{max-width:none;width:100%;margin:0;padding:0 28px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
-  .card .p{width:min(120px,80%)}
-  .top h1{font-size:40px}
+.rail{display:none}
+.vhead{display:none}
+@media (min-width:760px){
+  body{padding-left:132px}
+  .rail{display:flex;position:fixed;left:0;top:0;bottom:0;width:132px;z-index:5;flex-direction:column;align-items:center;gap:14px;padding:20px 0;background:var(--card);border-right:4px solid var(--ol);overflow-y:auto}
+  .rail .logo{font:900 22px/1 Nunito,sans-serif;margin-bottom:12px}.rail .logo i{font-style:normal;color:var(--pink)}
+  .rail button{width:104px;min-height:96px;border:4px solid transparent;background:transparent;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:17px;color:var(--soft);position:relative;overflow:hidden}
+  .rail button svg{width:40px;height:40px;position:relative}.rail button span{position:relative}
+  .rail button[aria-current=page]{background:var(--cream);border-color:var(--n);color:#5A1A6E}
+  .rail .rsal{background:var(--pink);border-color:var(--ol);color:#1B1420;box-shadow:0 4px 0 var(--ol)}
+  .rail .rpad{margin-top:auto}
+  .rail .rpad i{position:absolute;inset:0;background:rgba(90,26,110,.25);transform:scaleY(0);transform-origin:bottom;transition:transform .1s}
+  .rail .rpad.hold i{transform:scaleY(1);transition:transform 1.5s linear}
+  #salir,.adult{display:none}
+  .wrap{max-width:none;padding:0 32px}
+  body:not([data-view=dia]) :is(.thm,.lights,header,main){display:none!important}
+  body:not([data-view=kirbu]) :is(.duo,.week){display:none!important}
+  body:not([data-view=padres]) .plan{display:none!important}
+  body[data-view=kirbu] .duo{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-top:28px}
+  body[data-view=kirbu] .stage button{width:min(320px,80%)}
+  body[data-view=padres] .vhead{display:flex}
+  .vhead{align-items:center;justify-content:space-between;gap:16px;padding-top:28px}
+  .vhead h2{font:900 36px/1.1 Nunito,sans-serif;margin:0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+  .card .p{width:min(124px,80%)}
+  .top h1{font-size:42px}
+  #ovOut{padding:0}
+  #ovOut .out{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;border:0;padding:32px 48px;display:flex;flex-direction:column;justify-content:center}
+  #ovOut .out .hero :is(svg,img){width:min(300px,40vh)}
 }
 </style>
 <div class="ov" id="ovKid"><div class="party"><h2>¿Cómo te llamas?</h2><p>Escribe el nombre que aparecerá en PictoPet.</p><input id="kin" maxlength="20" aria-label="Nombre"><div class="tacts" style="margin-top:14px"><button class="big" id="kok">Guardar</button><button class="btn2" id="kx">Cancelar</button></div></div></div>
@@ -1103,6 +1129,24 @@ $('salir').addEventListener('click',openOut);
 $('citaset').addEventListener('click',e=>{const b=e.target.closest('button[data-ck]');if(!b)return;setCancel(b.dataset.ck,b.dataset.ci,b.dataset.cv==='1');drawSet()});
 $('packset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=S.pack[b.dataset.pd],i=a.indexOf(b.dataset.pi);i>-1?a.splice(i,1):a.push(b.dataset.pi);save();drawSet()});
 
+
+/* barra lateral (iPad) */
+function setView(v){document.body.dataset.view=v;document.querySelectorAll('#rail [data-v]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));if(b2)b2.setAttribute('aria-current','page');window.scrollTo(0,0)}
+let b2=null;
+document.body.dataset.view='dia';
+$('rail').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.id==='rpad')return;document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=b;setView(b.dataset.v)});
+document.querySelectorAll('#rail [data-v]').forEach(b=>b.removeAttribute('aria-current'));
+b2=document.querySelector('#rail [data-v=dia]');setView('dia');
+if(location.hash==='#kirbu'){b2=document.querySelector('#rail [data-v=kirbu]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('kirbu')}
+$('rsal').addEventListener('click',openOut);
+$('mini').addEventListener('click',()=>{if(getComputedStyle($('rail')).display!=='none'){b2=document.querySelector('#rail [data-v=kirbu]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('kirbu')}});
+$('rset').addEventListener('click',openSet);
+{const rp=$('rpad');let rt=null;
+const go=()=>{document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=rp;setView('padres')};
+rp.addEventListener('pointerdown',e=>{e.preventDefault();rp.classList.add('hold');rt=setTimeout(()=>{rp.classList.remove('hold');go()},1500)});
+['pointerup','pointerleave','pointercancel'].forEach(t=>rp.addEventListener(t,()=>{if(rt&&rp.classList.contains('hold'))say('Mantén presionado para entrar.');clearTimeout(rt);rp.classList.remove('hold')}));
+rp.addEventListener('contextmenu',e=>e.preventDefault());
+rp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});}
 /* ajustes: mantener presionado 1.5 s */
 const ad=$('adult');let ht=null;
 const start=e=>{e.preventDefault();ad.classList.add('hold');ht=setTimeout(()=>{ad.classList.remove('hold');openSet()},1500)};
