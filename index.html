@@ -513,7 +513,7 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .card.ok{background:color-mix(in srgb,var(--t) 30%,var(--card))}
 .rail{display:none}
 .vhead{display:none}
-@media (min-width:760px){
+@media all{
   body{padding-left:132px}
   .rail{display:flex;position:fixed;left:0;top:0;bottom:0;width:132px;z-index:5;flex-direction:column;align-items:center;gap:14px;padding:20px 0;background:var(--card);border-right:4px solid var(--ol);overflow-y:auto}
   .rail .logo{font:900 22px/1 Nunito,sans-serif;margin-bottom:12px}.rail .logo i{font-style:normal;color:var(--pink)}
@@ -678,12 +678,11 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
 .kav{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:3px solid #1B1420;background:#E85281;color:#fff;font:900 22px/1 'Baloo 2',Nunito,sans-serif;flex:none}
 .rail .rkid{background:#FFC93C;border:4px solid #1B1420;color:#1B1420;box-shadow:0 5px 0 #1B1420;min-height:112px;font-size:15px;line-height:1.05;text-align:center}
 .rail .rkid .kav{width:52px;height:52px;font-size:26px}
-@media (max-width:759px){.top .kidsw{order:9;flex:1 1 100%;justify-content:center}.top .adult{order:10}}
-@media (min-width:760px){.top .kidsw{display:none}}
+.top .kidsw{display:none}
 </style>
 <style id="pdf-look">
 /* Aspecto del PDF de diseño (iPad) */
-@media (min-width:760px){
+@media all{
   body{background:#FFF4EA!important;background-image:none!important;padding-left:104px}
   .rail{width:104px;background:#fff!important;border-right:4px solid #1B1420;gap:10px;padding:16px 0}
   .rail .logo{font-size:19px!important;margin-bottom:10px}
@@ -774,7 +773,71 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
 .thpill{display:none}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .oprog,.oback,.olisten,.obot:not(.go){}
-@media (max-width:759px){.oback,.olisten,.oprog{display:none}.obot:not(.go){display:none}.obot.go{display:block;width:100%;margin-top:12px;border:0;background:var(--ok);color:#fff;font-weight:900;font-size:22px;border-radius:999px;padding:14px}.ostep{display:none}}
+/* Teléfono: mismo diseño del PDF en vertical */
+@media (max-width:759px){
+  body{padding-left:0!important;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .rail{top:auto!important;bottom:0;left:0;right:0;width:auto!important;height:auto;flex-direction:row!important;justify-content:space-around;align-items:stretch;padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;border-right:0!important;border-top:4px solid #1B1420;gap:2px!important;overflow:visible!important}
+  .rail .logo{display:none!important}
+  .rail button{width:auto!important;flex:1 1 0;min-width:0;min-height:66px!important;font-size:12px!important;padding:4px 2px;border-radius:16px!important}
+  .rail button svg{width:26px!important;height:26px!important}
+  .rail .rkid{min-height:66px!important;font-size:11px!important;box-shadow:0 3px 0 #1B1420!important}
+  .rail .rkid .kav{width:30px!important;height:30px!important;font-size:15px!important;border-width:2px}
+  .wrap{padding:0 14px!important}
+  header{padding:14px 0 4px!important}
+  .top{flex-wrap:wrap;gap:10px!important}
+  .top h1{font-size:24px!important;flex:1;min-width:0}
+  .mini{width:46px!important;height:46px!important}
+  .thpill:not(:empty){order:5;flex:1 1 100%;margin-left:0!important;justify-content:center;font-size:16px;padding:4px 14px 4px 6px}
+  .thpill svg{width:28px;height:28px}
+  .hstar{padding:4px 12px!important;font-size:17px!important}
+  main.wrap{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding-bottom:16px!important}
+  .hero2{grid-row:auto!important;position:static!important;display:grid!important;grid-template-columns:120px minmax(0,1fr);text-align:left;justify-items:start;align-items:center;column-gap:14px;row-gap:4px;padding:16px!important;border-radius:28px!important}
+  .hero2 .mom{grid-column:1/-1;justify-self:center;font-size:20px!important;min-height:52px!important;padding:4px 16px 4px 6px!important}
+  .hero2 .mom svg{width:36px!important;height:36px!important}
+  .hero2 .kbp{width:120px!important;grid-row:2/span 3;grid-column:1}
+  .hero2 :is(.lab,.now,.nx){grid-column:2}
+  .hero2 .now b{font-size:26px!important}
+  .hero2 .nx{font-size:15px!important}
+  .hero2 .ok2{grid-column:1/-1;font-size:22px!important;min-height:56px!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  .grid .card span{font-size:16px!important}
+  .mdh h3{font-size:24px!important}
+  .dcol .today{padding:14px!important;grid-template-columns:84px minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+  .today .cal{width:84px!important}.today .cal .q{font-size:44px}.today .cal .num{font-size:38px}
+  .today h2{font-size:24px!important}
+  .toast{bottom:calc(100px + env(safe-area-inset-bottom))!important}
+  .toast:not(.on){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+  #ovOut .out{grid-template-rows:auto auto!important;align-content:start!important}
+  #ovOut .og,.oR{flex:none!important;min-height:auto!important}
+  .obot{margin-top:4px!important}
+  .today .cal b{font-size:13px!important}
+  .welin{gap:16px!important}.wl{gap:6px!important}.wlogo{font-size:40px!important}.wl img{width:150px!important}
+  .wr h1{font-size:30px!important}.wr>p{font-size:18px!important}
+  .prof i{width:100px!important;height:100px!important;font-size:42px!important}.pcam{top:64px!important}
+  body[data-view=kirbu] .petbox{grid-template-columns:minmax(0,1fr)!important}
+  body[data-view=kirbu] .petbox>*,body[data-view=kirbu] .petbox .stage{grid-column:1!important;grid-row:auto!important}
+  body[data-view=kirbu] .petbox .stage{min-height:340px!important}
+  body[data-view=kirbu] .care button{min-height:64px!important;font-size:19px!important}
+  .h2c h2,.vhead h2{font-size:30px!important}
+  .kbub{max-width:52%;font-size:15px}
+  #ovOut{padding:0!important}
+  #ovOut .out{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr);gap:12px!important;padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;overflow:auto}
+  .oL{display:grid!important;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"b b" "k t" "k s" "k l";column-gap:12px;row-gap:2px;padding:12px!important;border-radius:24px!important;text-align:left!important;align-items:center}
+  .oL .oback{grid-area:b;padding:6px 14px!important;font-size:15px!important}
+  .oL .kbp{grid-area:k;width:96px!important;margin:0!important}
+  .oL h2{grid-area:t;font-size:26px!important;margin:0!important}
+  .oL .sub2{grid-area:s;font-size:15px!important}
+  .oL .olisten{grid-area:l;justify-self:start;margin:4px 0 0!important;padding:8px 16px!important;font-size:15px!important}
+  .oR{gap:12px!important}
+  .oprog{font-size:15px!important}
+  #ovOut .og{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:12px!important}
+  #ovOut .ob{min-height:130px!important;font-size:18px!important;border-radius:22px!important}
+  #ovOut .ob svg{width:min(110px,70%)!important}
+  .ostep{font-size:26px!important;padding:16px;border-radius:24px!important}
+  .obot{padding:14px!important;font-size:20px!important}
+  .gate{margin:20px auto!important;padding:20px!important}
+  .gans button{min-height:60px!important}
+}
 </style>
 <div class="ov" id="ovKid"><div class="party"><h2>¿Cómo te llamas?</h2><p>Escribe el nombre que aparecerá en PictoPet.</p><input id="kin" maxlength="20" aria-label="Nombre"><div class="tacts" style="margin-top:14px"><button class="big" id="kok">Guardar</button><button class="btn2" id="kx">Cancelar</button></div></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Deshacer</button></div>
@@ -1469,7 +1532,7 @@ if(!welSeen)showWel();
 
 
 /* pantallas del prototipo en iPad */
-const WIDE=matchMedia('(min-width:760px)');
+const WIDE=matchMedia('all');
 const hero2=document.createElement('section');hero2.className='hero2';hero2.id='hero2';hero2.setAttribute('aria-live','polite');
 const dcol=document.createElement('div');dcol.className='dcol';
 const hst=document.createElement('div');hst.className='hstar';hst.id='hstar';
