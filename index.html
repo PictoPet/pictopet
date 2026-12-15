@@ -443,6 +443,27 @@ header{border-bottom:4px solid var(--ol)}
 .cita.cx{opacity:.6;text-decoration:line-through;border-style:dashed}
 </style>
 <style>
+.kb{position:relative;width:100%}
+.kb>img{display:block;width:100%;height:auto;transform-origin:50% 100%}
+.kb.walk{animation:sway 6s ease-in-out infinite}
+.kb.walk>img,.kb.egg>img{animation:bob2 1.6s ease-in-out infinite}
+.kb.sleep>img{animation:breath 3.2s ease-in-out infinite}
+.kb .off{position:absolute;left:24.1%;top:18.3%;width:53.9%;height:35.6%;background:#14121f;border-radius:14%/18%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8%}
+.kb.egg .off{display:flex}
+.kb .off span{color:#4FBFA8;font:900 clamp(11px,2.4vw,16px) Nunito,sans-serif}
+.kb .off b{display:block;width:70%;height:14%;border:3px solid #4FBFA8;overflow:hidden}
+.kb .off b i{display:block;height:100%;background:#4FBFA8;transition:width .5s}
+.kb .zz{display:none}.kb.sleep .zz{display:block}
+@keyframes sway{0%,100%{transform:translateX(0)}25%{transform:translateX(9%) rotate(2deg)}75%{transform:translateX(-9%) rotate(-2deg)}}
+@keyframes bob2{50%{transform:translateY(-3%) scale(1.01,.99)}}
+.mini img{width:100%;height:100%;object-fit:contain}
+.kbp{position:relative;display:inline-block;width:min(240px,58vw);animation:pop .4s}
+.kbp>img{width:100%!important;height:auto!important;animation:none!important}
+.kbp .scr{position:absolute;left:14.6%;top:13.5%;width:52.6%;height:43.5%;display:grid;place-items:center}
+.kbp .scr svg{width:62%;height:auto}
+#nmpic img,#ppic2 img{width:auto!important;height:190px!important;max-width:100%;object-fit:contain;image-rendering:auto!important}
+</style>
+<style>
 .kedit{border:3px solid currentColor;background:rgba(255,255,255,.35);width:44px;height:44px;padding:5px;flex:none;border-radius:12px}
 .kedit svg{width:100%;height:100%}
 #kin{font:900 24px Nunito,sans-serif;text-align:center;width:100%;padding:12px;border:4px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px;border-radius:12px}
@@ -492,7 +513,6 @@ header{border-bottom:4px solid var(--ol)}
   <p class="hint2">Un día completo da unos 30 puntos. Con una meta de 400, puede lograrla en dos semanas o más.</p>
   <h3>Mascota</h3>
   <label class="f">Nombre <input type="text" id="pnm" maxlength="16"></label>
-  <div class="f">Color <span class="cols" id="pcol"></span></div>
   <h3>Antes de salir: qué llevar en la mochila</h3>
   <p class="hint2">Si un lugar no tiene nada marcado, la respuesta correcta a "¿Llevo mochila?" es No.</p>
   <div id="packset"></div>
@@ -557,6 +577,8 @@ campana:`<path d="M50 14q-24 0-26 34l-6 22h64l-6-22q-2-34-26-34z" fill="#FFCA28"
 baston:`<path d="M40 92V34a14 14 0 0 1 28 0v6" fill="none" stroke="#2b2d42" stroke-width="17" stroke-linecap="round"/><path d="M40 92V34a14 14 0 0 1 28 0v6" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/><path d="M40 92V34a14 14 0 0 1 28 0v6" fill="none" stroke="#E53935" stroke-width="10" stroke-dasharray="7 7"/>`,
 muneco:`<circle cx="50" cy="70" r="22" fill="#ffffff" ${K}/><circle cx="50" cy="36" r="16" fill="#ffffff" ${K}/><rect x="34" y="16" width="32" height="7" fill="#2b2d42"/><rect x="40" y="4" width="20" height="14" fill="#2b2d42"/><circle cx="44" cy="34" r="2.5" fill="#2b2d42"/><circle cx="56" cy="34" r="2.5" fill="#2b2d42"/><path d="M50 39l11 3-11 3z" fill="#FB8C00"/><path d="M34 51h32" stroke="#E53935" stroke-width="7"/><circle cx="50" cy="64" r="3" fill="#2b2d42"/><circle cx="50" cy="76" r="3" fill="#2b2d42"/>`,
 calcetin:`<path d="M34 12h30v44l14 14q6 8 0 16t-16 0L34 64z" fill="#E53935" ${K}/><rect x="30" y="8" width="38" height="16" fill="#ffffff" ${K}/>`,
+bateria:`<rect x="12" y="30" width="68" height="40" rx="6" fill="#fff" ${K}/><rect x="80" y="42" width="8" height="16" rx="2" fill="#2b2d42"/><rect x="18" y="36" width="44" height="28" rx="3" fill="#2fbf71"/><path d="M52 30L36 52h12l-5 18 18-24H49z" fill="#FFCA28" ${K}/>`,
+control:`<rect x="8" y="32" width="84" height="38" rx="19" fill="#B0BEC5" ${K}/><path d="M28 42v18M19 51h18" stroke="#2b2d42" stroke-width="6" stroke-linecap="round"/><circle cx="66" cy="46" r="5" fill="#EF5350"/><circle cx="77" cy="57" r="5" fill="#42A5F5"/>`,
 comer:`<path d="M50 30q-26-12-34 14t16 42q10 4 18-2q8 6 18 2q24-16 16-42t-34-14z" fill="#EF5350" ${K}/><path d="M50 30q0-14 10-20" stroke="#6D4C41" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 22q14-10 22 0q-12 8-22 0z" fill="#66BB6A"/>`,
 jugar:`<circle cx="50" cy="50" r="34" fill="#FFCA28" ${K}/><path d="M16 50h68M50 16q-20 34 0 68M50 16q20 34 0 68" fill="none" stroke="#EF5350" stroke-width="4"/>`,
 burbujas:`<g fill="#E1F5FE" stroke="#4FC3F7" stroke-width="4"><circle cx="38" cy="58" r="22"/><circle cx="70" cy="38" r="14"/><circle cx="72" cy="74" r="10"/></g><path d="M28 50q4-8 12-8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
@@ -686,7 +708,7 @@ const DEST={terapia:{t:'Terapia',i:'terapia'},colegio:{t:'Colegio',i:'colegio',s
 const ITEMS={agua:'Botella de agua',colacion:'Colación',estuche:'Estuche',cuaderno:'Cuaderno',libreta:'Libreta de comunicaciones',dibujar:'Cuaderno de dibujo',chaqueta:'Chaqueta',audifonos:'Audífonos',juguete:'Peluche',panuelos:'Pañuelos'};
 const ITI={dibujar:'dibujar'};
 const PDEF={terapia:['agua','colacion','panuelos'],colegio:['estuche','cuaderno','libreta','colacion','agua'],paseo:[],compras:[],medico:[],visita:[]};
-const STG=[0,5,30,80,160],SN=['Huevito','Bebé','Pequeño','Grande','Adulto'];
+const STG=[0,5,30,80,160],SN=['Apagado','Versión 1.0','Versión 2.0','Versión 3.0','Versión Súper'];
 
 const KEY='rutina-rafaela-v1';
 let S=null;
@@ -694,7 +716,8 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||typeof S!=='object')S={};
 S.name=S.name||'Rafaela';if(S.sound===undefined)S.sound=true;S.items=S.items||{};S.log=S.log||{};S.mode=S.mode||'vac';
 S.choice=S.choice||{};S.theme=S.theme||'auto';S.prize=S.prize||{name:'',goal:400};
-S.pet=S.pet||{name:'Pompón',col:PCOL[0],xp:0,tok:0,h:60,a:60,l:60,day:null};
+S.pet=S.pet||{name:'Kirbu',col:PCOL[0],xp:0,tok:0,h:60,a:60,l:60,day:null};
+if(S.pet.name==='Pompón')S.pet.name='Kirbu';
 S.pack=S.pack||{};S.out=S.out||{};S.cancel=S.cancel||{};
 Object.keys(PDEF).forEach(k=>{if(!S.pack[k])S.pack[k]=PDEF[k].slice()});
 DEF.forEach(d=>{if(!S.items[d.id])S.items[d.id]={on:true,days:(d.days||ALL).slice()}});
@@ -714,7 +737,7 @@ const done=()=>S.log[today]||[];
 let VOICES=[];
 const loadVoices=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if($('ovSet').classList.contains('on'))drawVoice()}}catch(e){}
 const pickVoice=()=>VOICES.find(v=>v.voiceURI===S.voice)||VOICES.find(v=>/^es[-_]CL/i.test(v.lang))||VOICES.find(v=>/^es[-_](MX|US|419)/i.test(v.lang))||VOICES.find(v=>/^es/i.test(v.lang));
-const say=t=>{if(!S.sound)return;try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='es-CL';u.rate=S.rate||.9;u.pitch=S.pitch||1;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
+const say=t=>{if(!S.sound)return;try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='es-CL';u.rate=S.rate||.9;u.pitch=S.pitch||1;u.onend=u.onerror=()=>talk(0);speechSynthesis.cancel();speechSynthesis.speak(u);talk(Math.min(9000,600+t.length*75));}catch(e){}};
 const durTxt=m=>m>=60?(m/60)+' hora':m+' min';
 const hrSay=hr=>{const n=+hr.split(':')[0];return n===1||n===13?'a la una':'a las '+(n>12?n-12:n)};
 const check="<span class='ck'></span>";
@@ -757,43 +780,52 @@ function petInner(eat,blink){
   return s;
 }
 const sleeping=()=>{const h=new Date().getHours();return h>=21||h<7};
-function renderPet(eat){
-  const p=S.pet,st=stage(p.xp);
+/* Kirbu */
+const KI=n=>'kirbu/'+n+'.webp';
+['k_happy','k_blink','k_talkopen','k_talkclosed','p_sleeping','p_lowbat','p_wave','p_charging','p_playing','p_cleaning','p_celebrate','p_present','p_ready','p_almost','p_thinking'].forEach(n=>{const im=new Image();im.src=KI(n)});
+let petAct=null,actT=null,talkI=null,talkT=null,talking=false;
+function baseImg(){const st=stage(S.pet.xp);if(petAct)return petAct;if(st===0)return 'k_happy';if(sleeping())return 'p_sleeping';const m=mood();return m==='triste'?'p_lowbat':m==='ok'?'k_talkclosed':'k_happy'}
+function idleFace(){const n=baseImg();return !petAct&&stage(S.pet.xp)>0&&(n==='k_happy'||n==='k_talkclosed')}
+function setKb(n){const im=document.getElementById('kbimg');if(im&&im.dataset.n!==n){im.dataset.n=n;im.src=KI(n)}}
+function act(n,ms){petAct=n;clearTimeout(actT);renderPet();actT=setTimeout(()=>{petAct=null;renderPet()},ms)}
+function talk(ms){clearInterval(talkI);clearTimeout(talkT);if(!ms){talking=false;if(idleFace())setKb(baseImg());return}talking=true;let o=0;talkI=setInterval(()=>{if(!idleFace())return;o^=1;setKb(o?'k_talkopen':'k_talkclosed')},170);talkT=setTimeout(()=>talk(0),ms)}
+function renderPet(){
+  const p=S.pet,st=stage(p.xp),sl=st>0&&sleeping(),md=mood();
   $('pname').textContent=p.name;
-  $('pstage').textContent=SN[st]+(st&&sleeping()?' · está durmiendo':st?' · está '+(mood()==='feliz'?'feliz':mood()==='ok'?'tranquilo':'triste, ¡cuídalo!'):' · ¡cuídalo para que nazca!');
-  const btn=$('petbtn');let pw=btn.querySelector('.pw');
-  if(!pw){btn.innerHTML='<div class="pw"><span class="fa"></span><span class="fb"></span><span class="zz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span></div>';pw=btn.querySelector('.pw')}
-  const sl=st>0&&!eat&&sleeping();
-  const cls='pw'+(st===0?' egg':sl?' sleep':mood()==='triste'?'':' walk');if(pw.className.replace(' bl','')!==cls)pw.className=cls;
-  setPix(pw.querySelector('.fa'),petInner(eat,sl),200,64);setPix(pw.querySelector('.fb'),petInner(false,true),200,64);
-  setPix($('mini'),petInner(),200,64);$('pedit').innerHTML=svg('lapiz','');
-  const M=[['h','comer','Comida','#EF5350'],['a','corazon','Alegría','#EC407A'],['l','burbujas','Limpieza','#29B6F6']];
+  $('pstage').textContent=st===0?'Apagado · ¡cuídalo para encenderlo!':SN[st]+(sl?' · está durmiendo':' · '+(md==='feliz'?'está feliz':md==='ok'?'está tranquilo':'tiene poca batería, ¡cuídalo!'));
+  const btn=$('petbtn');let kb=btn.querySelector('.kb');
+  if(!kb){btn.innerHTML='<div class="kb"><img id="kbimg" alt=""><span class="off"><span>Cargando…</span><b><i id="kbbar"></i></b></span><span class="zz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span></div>';kb=btn.querySelector('.kb')}
+  const n=baseImg();
+  kb.className='kb'+(st===0?' egg':sl&&!petAct?' sleep':(n.startsWith('k_')?' walk':''));
+  if(!(talking&&idleFace()))setKb(n);
+  $('kbbar').style.width=Math.min(100,p.xp/STG[1]*100)+'%';
+  $('mini').innerHTML=`<img src="${KI(sl?'p_sleeping':'k_happy')}" alt="">`;
+  $('pedit').innerHTML=svg('lapiz','');
+  const M=[['h','bateria','Batería','#2fbf71'],['a','corazon','Alegría','#EC407A'],['l','burbujas','Limpieza','#29B6F6']];
   $('meters').innerHTML=M.map(m=>`<div class="mt">${svg(m[1],'')}<span>${m[2]}</span><span class="tr"><b style="width:${p[m[0]]}%;background:${m[3]}"></b></span></div>`).join('');
   $('tok').innerHTML=`${svg('estrella','')}<span>${p.tok} ${p.tok===1?'estrellita':'estrellitas'} para cuidarlo</span>`;
-  const L={h:['comer','Comer'],a:['jugar','Jugar'],l:['burbujas','Bañar']};
+  const L={h:['bateria','Cargar'],a:['control','Jugar'],l:['burbujas','Limpiar']};
   ['h','a','l'].forEach(k=>{const b=$('c-'+k);b.innerHTML=svg(L[k][0],'')+L[k][1];b.disabled=p.tok<1});
   const nx=STG[st+1];
-  $('grow').textContent=nx?'Le faltan '+(nx-p.xp)+' cuidados para '+(st===0?'nacer':'crecer')+'. Cada logro te da 1 estrellita.':'¡Ya es adulto! Sigue cuidándolo para que esté feliz.';
+  $('grow').textContent=nx?'Le faltan '+(nx-p.xp)+' cuidados para '+(st===0?'encenderse':'actualizarse')+'. Cada logro te da 1 estrellita.':'¡Ya es Versión Súper! Sigue cuidándolo para que esté feliz.';
 }
 function care(k){
   const p=S.pet;
   if(p.tok<1){say('Haz un logro para ganar estrellitas');return}
   const before=stage(p.xp);
   p.tok--;p[k]=Math.min(100,p[k]+25);p.xp++;save();
-  const ic={h:'comer',a:'jugar',l:'burbujas'}[k];
-  renderPet(k==='h');
-  const btn=$('petbtn');btn.classList.remove('hop');void btn.offsetWidth;btn.classList.add('hop');
-  const f=document.createElement('div');f.className='fly';f.innerHTML=svg(ic,'');$('stage').appendChild(f);setTimeout(()=>{f.remove();renderPet()},900);
   const after=stage(p.xp);
-  if(after>before)setTimeout(()=>party(after===1?'¡Nació '+p.name+'!':'¡'+p.name+' creció!',after===1?'Salió del huevito. ¡Ahora es tu mascota!':'Ahora es '+SN[after].toLowerCase()+'. Lo estás cuidando muy bien.','PET'),700);
-  else say({h:'¡Ñam ñam! Qué rico.',a:'¡Qué divertido jugar contigo!',l:'¡Quedé limpiecito!'}[k]);
+  if(after>0)act({h:'p_charging',a:'p_playing',l:'p_cleaning'}[k],2400);else renderPet();
+  const f=document.createElement('div');f.className='fly';f.innerHTML=svg({h:'bateria',a:'control',l:'burbujas'}[k],'');$('stage').appendChild(f);setTimeout(()=>f.remove(),900);
+  if(after>before)setTimeout(()=>party(after===1?'¡'+p.name+' se encendió!':'¡'+p.name+' se actualizó!',after===1?'Ya está listo para acompañarte todos los días.':'Ahora es '+SN[after]+'. Lo estás cuidando muy bien.','PET'),900);
+  else say({h:'¡Batería cargada!',a:'¡Qué divertido jugar contigo!',l:'¡Mi pantalla quedó brillante!'}[k]);
 }
 
 function hearts(){if(!stage(S.pet.xp))return;[-60,0,50].forEach((x,i)=>{const h=document.createElement('div');h.className='heart';h.style.setProperty('--x',x+'px');h.style.animationDelay=(i*.15)+'s';h.innerHTML=svg('corazon','');$('stage').appendChild(h);setTimeout(()=>h.remove(),1700)})}
-setInterval(()=>{const pw=document.querySelector('#petbtn .pw');if(!pw||/egg|sleep/.test(pw.className))return;pw.classList.add('bl');setTimeout(()=>pw.classList.remove('bl'),170)},3600);
+setInterval(()=>{if(talking||!idleFace())return;setKb('k_blink');setTimeout(()=>{if(!talking&&idleFace())setKb(baseImg())},160)},3600);
 /* nombre de la mascota */
-const NAMES=['Pompón','Copito','Galleta','Nube','Mochi','Luna','Bombón','Estrellita'];
-function openName(){$('nmin').value=S.pet.name;setPix($('nmpic'),petInner(),200,64);$('nmsug').innerHTML=NAMES.map(n=>`<button>${n}</button>`).join('');$('ovName').classList.add('on');say('¿Cómo se llama tu mascota?')}
+const NAMES=['Kirbu','Kirbito','Pixel','Chispa','Bip','Tele','Lucecita','Pantallita'];
+function openName(){$('nmin').value=S.pet.name;$('nmpic').innerHTML=`<img src="${KI('k_happy')}" alt="">`;$('nmsug').innerHTML=NAMES.map(n=>`<button>${n}</button>`).join('');$('ovName').classList.add('on');say('¿Cómo se llama tu mascota?')}
 $('pedit').addEventListener('click',openName);
 $('nmsug').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('nmin').value=b.textContent;say(b.textContent)});
 $('nmok').addEventListener('click',()=>{const v=$('nmin').value.trim();if(v){S.pet.name=v.slice(0,16);save()}$('ovName').classList.remove('on');renderPet();say('¡Hola! Ahora me llamo '+S.pet.name+'.')});
@@ -901,7 +933,7 @@ function week(){
 let last=null,tt=null;
 function toast(msg){$('tmsg').textContent=msg;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
 const starPicOld='<svg viewBox="0 0 100 100"><path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3z" fill="#ffc93c" stroke="#e0a100" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="48" r="4" fill="#1d2040"/><circle cx="60" cy="48" r="4" fill="#1d2040"/><path d="M40 60q10 9 20 0" stroke="#1d2040" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-function party(t,p,pic){if(pic==='PET')setPix($('ppic2'),petInner(),200,64);else $('ppic2').innerHTML=pic||svg('estrellacara','');$('ptitle').textContent=t;$('ptext').textContent=p;$('ovParty').classList.add('on');say(t+' '+p)}
+function party(t,p,pic){$('ppic2').innerHTML=(!pic||pic==='PET')?`<img src="${KI('p_celebrate')}" alt="">`:pic;$('ptitle').textContent=t;$('ptext').textContent=p;$('ovParty').classList.add('on');say(t+' '+p)}
 function mark(id,extra){
   const d=DEF.find(x=>x.id===id),dn=S.log[today]||(S.log[today]=[]);
   if(dn.includes(id))return;
@@ -979,7 +1011,7 @@ $('ciclose').addEventListener('click',()=>$('ovCita').classList.remove('on'));
 $('undo').addEventListener('click',()=>{const dn=S.log[today]||[];const i=dn.indexOf(last);if(i>-1){dn.splice(i,1);if(S.pet.tok>0)S.pet.tok--}save();render();$('toast').classList.remove('on')});
 $('pclose').addEventListener('click',()=>{$('ovParty').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}});
 document.querySelector('.care').addEventListener('click',e=>{const b=e.target.closest('button');if(b)care(b.dataset.k)});
-$('petbtn').addEventListener('click',()=>{const b=$('petbtn');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');const st=stage(S.pet.xp);hearts();if(st>0&&sleeping()){say('Shh. '+S.pet.name+' está durmiendo. ¡Buenas noches!');return}say(st===0?'Es un huevito. Cuídalo para que nazca.':'¡Hola! Soy '+S.pet.name+'. '+(mood()==='triste'?'Tengo hambre, ¿me cuidas?':'¡Te quiero mucho!'))});
+$('petbtn').addEventListener('click',()=>{const b=$('petbtn');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');const st=stage(S.pet.xp);hearts();if(st>0&&sleeping()){say('Shh. '+S.pet.name+' está durmiendo. ¡Buenas noches!');return}if(st===0){say(S.pet.name+' está apagado. Cuídalo para que se encienda.');return}if(mood()!=='triste')act('p_wave',1600);say('¡Hola! Soy '+S.pet.name+'. '+(mood()==='triste'?'Tengo poca batería, ¿me cargas?':'¡Te quiero mucho!'))});
 $('mini').addEventListener('click',()=>$('petp').scrollIntoView({behavior:'smooth',block:'center'}));
 
 /* nombre del niño */
@@ -1008,16 +1040,16 @@ function outRender(){
     h=`<h2>¿A dónde vamos?</h2><div class="og">${Object.keys(DEST).filter(d=>!(DEST[d].sc&&S.mode==='vac')).map(d=>`<button class="ob" data-dest="${d}">${svg(DEST[d].i,'')}${DEST[d].t}</button>`).join('')}</div>`;
     say('¿A dónde vamos?');
   }else if(STEPTX[k]){
-    h=`<h2>${STEPTX[k][0]}</h2><div class="hero">${svg(STEPTX[k][1],'')}</div><p class="sub2">Antes de ir a ${esc(DEST[O.dest].t.toLowerCase())}</p><button class="big" data-next="1">¡Listo!</button>`;
+    h=`<h2>${STEPTX[k][0]}</h2><div class="hero"><span class="kbp"><img src="${KI('p_present')}" alt=""><span class="scr">${svg(STEPTX[k][1],'')}</span></span></div><p class="sub2">Antes de ir a ${esc(DEST[O.dest].t.toLowerCase())}</p><button class="big" data-next="1">¡Listo!</button>`;
     say(STEPTX[k][0]);
   }else if(k==='mochila'){
-    h=`<h2>¿Llevo mochila?</h2><div class="hero">${svg('mochila','')}</div><div class="og" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="ob" data-bag="1">${svg('si','')}Sí</button><button class="ob" data-bag="0">${svg('no','')}No</button></div>`;
+    h=`<h2>¿Llevo mochila?</h2><div class="hero"><span class="kbp"><img id="bagk" src="${KI('p_present')}" alt=""><span class="scr" id="bags">${svg('mochila','')}</span></span></div><div class="og" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="ob" data-bag="1">${svg('si','')}Sí</button><button class="ob" data-bag="0">${svg('no','')}No</button></div>`;
     say('¿Llevo mochila para ir a '+DEST[O.dest].t.toLowerCase()+'?');
   }else if(k==='pack'){
     h=`<h2>¿Qué llevo en la mochila?</h2><p class="sub2">Toca cada cosa cuando la guardes.</p><div class="og">${S.pack[O.dest].map(it=>`<button class="ob${O.packed.includes(it)?' ok':''}" data-it="${it}">${svg(itI(it),'')}${esc(ITEMS[it])}<b class="tk">${svg('si','')}</b></button>`).join('')}</div>`;
     say('¿Qué llevo en la mochila? Toca cada cosa cuando la guardes.');
   }else{
-    h=`<h2>¡Lista para ir a ${esc(DEST[O.dest].t.toLowerCase())}!</h2><div class="hero">${svg(DEST[O.dest].i,'')}</div><p class="sub2">Ganaste 2 puntos y una estrellita para ${esc(S.pet.name)}.</p><button class="big" id="ovamos">¡Vamos!</button>`;
+    h=`<h2>¡Lista para ir a ${esc(DEST[O.dest].t.toLowerCase())}!</h2><div class="hero"><span class="kbp"><img src="${KI('p_ready')}" alt=""></span></div><p class="sub2">Ganaste 2 puntos y una estrellita para ${esc(S.pet.name)}.</p><button class="big" id="ovamos">¡Vamos!</button>`;
     (S.out[today]||(S.out[today]=[])).push(O.dest);S.pet.tok++;save();render();
     say('¡Muy bien! Estás lista para ir a '+DEST[O.dest].t.toLowerCase()+'.');
   }
@@ -1031,7 +1063,7 @@ $('obody').addEventListener('click',e=>{
   if(b.dataset.bag!==undefined){
     const yes=b.dataset.bag==='1',need=needBag(O.dest),lugar=DEST[O.dest].t.toLowerCase();
     if(yes===need){b.classList.add('ok');say(need?'¡Sí! Llevo mochila.':'¡Bien! Hoy no necesito mochila.');O.busy=true;setTimeout(()=>{if(!O)return;O.busy=false;O.st++;outRender()},1400)}
-    else{b.classList.add('no');const r=$('obody').querySelector(`[data-bag="${need?1:0}"]`);if(r)r.classList.add('hint');say(need?'Mmm, para ir a '+lugar+' sí llevo mochila.':'Mmm, para ir a '+lugar+' no necesito mochila.')}
+    else{const bk=$('bagk');if(bk){bk.src=KI('p_almost');$('bags').style.display='none';setTimeout(()=>{bk.src=KI('p_present');$('bags').style.display=''},1800)}b.classList.add('no');const r=$('obody').querySelector(`[data-bag="${need?1:0}"]`);if(r)r.classList.add('hint');say(need?'Mmm, para ir a '+lugar+' sí llevo mochila.':'Mmm, para ir a '+lugar+' no necesito mochila.')}
     return;
   }
   if(b.dataset.it){
@@ -1057,7 +1089,6 @@ function drawSet(){
   $('nombre').value=S.name;$('voz').setAttribute('aria-pressed',S.sound);
   [...$('modo').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
   $('tema').value=S.theme;$('prem').value=S.prize.name;$('meta').value=S.prize.goal;$('pnm').value=S.pet.name;
-  $('pcol').innerHTML=PCOL.map(c=>`<button data-c="${c}" style="background:${c}" aria-pressed="${c===S.pet.col}" aria-label="Color"></button>`).join('');
   const tm=new Date();tm.setDate(tm.getDate()+1);
   $('citaset').innerHTML=[[today,new Date(),'Hoy'],[dk(tm),tm,'Mañana']].map(([k,d,l])=>{const its=forDay(d.getDay()).filter(x=>x.hr);return `<div class="pkd">${l} · ${DN[d.getDay()]}</div>`+(its.length?its.map(x=>{const cx=isCx(x.id,k);return `<div class="row">${svg(x.i,'')}<span class="nm">${esc(x.t)}<small>A las ${x.hr}</small></span><span class="seg"><button data-ck="${k}" data-ci="${x.id}" data-cv="1" aria-pressed="${!cx}">Va</button><button data-ck="${k}" data-ci="${x.id}" data-cv="0" aria-pressed="${cx}">No va</button></span></div>`}).join(''):'<p class="hint2">No hay citas.</p>')}).join('');
   $('packset').innerHTML=Object.keys(DEST).map(d=>`<div class="pkd">${svg(DEST[d].i,'')}${DEST[d].t}</div><div class="pk">${Object.keys(ITEMS).map(it=>`<button data-pd="${d}" data-pi="${it}" aria-pressed="${S.pack[d].includes(it)}">${svg(itI(it),'')}${ITEMS[it]}</button>`).join('')}</div>`).join('');
@@ -1072,7 +1103,6 @@ $('list').addEventListener('click',e=>{
   save();drawSet();render();
 });
 $('modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();drawSet();render()});
-$('pcol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pet.col=b.dataset.c;save();drawSet();render()});
 $('voz').addEventListener('click',()=>{S.sound=!S.sound;save();drawSet()});
 $('nombre').addEventListener('input',e=>{S.name=e.target.value.trim()||'Rafaela';save();render()});
 $('tema').addEventListener('change',e=>{S.theme=e.target.value;save();render()});
