@@ -86,6 +86,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="top">
       <button class="mini" id="mini" aria-label="Ver mi mascota"></button>
       <h1 id="hola">¡Hola, Rafaela!</h1>
+      <button class="kedit" id="kedit" aria-label="Cambiar el nombre"></button>
       <button class="adult" id="adult" aria-label="Ajustes para adultos: mantener presionado"><i></i><span>Adultos · mantener</span></button>
     </div>
     <div class="today">
@@ -441,6 +442,12 @@ header{border-bottom:4px solid var(--ol)}
 .card .tag.cxl{background:#7b80a8;color:#fff}
 .cita.cx{opacity:.6;text-decoration:line-through;border-style:dashed}
 </style>
+<style>
+.kedit{border:3px solid currentColor;background:rgba(255,255,255,.35);width:44px;height:44px;padding:5px;flex:none;border-radius:12px}
+.kedit svg{width:100%;height:100%}
+#kin{font:900 24px Nunito,sans-serif;text-align:center;width:100%;padding:12px;border:4px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px;border-radius:12px}
+</style>
+<div class="ov" id="ovKid"><div class="party"><h2>¿Cómo te llamas?</h2><p>Escribe el nombre que aparecerá en PictoPet.</p><input id="kin" maxlength="20" aria-label="Nombre"><div class="tacts" style="margin-top:14px"><button class="big" id="kok">Guardar</button><button class="btn2" id="kx">Cancelar</button></div></div></div>
 <div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Deshacer</button></div>
 <button class="pill" id="pill"><span id="ppic"></span><span id="ptxt"></span></button>
 <div class="ov" id="ovParty"><div class="party"><div class="pic" id="ppic2"></div><h2 id="ptitle"></h2><p id="ptext"></p><button class="big" id="pclose">¡Sí!</button></div></div>
@@ -472,6 +479,11 @@ header{border-bottom:4px solid var(--ol)}
   <p class="hint2">Si se cancela una terapia o clase, márcala aquí. También puedes mantener presionada la tarjeta de la cita.</p>
   <div id="citaset"></div>
   <label class="f">Voz al tocar <button class="sw" id="voz" aria-label="Voz"></button></label>
+  <label class="f">Voz <select id="vsel" aria-label="Elegir voz"></select></label>
+  <label class="f">Velocidad <input type="range" id="vrate" min="0.6" max="1.3" step="0.05" style="flex:1"></label>
+  <label class="f">Tono <input type="range" id="vpitch" min="0.5" max="2" step="0.1" style="flex:1"></label>
+  <div class="acts" style="margin-top:4px"><button class="btn2" id="vtest">Probar voz</button></div>
+  <p class="hint2">En iPad puedes descargar voces más naturales en Ajustes → Accesibilidad → Contenido leído → Voces → Español.</p>
   <h3>Tema del mes</h3>
   <label class="f"><select id="tema"></select></label>
   <h3>Premio del mes</h3>
@@ -637,7 +649,7 @@ const ALL=[0,1,2,3,4,5,6],WD=[1,2,3,4,5];
 const DEF=[
 {id:'despertar',t:'Despertar',s:'m',i:'sol'},
 {id:'cama',t:'Hacer la cama',s:'m',i:'cama'},
-{id:'cara',t:'Lavar la cara',s:'m',i:'cara'},
+{id:'cara',t:'Bañarme',s:'m',i:'bano'},
 {id:'dientes',t:'Lavar los dientes',s:'m',i:'dientes'},
 {id:'ropa',t:'Vestirme',s:'m',i:'ropa'},
 {id:'pelo',t:'Peinarme',s:'m',i:'pelo'},
@@ -699,7 +711,10 @@ const fits=d=>!(S.mode==='vac'&&d.sc)&&!(S.mode==='col'&&d.va);
 const isCx=(id,k)=>(S.cancel[k||today]||[]).includes(id);
 const forDay=(w,k)=>DEF.filter(d=>fits(d)&&S.items[d.id].on&&S.items[d.id].days.includes(w)&&!(k&&isCx(d.id,k)));
 const done=()=>S.log[today]||[];
-const say=t=>{if(!S.sound)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-CL';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+let VOICES=[];
+const loadVoices=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if($('ovSet').classList.contains('on'))drawVoice()}}catch(e){}
+const pickVoice=()=>VOICES.find(v=>v.voiceURI===S.voice)||VOICES.find(v=>/^es[-_]CL/i.test(v.lang))||VOICES.find(v=>/^es[-_](MX|US|419)/i.test(v.lang))||VOICES.find(v=>/^es/i.test(v.lang));
+const say=t=>{if(!S.sound)return;try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='es-CL';u.rate=S.rate||.9;u.pitch=S.pitch||1;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
 const durTxt=m=>m>=60?(m/60)+' hora':m+' min';
 const hrSay=hr=>{const n=+hr.split(':')[0];return n===1||n===13?'a la una':'a las '+(n>12?n-12:n)};
 const check="<span class='ck'></span>";
@@ -860,6 +875,7 @@ $('cal').addEventListener('click',()=>{const w=new Date().getDay(),c=S.choice[to
 $('tday').addEventListener('click',()=>$('cal').click());
 
 function render(){
+  $('kedit').innerHTML=svg('lapiz','');
   const w=new Date().getDay(),list=forDay(w,today),dn=done(),s=SEC[sec];
   const R=document.documentElement.style;
   R.setProperty('--sec',s.c);R.setProperty('--secink',s.ink);R.setProperty('--dc',DC[w]);
@@ -911,7 +927,7 @@ function drawTimer(){
 }
 function tickTimer(){
   const T=S.timer;if(!T||T.paused)return;
-  if(Date.now()>=T.end){const d=DEF.find(x=>x.id===T.id);S.timer=null;save();$('ovTmr').classList.remove('on');tItem=null;if(d)mark(d.id,'¡Se acabó el tiempo! ');render();return}
+  if(Date.now()>=T.end){const d=DEF.find(x=>x.id===T.id);S.timer=null;save();$('ovTmr').classList.remove('on');tItem=null;if(d){mark(d.id,'¡Se acabó el tiempo! ');restTime(d)}render();return}
   drawTimer();pill();
 }
 function pill(){
@@ -919,7 +935,10 @@ function pill(){
   $('pill').classList.toggle('on',!!on);
   if(on){const d=DEF.find(x=>x.id===T.id);if(!d)return;$('ppic').innerHTML=svg(d.i,'');$('ptxt').textContent=d.t+' · '+fmt(left())}
 }
-$('tgo').addEventListener('click',()=>{
+let AC=null;
+function chime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();[660,880,1046].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+i*.28;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.55)})}catch(e){}}
+function restTime(d){chime();setTimeout(()=>{party('¡Se acabó el tiempo!',d.t+' terminó. Ahora toca descansar un ratito.');},700)}
+$('tgo').addEventListener('click',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}
   const T=S.timer;
   if(!T||T.id!==tItem.id){S.timer={id:tItem.id,end:Date.now()+tItem.min*60000};say('Empieza '+tItem.t+'. '+durTxt(tItem.min).replace('min','minutos'))}
   else if(T.paused){T.end=Date.now()+T.remain;delete T.paused;delete T.remain}
@@ -963,6 +982,17 @@ document.querySelector('.care').addEventListener('click',e=>{const b=e.target.cl
 $('petbtn').addEventListener('click',()=>{const b=$('petbtn');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');const st=stage(S.pet.xp);hearts();if(st>0&&sleeping()){say('Shh. '+S.pet.name+' está durmiendo. ¡Buenas noches!');return}say(st===0?'Es un huevito. Cuídalo para que nazca.':'¡Hola! Soy '+S.pet.name+'. '+(mood()==='triste'?'Tengo hambre, ¿me cuidas?':'¡Te quiero mucho!'))});
 $('mini').addEventListener('click',()=>$('petp').scrollIntoView({behavior:'smooth',block:'center'}));
 
+/* nombre del niño */
+$('kedit').addEventListener('click',()=>{$('kin').value=S.name;$('ovKid').classList.add('on');setTimeout(()=>{try{$('kin').focus()}catch(e){}},50)});
+$('kok').addEventListener('click',()=>{const v=$('kin').value.trim();if(v){S.name=v.slice(0,20);save();render();say('¡Hola, '+S.name+'!')}$('ovKid').classList.remove('on')});
+$('kx').addEventListener('click',()=>$('ovKid').classList.remove('on'));
+$('kin').addEventListener('keydown',e=>{if(e.key==='Enter')$('kok').click()});
+/* voz */
+function drawVoice(){const es=VOICES.filter(v=>/^es/i.test(v.lang)),list=es.length?es:VOICES,cur=pickVoice();$('vsel').innerHTML=list.length?list.map(v=>`<option value="${esc(v.voiceURI)}"${cur&&v.voiceURI===cur.voiceURI?' selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Voz del sistema</option>';$('vrate').value=S.rate||.9;$('vpitch').value=S.pitch||1}
+$('vsel').addEventListener('change',e=>{S.voice=e.target.value;save();say('Hola, soy tu nueva voz.')});
+$('vrate').addEventListener('change',e=>{S.rate=+e.target.value;save();say('Así hablo ahora.')});
+$('vpitch').addEventListener('change',e=>{S.pitch=+e.target.value;save();say('Así hablo ahora.')});
+$('vtest').addEventListener('click',()=>say('¡Hola, '+S.name+'! Hoy vamos a hacer cosas entretenidas.'));
 /* antes de salir */
 let O=null;
 const needBag=k=>(S.pack[k]||[]).length>0;
@@ -1033,7 +1063,7 @@ function drawSet(){
   $('packset').innerHTML=Object.keys(DEST).map(d=>`<div class="pkd">${svg(DEST[d].i,'')}${DEST[d].t}</div><div class="pk">${Object.keys(ITEMS).map(it=>`<button data-pd="${d}" data-pi="${it}" aria-pressed="${S.pack[d].includes(it)}">${svg(itI(it),'')}${ITEMS[it]}</button>`).join('')}</div>`).join('');
   $('list').innerHTML=Object.keys(SEC).map(k=>`<h3>${SEC[k].n}</h3>`+DEF.filter(d=>d.s===k).map(d=>{const c=S.items[d.id],note=d.sc?'Solo en período de clases':d.va?'Solo en vacaciones':d.hr?'A las '+d.hr:d.med?'Remedio':'';return `<div class="row">${svg(d.i,'')}<span class="nm">${esc(d.t)}${note?`<small>${note}</small>`:''}</span><span class="chips">${ORD.map(w=>`<button class="chip" data-id="${d.id}" data-w="${w}" aria-pressed="${c.days.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('')}</span><button class="sw" data-on="${d.id}" aria-pressed="${c.on}" aria-label="Mostrar ${esc(d.t)}"></button></div>`}).join('')).join('');
 }
-function openSet(){drawSet();$('ovSet').classList.add('on')}
+function openSet(){drawSet();drawVoice();$('ovSet').classList.add('on')}
 $('list').addEventListener('click',e=>{
   const c=e.target.closest('.chip'),s=e.target.closest('.sw');
   if(c){const it=S.items[c.dataset.id],w=+c.dataset.w,i=it.days.indexOf(w);i>-1?it.days.splice(i,1):it.days.push(w)}
