@@ -1058,7 +1058,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
     <label class="f">Nombre <input type="text" id="tkname" maxlength="30" placeholder="Ej.: Darle comida al perro"></label>
     <div class="f" id="tksecw">Momento <span class="seg" id="tksec"><button type="button" data-s="m">Mañana</button><button type="button" data-s="t">Tarde</button><button type="button" data-s="n">Noche</button></span></div>
     <div class="f">Hora <input type="time" id="tkhr" style="flex:0 1 160px"><button class="btn2" type="button" id="tkhrx">Sin hora</button></div>
-    <p class="hint2">Si le pones hora, se muestra como cita: Kirbu la anuncia y puedes marcar "Hoy no hay" si se cancela.</p>
+    <p class="hint2" id="tkhint">Si le pones hora, se muestra como cita: Kirbu la anuncia y puedes marcar "Hoy no hay" si se cancela.</p>
   </div></div>
   <h3>Imagen</h3>
   <div class="acts" style="margin-top:4px"><button class="big alt" type="button" id="tkcam">Tomar o elegir foto</button></div>
@@ -1325,8 +1325,8 @@ Object.keys(PDEF).forEach(k=>{if(!S.pack[k])S.pack[k]=PDEF[k].slice()});
 const buildDEF=()=>{
   S.cust=Array.isArray(S.cust)?S.cust:[];S.edit=S.edit&&typeof S.edit==='object'?S.edit:{};
   DEF.length=0;
-  BASE.forEach(b=>{const d=Object.assign({},b),e=S.edit[b.id];if(e){if(e.t)d.t=e.t;if('hr' in e){if(e.hr)d.hr=e.hr;else delete d.hr}if(e.img)d.i=e.img;else if(e.i)d.i=e.i}DEF.push(d)});
-  S.cust.forEach(c=>{const d={id:c.id,t:c.t,s:c.s,i:c.img||c.i||'estrella',own:1};if(c.hr)d.hr=c.hr;if(c.date)d.date=c.date;if(c.esp)d.esp=1;DEF.push(d)});
+  BASE.forEach(b=>{const d=Object.assign({},b),e=S.edit[b.id];if(e){if(e.t)d.t=e.t;if('hr' in e){if(e.hr)d.hr=e.hr;else delete d.hr}if(e.img)d.i=e.img;else if(e.i)d.i=e.i;if(e.mt)d.mt=e.mt}DEF.push(d)});
+  S.cust.forEach(c=>{const d={id:c.id,t:c.t,s:c.s,i:c.img||c.i||'estrella',own:1};if(c.hr)d.hr=c.hr;if(c.date)d.date=c.date;if(c.esp)d.esp=1;if(c.med){d.med=1;if(c.mt)d.mt=c.mt}DEF.push(d)});
   DEF.forEach(d=>{if(!S.items[d.id])S.items[d.id]={on:true,days:(d.days||ALL).slice()}});
   /* Voy a salir: primero las citas programadas (con hora y activas), después los lugares de siempre */
   const n0=new Date(),td=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0')+'-'+String(n0.getDate()).padStart(2,'0');
@@ -1542,7 +1542,7 @@ function render(){
   $('cnt').textContent=ok+' de '+list.length;
   $('tabs').innerHTML=Object.keys(SEC).map(k=>{const its=list.filter(d=>d.s===k),o=its.filter(d=>dn.includes(d.id)).length,full=its.length&&o===its.length;return `<button class="tab${full?' full':''}" data-s="${k}" aria-pressed="${k===sec}" style="--c:${SEC[k].c}">${svg(SEC[k].i,'')}${SEC[k].n}<small>${full?'¡Lista!':o+' de '+its.length}</small></button>`}).join('');
   const its=forDay(w).filter(d=>d.s===sec);
-  $('grid').innerHTML=its.length?its.map(d=>{const isOk=dn.includes(d.id),run=S.timer&&S.timer.id===d.id;const tag=d.hr?`<em class="tag hr">${d.hr}</em>`:d.min?`<em class="tag">${durTxt(d.min)}</em>`:d.med?'<em class="tag med">Importante</em>':'';const cx=isCx(d.id);const tg=cx?'<em class="tag cxl">Hoy no hay</em>':tag;return `<button class="card${isOk?' ok':''}${run?' run':''}${cx?' cx':''}" data-id="${d.id}" aria-pressed="${isOk}">${svg(d.i)}<span>${esc(d.t)}</span>${tg}<b class="tk">${svg('si','')}</b></button>`}).join(''):'<p class="empty">Nada por aquí hoy.</p>';
+  $('grid').innerHTML=its.length?its.map(d=>{const isOk=dn.includes(d.id),run=S.timer&&S.timer.id===d.id;const tag=d.hr?`<em class="tag hr">${d.hr}</em>`:d.min?`<em class="tag">${durTxt(d.min)}</em>`:d.med?`<em class="tag med">${d.mt?'Remedio '+d.mt:'Importante'}</em>`:'';const cx=isCx(d.id);const tg=cx?'<em class="tag cxl">Hoy no hay</em>':tag;return `<button class="card${isOk?' ok':''}${run?' run':''}${cx?' cx':''}" data-id="${d.id}" aria-pressed="${isOk}">${svg(d.i)}<span>${esc(d.t)}</span>${tg}<b class="tk">${svg('si','')}</b></button>`}).join(''):'<p class="empty">Nada por aquí hoy.</p>';
   const ci=forDay(w,today).filter(d=>d.hr);$('salpic').innerHTML=svg('puerta','');$('salsub').textContent=ci.length?'Hoy: '+ci.map(d=>d.t+' '+d.hr).join(' · '):'Prepararme paso a paso';
   week();pill();renderPet();renderPts();
 }
@@ -1936,14 +1936,15 @@ let tk=null;
 const tkDraw=()=>{
   $('tkpic').innerHTML=svg(tk.img||tk.i||'estrella','');
   [...$('tksec').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===tk.s));
+  const md=tk.med||(tk.own&&!tk.img&&tk.i==='remedio');$('tkhint').textContent=md?'Es un medicamento: la hora se muestra en la tarjeta en rojo, para no olvidarlo.':'Si le pones hora, se muestra como cita: Kirbu la anuncia y puedes marcar "Hoy no hay" si se cancela.';
   $('tkgrid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!tk.img&&b.dataset.pi===picF(tk.i||'')));
 };
 function openTask(id,s){
   const d=id?DEF.find(x=>x.id===id):null;if(id&&!d)return;
   const own=!d||!!d.own;
-  tk={id:id||null,own,s:d?d.s:s,i:d&&!isPh(d.i)?d.i:(d?null:'estrella'),img:d&&isPh(d.i)?d.i:null};
+  tk={id:id||null,own,med:!!(d&&d.med),s:d?d.s:s,i:d&&!isPh(d.i)?d.i:(d?null:'estrella'),img:d&&isPh(d.i)?d.i:null};
   $('tktitle').textContent=id?'Editar tarea':'Nueva tarea · '+SEC[tk.s].n;
-  $('tkname').value=d?d.t:'';$('tkhr').value=d&&d.hr||'';
+  $('tkname').value=d?d.t:'';$('tkhr').value=d&&(d.med?d.mt:d.hr)||'';
   $('tksecw').style.display=own?'':'none';
   const del=$('tkdel');delete del.dataset.c;del.textContent=own?'Borrar tarea':'Volver a la original';
   del.style.display=(!id||(!own&&!S.edit[id]))?'none':'';
@@ -1962,12 +1963,14 @@ $('tkok').addEventListener('click',()=>{
   if(!tk)return;const t=$('tkname').value.trim(),hr=$('tkhr').value||'';
   if(!t){$('tkmsg').textContent='Escribe el nombre de la tarea.';$('tkname').focus();return}
   if(tk.own){
-    const v={t,s:tk.s,hr,i:tk.img?null:(tk.i||'estrella'),img:tk.img||null};
+    const md=tk.med||(!tk.img&&tk.i==='remedio');
+    const v=md?{t,s:tk.s,hr:'',mt:hr,med:1,i:tk.img?null:(tk.i||'remedio'),img:tk.img||null}:{t,s:tk.s,hr,i:tk.img?null:(tk.i||'estrella'),img:tk.img||null};
+    if(!md&&tk.id){const c=S.cust.find(x=>x.id===tk.id);if(c){delete c.med;delete c.mt}}
     if(tk.id){const c=S.cust.find(x=>x.id===tk.id);if(c)Object.assign(c,v)}
     else S.cust.push(Object.assign({id:'c'+Date.now().toString(36)},v));
   }else{
     const b=BASE.find(x=>x.id===tk.id),e={};
-    if(t!==b.t)e.t=t;if(hr!==(b.hr||''))e.hr=hr;
+    if(t!==b.t)e.t=t;if(b.med){if(hr)e.mt=hr}else if(hr!==(b.hr||''))e.hr=hr;
     if(tk.img)e.img=tk.img;else if(tk.i&&tk.i!==b.i)e.i=tk.i;
     if(Object.keys(e).length)S.edit[tk.id]=e;else delete S.edit[tk.id];
   }
@@ -2081,11 +2084,12 @@ $('pcitas').addEventListener('click',e=>{const b=e.target.closest('[data-cdel]')
   buildDEF();save();drawCitas();render();$('cfst').textContent='Cita eliminada: '+d.t+'.'});
 
 /* ===== Bienvenida paso a paso (familia nueva o niño nuevo) ===== */
+const medT=t=>{t=(t||'').trim().replace(/^tomar\s+/i,'');return t?'Tomar '+(/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(t)?t[0].toLowerCase()+t.slice(1):t):'Tomar mi remedio'};
 const CPIC=['terapia','fono','ocupacional','psicologo','kinesiologia','psicopedagogia','neurologo','psiquiatra','musicoterapia','equinoterapia','hidroterapia','difer','medico','musica','pelota','libro','dibujar','plaza','colegio','casa'];
 const CPN={terapia:'Terapia',fono:'Fonoaudiología',ocupacional:'Terapia ocupacional',psicologo:'Psicología',kinesiologia:'Kinesiología',psicopedagogia:'Psicopedagogía',neurologo:'Neurólogo',psiquiatra:'Psiquiatra',musicoterapia:'Musicoterapia',equinoterapia:'Equinoterapia',hidroterapia:'Hidroterapia',difer:'Educación diferencial',medico:'Médico',musica:'Música',pelota:'Deporte',libro:'Biblioteca',dibujar:'Taller de arte',plaza:'Plaza',colegio:'Colegio',casa:'Visita'};
 let ob=null;
-function openOnb(first){ob={first,st:0,name:'',img:null,kind:'nino',mode:'col',med:{m:0,n:0},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
-const obSteps=()=>ob.kind==='bebe'?['nombre','tipo','citas','listo']:['nombre','tipo','modo','citas','remedio','listo'];
+function openOnb(first){ob={first,st:0,name:'',img:null,kind:'nino',mode:'col',med:{on:null,list:[],nm:{t:'',hr:'',d:ALL.slice()}},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
+const obSteps=()=>ob.kind==='bebe'?['nombre','tipo','citas','remedio','listo']:['nombre','tipo','modo','citas','remedio','listo'];
 function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');$('onbmsg').textContent='';
   $('onbdots').innerHTML=sts.map((x,i)=>`<i class="${i<=ob.st?'on':''}"></i>`).join('');
   $('onbback').textContent=ob.st===0?'Cancelar':'Atrás';
@@ -2105,17 +2109,27 @@ function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');
     <div class="f">Hora <input type="time" id="och" value="${nc.hr}" style="flex:0 1 160px"></div>
     <div class="pk" id="ocp">${CPIC.map(i=>`<button data-i="${i}" aria-pressed="${nc.i===i}" aria-label="${i}">${svg(i,'')}</button>`).join('')}</div>
     <button class="big alt" type="button" id="ocadd">Agregar esta cita</button></div>`}
-  if(k==='remedio'){$('onbk').src=KI('k_concern');T='¿Toma algún remedio?';
-    B=`<p>Si lo marcas, aparece la tarjeta "Tomar mi remedio" con la etiqueta Importante.</p><div class="choice" id="onbm"><button data-v="m" aria-pressed="${!!ob.med.m}">${svg('mañana','')}En la mañana</button><button data-v="n" aria-pressed="${!!ob.med.n}">${svg('noche','')}En la noche</button></div><p class="hint2">Si no toma, deja los dos sin marcar.</p>`}
+  if(k==='remedio'){$('onbk').src=KI('k_concern');T='¿'+nm+' toma algún medicamento?';const md=ob.med,nm2=md.nm;
+    B=`<p>Si toma, anota a qué hora. Kirbu lo pone en la rutina, en la mañana, la tarde o la noche según la hora, con la etiqueta roja del remedio.</p><div class="choice" id="onbm"><button data-v="1" aria-pressed="${md.on===true}">${svg('remedio','')}Sí, toma<small>Anotar la hora</small></button><button data-v="0" aria-pressed="${md.on===false}">${svg('estrella','')}No toma<small>Seguir sin remedios</small></button></div>
+    ${md.on?md.list.map((c,j)=>`<div class="row">${svg('remedio','')}<span class="nm">${esc(medT(c.t))}<small>${c.hr} · ${c.d.length===7?'Todos los días':c.d.map(w=>DN[w].slice(0,3)).join(', ')}</small></span><button class="btn2" data-mrm="${j}">Quitar</button></div>`).join('')+`
+    <div class="cita-add"><label class="f">Nombre <input id="omn" maxlength="24" value="${esc(nm2.t)}" placeholder="Opcional. Ej.: Vitamina, jarabe"></label>
+    <div class="f">Hora <input type="time" id="omh" value="${nm2.hr}" style="flex:0 1 160px"></div>
+    <div class="f">Días <span class="chips" id="omd">${ORD.map(w=>`<button class="chip" data-w="${w}" aria-pressed="${nm2.d.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('')}</span></div>
+    <button class="big alt" type="button" id="omadd">${md.list.length?'Agregar otro medicamento':'Agregar este medicamento'}</button></div>`:''}`}
   if(k==='listo'){$('onbk').src=KI('p_celebrate');T='¡Todo listo, '+nm+'!';
-    B=`<p>Kirbu ya tiene la rutina de ${nm}${ob.kind==='bebe'?' (bebé)':''}${ob.citas.length?' con '+ob.citas.length+(ob.citas.length===1?' cita fija':' citas fijas'):''}.</p><p>En la <b>Zona de padres</b> puedes cambiar tareas, horas y fotos, agregar tareas propias y guardar un respaldo.</p>`}
+    B=`<p>Kirbu ya tiene la rutina de ${nm}${ob.kind==='bebe'?' (bebé)':''}${ob.citas.length?' con '+ob.citas.length+(ob.citas.length===1?' cita fija':' citas fijas'):''}${ob.med.on&&ob.med.list.length?(ob.citas.length?' y ':' con ')+ob.med.list.length+(ob.med.list.length===1?' medicamento':' medicamentos')+' a su hora':''}.</p><p>En la <b>Zona de padres</b> puedes cambiar tareas, horas y fotos, agregar tareas propias y guardar un respaldo.</p>`}
   $('onbt').innerHTML=T;$('onbb').innerHTML=B;
   const ni=$('onbn');if(ni){ni.addEventListener('input',()=>{ob.name=ni.value});if(!ob.name)setTimeout(()=>ni.focus(),50)}
 }
 $('onbb').addEventListener('click',e=>{const k=obSteps()[ob.st];
   if(e.target.closest('#onbph')){$('onbin').click();return}
   const c=e.target.closest('#onbc [data-v]');if(c){if(k==='tipo')ob.kind=c.dataset.v;else ob.mode=c.dataset.v;drawOnb();return}
-  const m=e.target.closest('#onbm [data-v]');if(m){ob.med[m.dataset.v]=ob.med[m.dataset.v]?0:1;drawOnb();return}
+  const m=e.target.closest('#onbm [data-v]');if(m){ob.med.on=m.dataset.v==='1';drawOnb();return}
+  if(k==='remedio'&&$('omn')){const nm2=ob.med.nm;nm2.t=$('omn').value;nm2.hr=$('omh').value;
+    const mrm=e.target.closest('[data-mrm]');if(mrm){ob.med.list.splice(+mrm.dataset.mrm,1);drawOnb();return}
+    const d=e.target.closest('#omd [data-w]');if(d){const w=+d.dataset.w,i=nm2.d.indexOf(w);i>-1?nm2.d.splice(i,1):nm2.d.push(w);drawOnb();return}
+    if(e.target.closest('#omadd')){if(!nm2.hr){$('onbmsg').textContent='Elige la hora del medicamento.';$('omh').focus();return}if(!nm2.d.length){$('onbmsg').textContent='Elige al menos un día.';return}
+      ob.med.list.push({t:nm2.t.trim(),hr:nm2.hr,d:nm2.d.slice().sort()});ob.med.nm={t:'',hr:'',d:ALL.slice()};drawOnb();return}}
   const rm=e.target.closest('[data-rm]');if(rm){ob.citas.splice(+rm.dataset.rm,1);drawOnb();return}
   if(k==='citas'){ob.nc.t=$('ocn').value;ob.nc.hr=$('och').value;
     const d=e.target.closest('#ocd [data-w]');if(d){const w=+d.dataset.w,i=ob.nc.d.indexOf(w);i>-1?ob.nc.d.splice(i,1):ob.nc.d.push(w);drawOnb();return}
@@ -2128,10 +2142,18 @@ $('onbback').addEventListener('click',()=>{if(ob.st===0){const f=ob.first;$('ovO
 $('onbnext').addEventListener('click',()=>{const sts=obSteps(),k=sts[ob.st];
   if(k==='nombre'){ob.name=($('onbn').value||'').trim();if(!ob.name){$('onbmsg').textContent='Escribe el nombre para seguir.';$('onbn').focus();return}}
   if(k==='citas'&&$('ocn')&&$('ocn').value.trim()&&!ob.citas.length){$('onbmsg').textContent='Toca "Agregar esta cita" para guardarla, o borra el nombre para seguir sin citas.';return}
+  if(k==='remedio'){const md=ob.med;if(md.on===null){$('onbmsg').textContent='Elige Sí o No para seguir.';return}
+    if(md.on&&$('omh')&&$('omh').value&&!md.list.some(c=>c.hr===$('omh').value)){$('onbmsg').textContent='Toca "Agregar este medicamento" para guardarlo, o borra la hora para seguir.';return}
+    if(md.on&&!md.list.length){$('onbmsg').textContent='Anota la hora y toca "Agregar este medicamento", o elige "No toma".';return}}
   if(k!=='listo'){ob.st++;drawOnb();if(ob.st===sts.length-1)say('¡Todo listo!');return}
   // crear el perfil
   const st={name:ob.name,kind:ob.kind==='bebe'?'bebe':'nino',mode:ob.mode,items:{},cust:[],edit:{}};
-  if(st.kind==='nino'){st.items.terapia={on:false,days:[3]};st.items.difer={on:false,days:[1]};st.items.remedio1={on:!!ob.med.m,days:ALL.slice()};st.items.remedio2={on:!!ob.med.n,days:ALL.slice()}}
+  if(st.kind==='nino'){st.items.terapia={on:false,days:[3]};st.items.difer={on:false,days:[1]};st.items.remedio1={on:false,days:ALL.slice()};st.items.remedio2={on:false,days:ALL.slice()}}
+  /* medicamentos: tarjeta propia con su hora, en el momento del día que corresponde, después de la comida de ese momento */
+  const mids={m:[],t:[],n:[]};
+  if(ob.med.on)ob.med.list.slice().sort((a,b)=>a.hr<b.hr?-1:1).forEach((c,j)=>{const id='c'+Date.now().toString(36)+'m'+j,h2=+c.hr.split(':')[0],s2=h2<12?'m':h2<18?'t':'n';st.cust.push({id,t:medT(c.t),s:s2,i:'remedio',img:null,med:1,mt:c.hr});st.items[id]={on:true,days:c.d.slice()};mids[s2].push(id)});
+  if(mids.m.length+mids.t.length+mids.n.length){const bs=st.kind==='bebe'?DEFB:DEFK,anc={m:['desayuno','b_desayuno'],t:['almuerzo','b_almuerzo'],n:['cena','b_comida']},o=[];
+    bs.forEach(b=>{o.push(b.id);['m','t','n'].forEach(x=>{if(anc[x].includes(b.id))o.push(...mids[x])})});['m','t','n'].forEach(x=>mids[x].forEach(id=>{if(!o.includes(id))o.push(id)}));st.ord=o}
   ob.citas.forEach((c,j)=>{const id='c'+Date.now().toString(36)+j,h2=+c.hr.split(':')[0];st.cust.push({id,t:c.t,s:h2<12?'m':h2<18?'t':'n',hr:c.hr,i:c.i,img:null});st.items[id]={on:true,days:c.d.slice()}});
   let p;if(ob.first&&PCUR.onb){p=PCUR;delete p.onb;p.name=ob.name;if(ob.img)p.img=ob.img}else{const id='p'+Date.now();p=Object.assign({id,name:ob.name,k:'rutina-'+id+'-v1'},ob.img?{img:ob.img}:{});PR.list.push(p)}
   PR.cur=p.id;RESTORING=true;
