@@ -84,6 +84,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
   <button data-v="dia" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Mi día</span></button>
   <button class="rsal" id="rsal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6q2-3 4 0"/><rect x="5" y="6" width="14" height="15" rx="4"/><path d="M9 14h6"/></svg><span>Salir</span></button>
   <button data-v="kirbu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L7 2M15 6l2-4"/><rect x="3" y="6" width="18" height="14" rx="4"/><rect x="7" y="9" width="10" height="8" rx="2"/></svg><span>Kirbu</span></button>
+  <button data-v="calma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><path d="M8.5 10h.01M15.5 10h.01"/></svg><span>Calma</span></button>
   <button class="rpad" id="rpad" data-v="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Padres</span></button>
 </nav>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -93,7 +94,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
   <div class="wrap">
     <div class="top">
       <button class="mini" id="mini" aria-label="Mi foto: cambiar de niño"></button>
-      <h1 id="hola">¡Hola, Rafaela!</h1>
+      <h1 id="hola">¡Hola!</h1>
       <span class="thpill" id="thpill"></span>
       <button class="kidsw" id="kidsw" aria-label="Cambiar de niño"><b class="kav" id="hkav">R</b><span>Cambiar niño</span></button>
       <button class="kedit" id="kedit" aria-label="Cambiar el nombre"></button>
@@ -234,6 +235,22 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .rot span{font-size:16px;font-weight:600}
 .tip{background:color-mix(in srgb,var(--star) 22%,var(--card));border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
 </style>
+<section class="calma wrap" aria-label="Calma">
+  <div class="cgrid">
+    <div class="cpanel cfeel"><h3>¿Cómo me siento?</h3><div class="feels" id="feels"></div><div class="fsay" id="fsay" hidden></div></div>
+    <div class="cpanel" id="crin"><h3>Rincón de calma</h3>
+      <div class="breath"><div class="bcirc" id="bcirc"><img id="bkir" alt=""></div><div class="bnum" id="bnum" aria-hidden="true"></div></div>
+      <p class="btxt" id="btxt" aria-live="polite">Respira con Kirbu</p>
+      <div class="bacts"><button class="big" id="bgo">Respirar</button><button class="big alt" id="bcount">Contar hasta 10</button></div>
+    </div>
+    <div class="cpanel"><h3>Primero y después</h3>
+      <div class="pd"><button class="pds" id="pd1"></button><span class="pdarr" aria-hidden="true">→</span><button class="pds" id="pd2"></button></div>
+      <p class="hint2" style="margin-top:8px">Toca una tarjeta para cambiarla.</p>
+      <div class="pdpick" id="pdpick" hidden></div>
+      <div class="bacts"><button class="big" id="pdok">¡Terminé lo primero!</button><button class="btn2" id="pdauto">Usar mi rutina</button></div>
+    </div>
+  </div>
+</section>
 <section class="plan wrap" aria-label="Plan para adultos">
   <div class="vhead"><h2>Zona de padres</h2><div class="pchips" id="pchips"></div></div>
   <div class="gate" id="gate"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b>Solo para adultos</b><p id="gq"></p><div class="gans" id="gans"></div><p class="gbad" id="gbad" hidden>Esa no es. Inténtalo de nuevo.</p></div>
@@ -244,6 +261,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     </div>
     <div class="pcol">
       <div class="pcard"><b class="pt">Kirbu se va a dormir a las</b><div class="pbed"><button id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button id="bedp" aria-label="Más tarde">+</button></div><small>Kirbu avisa antes de dormir y duerme hasta las 7:00.</small></div>
+      <div class="pcard"><b class="pt">Cómo se ha sentido</b><div class="pfeel" id="pfeel"></div><small>Lo que marca en "¿Cómo me siento?", últimos 7 días.</small></div>
       <button class="pedit" id="rset">Editar rutinas y pictogramas</button>
       <button class="pedit pout" id="pout">Salir de la zona de padres</button>
     </div>
@@ -251,21 +269,21 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
   <details>
     <summary>Para adultos: plan de lectura (mañana)</summary>
     <div class="pb">
-      <p>Unos 20 minutos después del desayuno, siempre en el mismo lugar y con el mismo orden. Rafaela todavía no lee del todo, así que la meta es disfrutar los libros y reconocer palabras, no "leer bien".</p>
+      <p>Unos 20 minutos después del desayuno, siempre en el mismo lugar y con el mismo orden. Si todavía no lee del todo, la meta es disfrutar los libros y reconocer palabras, no "leer bien".</p>
       <h3>Cada día, los mismos 4 pasos</h3>
       <div class="steps" style="--c:#ffd166">
-        <div class="st"><i>2 min</i><span><b>Elegir.</b> Le ofreces dos libros y ella escoge uno. Elegir le da control y le baja la ansiedad.</span></div>
-        <div class="st"><i>8 min</i><span><b>Leer juntas.</b> Tú lees en voz alta y ella sigue con el dedo. Detente en los dibujos: "¿Qué ves aquí?"</span></div>
-        <div class="st"><i>5 min</i><span><b>Su parte.</b> Ella busca en la página una palabra conocida o lee una frase corta y repetida.</span></div>
-        <div class="st"><i>5 min</i><span><b>Dibujar.</b> Dibuja lo que más le gustó del cuento. Aprovecha que le encanta dibujar para unir las dos cosas.</span></div>
+        <div class="st"><i>2 min</i><span><b>Elegir.</b> Le ofreces dos libros y escoge uno. Elegir le da control y le baja la ansiedad.</span></div>
+        <div class="st"><i>8 min</i><span><b>Leer juntos.</b> Tú lees en voz alta y sigue la lectura con el dedo. Detente en los dibujos: "¿Qué ves aquí?"</span></div>
+        <div class="st"><i>5 min</i><span><b>Su parte.</b> Busca en la página una palabra conocida o lee una frase corta y repetida.</span></div>
+        <div class="st"><i>5 min</i><span><b>Dibujar.</b> Dibuja lo que más le gustó del cuento. Si le gusta dibujar, une las dos cosas.</span></div>
       </div>
       <h3>Una idea distinta para cada día</h3>
       <div class="rot">
         <div><b>Lun</b><span>Cuento corto con muchas imágenes. Busca 3 veces la misma palabra (por ejemplo "gato").</span></div>
         <div><b>Mar</b><span>Palabras del día: 3 tarjetas con una palabra y su dibujo. Las lee, las separa en sílabas con aplausos y las busca en el libro.</span></div>
-        <div><b>Mié</b><span>Día corto, porque tiene terapia a las 11:00: relee su libro favorito. Lo conocido la tranquiliza.</span></div>
-        <div><b>Jue</b><span>Cuento nuevo. Antes de la última página, le preguntas: "¿Qué crees que pasa?" Ella responde con un dibujo.</span></div>
-        <div><b>Vie</b><span>Ella le "lee" el cuento a un peluche o a ti, contándolo con los dibujos. Así practica contar historias.</span></div>
+        <div><b>Mié</b><span>Si ese día hay terapia u otra cita, hazlo corto: relee su libro favorito. Lo conocido tranquiliza.</span></div>
+        <div><b>Jue</b><span>Cuento nuevo. Antes de la última página, le preguntas: "¿Qué crees que pasa?" Responde con un dibujo.</span></div>
+        <div><b>Vie</b><span>Le "lee" el cuento a un peluche o a ti, contándolo con los dibujos. Así practica contar historias.</span></div>
       </div>
       <p class="tip">Libros que suelen funcionar: los de frases que se repiten, los de su tema favorito y los "lee conmigo" de letra grande. Si un día no quiere, basta con 5 minutos mirando imágenes: lo importante es no saltarse el momento de lectura.</p>
     </div>
@@ -283,11 +301,11 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
       </div>
       <h3>Una actividad distinta para cada día</h3>
       <div class="rot">
-        <div><b>Lun</b><span>Liviano, porque tiene educación diferencial a las 14:00: sumas con bloques o porotos y lanzar dos dados para sumarlos.</span></div>
+        <div><b>Lun</b><span>Liviano si ese día hay una cita: sumas con bloques o porotos y lanzar dos dados para sumarlos.</span></div>
         <div><b>Mar</b><span>A la tiendita: con monedas de verdad, "compra" juguetes con precio y calcula el vuelto (restas).</span></div>
         <div><b>Mié</b><span>Tablas del 2, 5 y 10 con grupos: arma grupos con objetos, cuenta los saltos y dibuja la tabla.</span></div>
         <div><b>Jue</b><span>Medir y comparar: ¿qué es más largo? Usa una regla, cuenta pasos y ordena de menor a mayor.</span></div>
-        <div><b>Vie</b><span>La hora: un reloj de papel con los horarios de su día ("a las 2 es la terapia"). Termina con un juego de mesa con dado.</span></div>
+        <div><b>Vie</b><span>La hora: un reloj de papel con los horarios de su día ("a las 4 vamos a la plaza"). Termina con un juego de mesa con dado.</span></div>
       </div>
       <p class="tip">Si se frustra, vuelve a lo concreto (objetos) y baja la dificultad. Termina siempre con algo que le salga bien, para que se quede con la sensación de logro.</p>
     </div>
@@ -343,6 +361,69 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .hint2{font-size:14px;color:var(--soft);margin:2px 0}
 .pk{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+/* bienvenida paso a paso */
+#ovOnb{z-index:12;background:#FFF1E4}
+#ovOnb .set{max-width:720px;border:4px solid #1B1420;box-shadow:0 8px 0 #1B1420}
+.onbtop{display:flex;align-items:center;gap:14px}
+.onbtop img{width:96px;height:96px;flex:none}
+.onbdots{display:flex;gap:6px;margin:6px 0 2px}.onbdots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.onbdots i.on{background:#E85281}
+.onbbody{min-height:260px}
+.onbbody .big{font-size:20px}
+.onbph{width:110px;height:110px;border-radius:50%;border:4px dashed var(--line);background:var(--bg) center/cover;display:grid;place-items:center;font-weight:900;color:var(--soft);flex:none}
+.onbph.has{border:4px solid #1B1420;color:transparent}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+.choice button{border:4px solid var(--line);background:var(--card);border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;font:900 20px Nunito,sans-serif;color:var(--ink);min-height:150px}
+.choice button svg{width:76px;height:76px}
+.choice button small{font:800 14px Nunito,sans-serif;color:var(--soft)}
+.choice button[aria-pressed=true]{border-color:#5A1A6E;background:color-mix(in srgb,#5A1A6E 12%,var(--card))}
+.cita-add{border:3px solid var(--line);border-radius:20px;padding:12px;margin-top:10px}
+.cita-add .pk button{border:3px solid transparent;background:var(--bg);border-radius:14px;width:64px;height:64px;padding:4px}
+.cita-add .pk button[aria-pressed=true]{border-color:#5A1A6E}
+.cita-add .pk svg{width:100%;height:100%}
+.onbnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+/* calma */
+.calma{padding-top:24px;padding-bottom:30px}
+body:not([data-view=calma]) .calma{display:none!important}
+.calma>h2{font:900 34px/1.1 Nunito,sans-serif;margin:0 0 14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.cpanel{background:var(--card);border:4px solid var(--ol,#1B1420);border-radius:30px;padding:20px;box-shadow:0 6px 0 var(--ol,#1B1420)}
+.cpanel h3{font:900 26px/1.1 Nunito,sans-serif;margin:0 0 12px}
+.cfeel{grid-column:1/-1}
+.feels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(130px,44%),1fr));gap:12px}
+.feels button{border:4px solid var(--line);background:var(--bg);border-radius:24px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:900 18px Nunito,sans-serif;color:var(--ink);min-height:120px}
+.feels button svg{width:76px;height:76px}
+.feels button[aria-pressed=true]{border-color:#E85281;background:color-mix(in srgb,#E85281 14%,var(--card));transform:scale(1.04)}
+.fsay{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;border-radius:22px;background:#FFF1E4;color:#1B1420;font:800 19px/1.3 Nunito,sans-serif}
+.fsay[hidden]{display:none}
+.fsay img{width:90px;height:90px;flex:none}
+.fsay{flex-wrap:wrap}.fsay span{flex:1 1 180px}
+.fsay .btn2{margin-left:auto;background:#fff;color:#1B1420;border-color:#1B1420}
+.breath{position:relative;height:300px;display:grid;place-items:center;border-radius:24px;background:#3A3D3F;background-image:radial-gradient(#4A4E50 1.6px,transparent 1.8px);background-size:12px 12px;overflow:hidden}
+.bcirc{width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,#7FD6C9 0 58%,rgba(127,214,201,.35) 59% 100%);display:grid;place-items:center;transform:scale(.55);transition:transform 4s ease-in-out}
+.bcirc.in{transform:scale(1)}
+.bcirc img{width:150px;height:150px}
+.bnum{position:absolute;inset:0;display:grid;place-items:center;font:900 120px/1 Nunito,sans-serif;color:#FFF1E4;text-shadow:0 6px 0 #1B1420;pointer-events:none}
+.btxt{font:900 24px/1.2 Nunito,sans-serif;text-align:center;margin:12px 0 4px;min-height:30px}
+.bacts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.pds{border:4px solid var(--line);background:var(--bg);border-radius:26px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);min-height:200px;position:relative}
+.pds em{font:900 16px Nunito,sans-serif;font-style:normal;text-transform:none;color:#fff;background:#5A1A6E;border-radius:999px;padding:2px 12px}
+.pds svg{width:min(120px,90%);height:auto;aspect-ratio:1}
+.pds b{font:900 19px/1.15 Nunito,sans-serif;text-align:center}
+.pds.now{border-color:#E85281;box-shadow:0 0 0 4px color-mix(in srgb,#E85281 30%,transparent)}
+.pds.ok{border-color:var(--ok)}.pds.ok svg{opacity:.5}
+.pds.ok::after{content:"✓";position:absolute;top:-12px;right:-8px;width:44px;height:44px;border-radius:50%;background:var(--ok);color:#1B1420;display:grid;place-items:center;font:900 26px Nunito,sans-serif}
+.pdarr{font:900 40px Nunito,sans-serif;color:var(--soft)}
+.pdpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px;max-height:300px;overflow:auto;border:3px solid var(--line);border-radius:20px;padding:8px}
+.pdpick[hidden]{display:none}
+.pdpick button{border:3px solid transparent;background:var(--bg);border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 13px/1.1 Nunito,sans-serif;color:var(--ink);text-align:center}
+.pdpick svg{width:56px;height:56px}
+.pfeel{display:flex;flex-direction:column;gap:8px}
+.pfeel .fd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800}
+.pfeel .fd b{min-width:84px}
+.pfeel .fd span{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--soft)}
+.pfeel svg{width:34px;height:34px}
+@media (prefers-reduced-motion:reduce){.bcirc{transition-duration:4s}}
 .bkage.warn{color:#C62828;font-weight:800}
 .bkold summary{cursor:pointer;margin-top:12px;font-weight:800;min-height:44px;display:flex;align-items:center}
 .row .ed{border:2px solid var(--line);background:var(--card);border-radius:12px;min-width:48px;height:44px;font-weight:900;font-size:18px;color:var(--ink);flex:none}
@@ -886,7 +967,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   <div class="f">Tipo de rutina <span class="seg" id="tipo"><button data-k="nino">Niño o niña</button><button data-k="bebe">Bebé</button></span></div>
   <p class="hint2">Bebé cambia la rutina, Voy a salir y las cosas de la mochila por pictogramas de bebé (mamadera, pañal, siesta, cuna…). Cada perfil guarda su tipo.</p>
   <div class="f">Qué toca ahora <span class="seg" id="modo"><button data-m="vac">Vacaciones</button><button data-m="col">Período de clases</button></span></div>
-  <p class="hint2">Rafaela elige cada mañana qué toca. Esto define la respuesta correcta: en período de clases, colegio de lunes a viernes y casa el fin de semana.</p>
+  <p class="hint2">Cada mañana elige qué toca (colegio, casa o vacaciones). Esto define la respuesta correcta: en período de clases, colegio de lunes a viernes y casa el fin de semana.</p>
   <h3>Citas</h3>
   <p class="hint2">Si se cancela una terapia o clase, márcala aquí. También puedes mantener presionada la tarjeta de la cita.</p>
   <div id="citaset"></div>
@@ -911,6 +992,13 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   <p class="hint2">Toca ✎ para cambiarle el nombre, la hora o la imagen a una tarea. Puedes usar fotos reales, por ejemplo de su colegio o de su terapeuta. Al final de cada momento puedes agregar tareas propias.</p>
   <div id="list"></div>
   <div class="acts"><button class="big" id="sclose">Listo</button><button class="btn2" id="reset">Borrar avances de hoy</button></div>
+</div></div>
+<div class="ov" id="ovOnb"><div class="set" role="dialog" aria-label="Bienvenida">
+  <div class="onbtop"><img id="onbk" alt=""><div><h2 id="onbt">¡Hola!</h2><div class="onbdots" id="onbdots"></div></div></div>
+  <div class="onbbody" id="onbb"></div>
+  <input type="file" id="onbin" accept="image/*" hidden>
+  <p class="hint2" id="onbmsg" style="color:#C62828;font-weight:800"></p>
+  <div class="onbnav"><button class="btn2" type="button" id="onbback">Atrás</button><button class="big" type="button" id="onbnext">Siguiente</button></div>
 </div></div>
 <div class="ov" id="ovTask"><div class="set" role="dialog" aria-label="Tarea">
   <h2 id="tktitle">Nueva tarea</h2>
@@ -1166,7 +1254,7 @@ const STG=[0,5,30,80,160],SN=['Apagado','Versión 1.0','Versión 2.0','Versión 
 
 let RESTORING=false;const BKKEY='pictopet-ultimo-respaldo';
 const PKEY='pictopet-perfiles-v1';let PR=null;try{PR=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
-if(!PR||!Array.isArray(PR.list)||!PR.list.length){let nm='Rafaela';try{const o=JSON.parse(localStorage.getItem('rutina-rafaela-v1'));if(o&&o.name)nm=o.name}catch(e){}PR={list:[{id:'p1',name:nm,k:'rutina-rafaela-v1'}],cur:'p1'}}
+if(!PR||!Array.isArray(PR.list)||!PR.list.length){let o=null;try{o=JSON.parse(localStorage.getItem('rutina-rafaela-v1'))}catch(e){}PR=o&&typeof o==='object'?{list:[{id:'p1',name:o.name||'Rafaela',k:'rutina-rafaela-v1'}],cur:'p1'}:{list:[{id:'p1',name:'',k:'rutina-p1-v1',onb:1}],cur:'p1'}}
 const PCUR=PR.list.find(p=>p.id===PR.cur)||PR.list[0];
 const savePR=()=>{if(RESTORING)return;try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};savePR();
 const KEY=PCUR.k;
@@ -1582,7 +1670,7 @@ $('rset').addEventListener('click',openSet);
 /* zona de padres */
 let gA=0;
 function drawGate(){const x=3+Math.floor(Math.random()*6),y=3+Math.floor(Math.random()*6);gA=x*y;const nm=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];$('gq').textContent='Para entrar, responde: ¿cuánto es '+nm[x]+' por '+nm[y]+'?';const o=[gA,gA+x,gA-y].sort(()=>Math.random()-.5);$('gans').innerHTML=o.map(n=>`<button data-n="${n}">${n}</button>`).join('');$('gbad').hidden=true}
-function drawDash(){
+function drawDash(){try{drawFeelDash()}catch(e){}
   $('pchips').innerHTML=PR.list.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===PCUR.id}">${esc(p.name)}</button>`).join('');
   const now=new Date();let full=0,got=0;const sx={m:[0,0],t:[0,0],n:[0,0]};
   for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=dk(d),l=forDay(d.getDay(),k),dn=S.log[k]||[];got+=dn.length;if(l.length&&l.every(x=>dn.includes(x.id)))full++;l.forEach(x=>{if(sx[x.s]){sx[x.s][1]++;if(dn.includes(x.id))sx[x.s][0]++}})}
@@ -1604,7 +1692,7 @@ const avTx=p=>p.img?'':esc(p.name.trim().charAt(0).toUpperCase()||'?');
 function drawWel(){$('profs').innerHTML=PR.list.map((p,i)=>`<div class="pwr"><button class="prof${p.id===PCUR.id?' on':''}" data-p="${p.id}"><i style="${avBg(p,i)}">${avTx(p)}</i>${esc(p.name)}</button><button class="pcam" data-ph="${p.id}" aria-label="Poner foto o dibujo de ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>`).join('')+`<button class="prof add" id="padd"><i>+</i>Agregar</button>`}
 function showWel(){drawWel();$('addp').hidden=true;$('ovWel').classList.add('on')}
 function pickProf(id){try{sessionStorage.setItem('pp-wel','1')}catch(e){}if(id===PCUR.id){$('ovWel').classList.remove('on');say('¡Hola, '+S.name+'!');return}PR.cur=id;savePR();location.reload()}
-$('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='padd'){phNew=null;$('addph').style.backgroundImage='';$('addph').classList.remove('has');$('addp').hidden=false;$('addn').value='';$('addn').focus();return}pickProf(b.dataset.p)});
+$('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='padd'){$('ovWel').classList.remove('on');openOnb(false);return;phNew=null;$('addph').style.backgroundImage='';$('addph').classList.remove('has');$('addp').hidden=false;$('addn').value='';$('addn').focus();return}pickProf(b.dataset.p)});
 $('addp').addEventListener('submit',e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return;const id='p'+Date.now();PR.list.push(Object.assign({id,name:n,k:'rutina-'+id+'-v1'},phNew?{img:phNew}:{}));phNew=null;savePR();pickProf(id)});
 $('addx').addEventListener('click',()=>{$('addp').hidden=true});
 $('wadult').addEventListener('click',()=>{try{sessionStorage.setItem('pp-wel','1')}catch(e){}$('ovWel').classList.remove('on');if(getComputedStyle($('rail')).display!=='none')openPadres();else say('Mantén presionado el botón Adultos.')});
@@ -1689,7 +1777,7 @@ $('list').addEventListener('click',e=>{
 $('modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();drawSet();render()});
 $('voz').addEventListener('click',()=>{S.sound=!S.sound;save();drawSet()});
 $('tipo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.kind)return;S.kind=b.dataset.k;save();try{sessionStorage.setItem('pp-wel','1');sessionStorage.setItem('pp-set','1')}catch(err){}location.reload()});
-$('nombre').addEventListener('input',e=>{S.name=e.target.value.trim()||'Rafaela';save();render()});
+$('nombre').addEventListener('input',e=>{S.name=e.target.value.trim()||PCUR.name||S.name;save();render()});
 $('tema').addEventListener('change',e=>{S.theme=e.target.value;save();render()});
 $('prem').addEventListener('input',e=>{S.prize.name=e.target.value.trim();save();renderPts()});
 $('meta').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>0){S.prize.goal=v;save();renderPts()}});
@@ -1808,6 +1896,122 @@ $('tkdel').addEventListener('click',e=>{
   else delete S.edit[tk.id];
   buildDEF();save();drawSet();render();tkClose();
 });
+
+if(BB)document.querySelectorAll('.plan details').forEach(d=>d.hidden=true);
+
+/* ===== ¿Cómo me siento? ===== */
+const FC={feliz:['Feliz','#FFC93C'],triste:['Triste','#6CC4EE'],rabia:['Con rabia','#FF8F4C'],miedo:['Con miedo','#C9A7E8'],nervios:['Con nervios','#7FD6C9'],sueno:['Con sueño','#F4D8C2'],calma:['Tranquilidad','#8ACB6E'],sorpresa:['Sorpresa','#F7A8C4']};
+const FS={feliz:['¡Qué bueno que te sientes feliz! Kirbu también está feliz.','k_veryhappy',0],triste:['Te sientes triste. Está bien sentirse así. Puedes pedir un abrazo o respirar conmigo.','k_concern',1],rabia:['Sientes rabia. Está bien. Vamos a respirar juntos para calmarnos.','k_concern',1],miedo:['Tienes miedo. Busca a un adulto. Estás a salvo. Respira conmigo.','k_concern',1],nervios:['Tienes nervios. Respiremos lento, contando hasta cuatro.','k_concern',1],sueno:['Tienes sueño. Quizás necesitas descansar un ratito.','k_sleepy',0],calma:['Sientes tranquilidad. ¡Qué rico sentirse así!','k_happy',0],sorpresa:['¡Algo te sorprendió! Cuéntaselo a un adulto.','k_surprised',0]};
+const faceSVG=k=>{const c=FC[k][1],O='stroke="#1B1420" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  const eyes={feliz:'<circle cx="38" cy="44" r="5" fill="#1B1420"/><circle cx="62" cy="44" r="5" fill="#1B1420"/>',triste:'<circle cx="38" cy="47" r="5" fill="#1B1420"/><circle cx="62" cy="47" r="5" fill="#1B1420"/><path d="M28 36l14-5M72 36l-14-5" '+O+'/><path d="M66 56q-4 8 0 11q4-3 0-11z" fill="#6CC4EE" stroke="#1B1420" stroke-width="2.5"/>',rabia:'<circle cx="38" cy="48" r="5" fill="#1B1420"/><circle cx="62" cy="48" r="5" fill="#1B1420"/><path d="M28 34l15 8M72 34l-15 8" '+O+'/>',miedo:'<circle cx="38" cy="45" r="8" fill="#fff" stroke="#1B1420" stroke-width="3.5"/><circle cx="62" cy="45" r="8" fill="#fff" stroke="#1B1420" stroke-width="3.5"/><circle cx="38" cy="46" r="3.5" fill="#1B1420"/><circle cx="62" cy="46" r="3.5" fill="#1B1420"/><path d="M28 31q8-6 15-2M72 31q-8-6-15-2" '+O+'/>',nervios:'<circle cx="38" cy="45" r="5" fill="#1B1420"/><circle cx="62" cy="45" r="5" fill="#1B1420"/><path d="M76 30q4 6 0 9" '+O+'/>',sueno:'<path d="M31 46q7 5 14 0M55 46q7 5 14 0" '+O+'/><text x="70" y="26" font-family="Nunito,sans-serif" font-weight="900" font-size="18" fill="#1B1420">z</text>',calma:'<path d="M31 46q7-6 14 0M55 46q7-6 14 0" '+O+'/>',sorpresa:'<circle cx="38" cy="43" r="7" fill="#fff" stroke="#1B1420" stroke-width="3.5"/><circle cx="62" cy="43" r="7" fill="#fff" stroke="#1B1420" stroke-width="3.5"/><circle cx="38" cy="43" r="3" fill="#1B1420"/><circle cx="62" cy="43" r="3" fill="#1B1420"/>'}[k];
+  const mouth={feliz:'<path d="M34 60q16 16 32 0" '+O+'/>',triste:'<path d="M36 70q14-12 28 0" '+O+'/>',rabia:'<path d="M37 68q13-7 26 0" '+O+'/>',miedo:'<path d="M38 68q6-6 12 0q6 6 12 0" '+O+'/>',nervios:'<path d="M34 66q4-5 8 0t8 0t8 0t8 0" '+O+'/>',sueno:'<ellipse cx="50" cy="66" rx="6" ry="5" fill="#1B1420"/>',calma:'<path d="M39 62q11 8 22 0" '+O+'/>',sorpresa:'<ellipse cx="50" cy="67" rx="8" ry="10" fill="#1B1420"/>'}[k];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="40" fill="${c}" stroke="#1B1420" stroke-width="4"/>${k!=='sueno'&&k!=='calma'?'<circle cx="29" cy="60" r="6" fill="#EFA3B8" opacity=".8"/><circle cx="71" cy="60" r="6" fill="#EFA3B8" opacity=".8"/>':''}${eyes}${mouth}</svg>`};
+S.feel=S.feel&&typeof S.feel==='object'?S.feel:{};
+{const cf=new Date();cf.setDate(cf.getDate()-30);const ck2=dk(cf);Object.keys(S.feel).forEach(k=>{if(k<ck2)delete S.feel[k]})}
+const drawFeels=()=>{const last=(S.feel[today]||[]).slice(-1)[0];$('feels').innerHTML=Object.keys(FC).map(k=>`<button data-f="${k}" aria-pressed="${!!last&&last.e===k}">${faceSVG(k)}${FC[k][0]}</button>`).join('')};
+$('feels').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const k=b.dataset.f,n=new Date();
+  (S.feel[today]=S.feel[today]||[]).push({e:k,h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')});save();drawFeels();
+  const [m,img,hard]=FS[k];$('fsay').hidden=false;$('fsay').innerHTML=`<img src="${KI(img)}" alt=""><span>${esc(m)}</span>${hard?'<button class="btn2" id="fgo">Respirar</button>':''}`;say(m);
+  const g=$('fgo');if(g)g.addEventListener('click',()=>{$('crin').scrollIntoView({behavior:'smooth',block:'center'});startBreath()});
+});
+function drawFeelDash(){const el=$('pfeel');if(!el)return;const now=new Date();let h='';
+  for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=dk(d),l=S.feel[k]||[];if(!l.length)continue;
+    h+=`<div class="fd"><b>${i===0?'Hoy':i===1?'Ayer':DN[d.getDay()].replace(/^./,c=>c.toUpperCase())}</b>${l.slice(-8).map(x=>FC[x.e]?`<span title="${FC[x.e][0]} · ${x.h}">${faceSVG(x.e)}${x.h}</span>`:'').join('')}</div>`}
+  el.innerHTML=h||'<small>Todavía no ha marcado cómo se siente.</small>'}
+
+/* ===== Rincón de calma ===== */
+let bT=[];const bClear=()=>{bT.forEach(clearTimeout);bT=[];$('bcirc').classList.remove('in');$('bnum').textContent='';$('bkir').src=KI('k_happy');$('bgo').textContent='Respirar';$('bcount').textContent='Contar hasta 10';$('bgo').dataset.on='';$('bcount').dataset.on=''};
+const bAt=(ms,f)=>bT.push(setTimeout(f,ms));
+function startBreath(){bClear();$('bgo').dataset.on=1;$('bgo').textContent='Parar';const R=5;$('bkir').src=KI('k_sleepy');
+  for(let r=0;r<R;r++){const t=r*9000;
+    bAt(t,()=>{$('bcirc').classList.add('in');$('btxt').textContent='Inhala… (huele la flor)';say('Inhala')});
+    bAt(t+4500,()=>{$('bcirc').classList.remove('in');$('btxt').textContent='Exhala… (sopla la vela)';say('Exhala')})}
+  bAt(R*9000,()=>{bClear();$('bkir').src=KI('k_veryhappy');$('btxt').textContent='¡Muy bien! ¿Cómo te sientes ahora?';say('¡Muy bien! ¿Cómo te sientes ahora?')})}
+function startCount(){bClear();$('bcount').dataset.on=1;$('bcount').textContent='Parar';$('bkir').src=KI('k_curious');$('btxt').textContent='Cuenta conmigo';
+  for(let i=1;i<=10;i++)bAt(i*1300,()=>{$('bnum').textContent=i;say(String(i))});
+  bAt(11*1300+300,()=>{bClear();$('bkir').src=KI('k_proud');$('btxt').textContent='¡Contaste hasta 10! Lo hiciste muy bien.';say('¡Contaste hasta diez! Lo hiciste muy bien.')})}
+$('bgo').addEventListener('click',()=>{if($('bgo').dataset.on){bClear();$('btxt').textContent='Respira con Kirbu';return}startBreath()});
+$('bcount').addEventListener('click',()=>{if($('bcount').dataset.on){bClear();$('btxt').textContent='Respira con Kirbu';return}startCount()});
+
+/* ===== Primero y después ===== */
+const PDX={tablet:'Tablet',control:'Jugar',juguete:'Peluche',dibujar:'Dibujar',libro:'Leer',paseo:'Paseo',plaza:'Plaza',musica:'Música',pelota:'Pelota',burbujas:'Burbujas',bloques:'Bloques',crayones:'Crayones',estrella:'Premio',abrazo:'Abrazo',cama:'Descansar'};
+const pdAuto=()=>{const dn=done(),l=forDay(new Date().getDay(),today),ss=['m','t','n'],o=l.slice().sort((a,b)=>ss.indexOf(a.s)-ss.indexOf(b.s)),i=o.findIndex(x=>!dn.includes(x.id)&&(ss.indexOf(x.s)>=ss.indexOf(momNow())));
+  const a=o[i],b=a&&o[i+1];return{a:a?{t:a.t,i:a.i}:{t:'Lavar las manos',i:'manos'},b:b?{t:b.t,i:b.i}:{t:'Jugar',i:'control'},ok:0}};
+const pdOk=v=>v&&typeof v==='object'&&v.a&&v.b&&typeof v.a.t==='string'&&typeof v.b.t==='string';
+if(!pdOk(S.pd))S.pd=null;
+let pdSlot=null;
+const pdCard=(x,lab)=>`<em>${lab}</em>${svg(x.i,'')}<b>${esc(x.t)}</b>`;
+function drawPD(){if(!S.pd)S.pd=pdAuto();const P2=S.pd;$('pd1').innerHTML=pdCard(P2.a,'Primero');$('pd2').innerHTML=pdCard(P2.b,'Después');
+  $('pd1').className='pds'+(P2.ok?' ok':' now');$('pd2').className='pds'+(P2.ok?' now':'');$('pdok').textContent=P2.ok?'Volver a empezar':'¡Terminé lo primero!';
+  $('pd1').setAttribute('aria-label','Primero: '+P2.a.t+'. Tocar para cambiar');$('pd2').setAttribute('aria-label','Después: '+P2.b.t+'. Tocar para cambiar')}
+const pdPick=slot=>{pdSlot=slot;const seen=new Set(),opts=[];ODEF().forEach(d=>{const k=d.t+'|'+d.i;if(!seen.has(k)){seen.add(k);opts.push({t:d.t,i:d.i})}});Object.keys(PDX).forEach(k=>opts.push({t:PDX[k],i:k}));
+  $('pdpick').innerHTML=opts.map((o,j)=>`<button data-j="${j}">${svg(o.i,'')}${esc(o.t)}</button>`).join('');$('pdpick')._o=opts;$('pdpick').hidden=false;$('pdpick').scrollTop=0;say(slot==='a'?'¿Qué toca primero?':'¿Qué toca después?')};
+$('pd1').addEventListener('click',()=>pdPick('a'));$('pd2').addEventListener('click',()=>pdPick('b'));
+$('pdpick').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||!pdSlot)return;const o=$('pdpick')._o[+b.dataset.j];S.pd[pdSlot]={t:o.t,i:o.i};S.pd.ok=0;save();$('pdpick').hidden=true;drawPD();say('Primero '+S.pd.a.t+'. Después '+S.pd.b.t+'.')});
+$('pdok').addEventListener('click',()=>{if(S.pd.ok){S.pd=pdAuto();save();drawPD();say('Primero '+S.pd.a.t+'. Después '+S.pd.b.t+'.');return}S.pd.ok=1;save();drawPD();say('¡Muy bien! Ahora toca: '+S.pd.b.t)});
+$('pdauto').addEventListener('click',()=>{S.pd=pdAuto();save();$('pdpick').hidden=true;drawPD();say('Primero '+S.pd.a.t+'. Después '+S.pd.b.t+'.')});
+const drawCalma=()=>{drawFeels();drawPD();if(!bT.length)$('bkir').src=KI('k_happy')};
+drawCalma();
+$('rail').addEventListener('click',()=>setTimeout(()=>{if(document.body.dataset.view==='calma'){drawCalma();say('¿Cómo te sientes?')}else if(bT.length){bClear();$('btxt').textContent='Respira con Kirbu'}},0));
+
+/* ===== Bienvenida paso a paso (familia nueva o niño nuevo) ===== */
+const CPIC=['terapia','difer','medico','musica','pelota','libro','dibujar','plaza','colegio','casa'];
+let ob=null;
+function openOnb(first){ob={first,st:0,name:'',img:null,kind:'nino',mode:'col',med:{m:0,n:0},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
+const obSteps=()=>ob.kind==='bebe'?['nombre','tipo','citas','listo']:['nombre','tipo','modo','citas','remedio','listo'];
+function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');$('onbmsg').textContent='';
+  $('onbdots').innerHTML=sts.map((x,i)=>`<i class="${i<=ob.st?'on':''}"></i>`).join('');
+  $('onbback').textContent=ob.st===0?(ob.first?'':'Cancelar'):'Atrás';$('onbback').style.visibility=ob.st===0&&ob.first?'hidden':'visible';
+  $('onbnext').textContent=k==='listo'?'¡Empezar!':'Siguiente';
+  let T='',B='';
+  if(k==='nombre'){$('onbk').src=KI('p_wave');T=ob.first?'¡Bienvenidos a PictoPet!':'Agregar un niño o niña';
+    B=`<p>${ob.first?'Soy Kirbu y voy a acompañar sus rutinas. Primero, cuéntame quién va a jugar.':'Vamos a preparar su rutina en pocos pasos.'}</p><div class="f" style="gap:16px"><button type="button" class="onbph${ob.img?' has':''}" id="onbph" style="${ob.img?`background-image:url(${ob.img})`:''}">Foto</button><label class="f" style="flex:1;margin:0">Nombre <input id="onbn" maxlength="20" value="${esc(ob.name)}" placeholder="Nombre del niño o niña"></label></div><p class="hint2">La foto es opcional. También puede ser un dibujo.</p>`}
+  if(k==='tipo'){$('onbk').src=KI('k_curious');T='¿Qué tipo de rutina necesita '+nm+'?';
+    B=`<div class="choice" id="onbc"><button data-v="nino" aria-pressed="${ob.kind==='nino'}">${svg('colegio','')}Niño o niña<small>Colegio, tareas, mochila</small></button><button data-v="bebe" aria-pressed="${ob.kind==='bebe'}">${svg('mamadera','')}Bebé<small>Mamadera, pañal, siesta, cuna</small></button></div>`}
+  if(k==='modo'){$('onbk').src=KI('p_thinking');T='¿Qué toca ahora?';
+    B=`<div class="choice" id="onbc"><button data-v="col" aria-pressed="${ob.mode==='col'}">${svg('colegio','')}Período de clases<small>Colegio de lunes a viernes</small></button><button data-v="vac" aria-pressed="${ob.mode==='vac'}">${svg('vacaciones','')}Vacaciones<small>Más tiempo en casa</small></button></div><p class="hint2">Se puede cambiar cuando quieras en Ajustes para adultos.</p>`}
+  if(k==='citas'){$('onbk').src=KI('p_present');T='¿Tiene terapias o clases fijas?';const nc=ob.nc;
+    B=`<p>Por ejemplo, terapia ocupacional los miércoles a las 11:00. Kirbu las anuncia y se pueden marcar como canceladas. Si no tiene, toca Siguiente.</p>
+    ${ob.citas.map((c,j)=>`<div class="row">${svg(c.i,'')}<span class="nm">${esc(c.t)}<small>${c.d.map(w=>DN[w].slice(0,3)).join(', ')} · ${c.hr}</small></span><button class="btn2" data-rm="${j}">Quitar</button></div>`).join('')}
+    <div class="cita-add"><label class="f">Nombre <input id="ocn" maxlength="30" value="${esc(nc.t)}" placeholder="Ej.: Fonoaudiología"></label>
+    <div class="f">Días <span class="chips" id="ocd">${ORD.map(w=>`<button class="chip" data-w="${w}" aria-pressed="${nc.d.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('')}</span></div>
+    <div class="f">Hora <input type="time" id="och" value="${nc.hr}" style="flex:0 1 160px"></div>
+    <div class="pk" id="ocp">${CPIC.map(i=>`<button data-i="${i}" aria-pressed="${nc.i===i}" aria-label="${i}">${svg(i,'')}</button>`).join('')}</div>
+    <button class="big alt" type="button" id="ocadd">Agregar esta cita</button></div>`}
+  if(k==='remedio'){$('onbk').src=KI('k_concern');T='¿Toma algún remedio?';
+    B=`<p>Si lo marcas, aparece la tarjeta "Tomar mi remedio" con la etiqueta Importante.</p><div class="choice" id="onbm"><button data-v="m" aria-pressed="${!!ob.med.m}">${svg('mañana','')}En la mañana</button><button data-v="n" aria-pressed="${!!ob.med.n}">${svg('noche','')}En la noche</button></div><p class="hint2">Si no toma, deja los dos sin marcar.</p>`}
+  if(k==='listo'){$('onbk').src=KI('p_celebrate');T='¡Todo listo, '+nm+'!';
+    B=`<p>Kirbu ya tiene la rutina de ${nm}${ob.kind==='bebe'?' (bebé)':''}${ob.citas.length?' con '+ob.citas.length+(ob.citas.length===1?' cita fija':' citas fijas'):''}.</p><p>En la <b>Zona de padres</b> puedes cambiar tareas, horas y fotos, agregar tareas propias y guardar un respaldo.</p>`}
+  $('onbt').innerHTML=T;$('onbb').innerHTML=B;
+  const ni=$('onbn');if(ni){ni.addEventListener('input',()=>{ob.name=ni.value});if(!ob.name)setTimeout(()=>ni.focus(),50)}
+}
+$('onbb').addEventListener('click',e=>{const k=obSteps()[ob.st];
+  if(e.target.closest('#onbph')){$('onbin').click();return}
+  const c=e.target.closest('#onbc [data-v]');if(c){if(k==='tipo')ob.kind=c.dataset.v;else ob.mode=c.dataset.v;drawOnb();return}
+  const m=e.target.closest('#onbm [data-v]');if(m){ob.med[m.dataset.v]=ob.med[m.dataset.v]?0:1;drawOnb();return}
+  const rm=e.target.closest('[data-rm]');if(rm){ob.citas.splice(+rm.dataset.rm,1);drawOnb();return}
+  if(k==='citas'){ob.nc.t=$('ocn').value;ob.nc.hr=$('och').value;
+    const d=e.target.closest('#ocd [data-w]');if(d){const w=+d.dataset.w,i=ob.nc.d.indexOf(w);i>-1?ob.nc.d.splice(i,1):ob.nc.d.push(w);drawOnb();return}
+    const pi=e.target.closest('#ocp [data-i]');if(pi){ob.nc.i=pi.dataset.i;drawOnb();return}
+    if(e.target.closest('#ocadd')){const nc=ob.nc;if(!nc.t.trim()){$('onbmsg').textContent='Escribe el nombre de la cita.';return}if(!nc.d.length){$('onbmsg').textContent='Elige al menos un día.';return}if(!nc.hr){$('onbmsg').textContent='Elige la hora.';return}
+      ob.citas.push({t:nc.t.trim(),d:nc.d.slice(),hr:nc.hr,i:nc.i});ob.nc={t:'',d:[],hr:'',i:'terapia'};drawOnb();return}}
+});
+$('onbin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f||!ob)return;readPh(f,url=>{ob.img=url;drawOnb()})});
+$('onbback').addEventListener('click',()=>{if(ob.st===0){if(!ob.first){$('ovOnb').classList.remove('on');ob=null}return}ob.st--;drawOnb()});
+$('onbnext').addEventListener('click',()=>{const sts=obSteps(),k=sts[ob.st];
+  if(k==='nombre'){ob.name=($('onbn').value||'').trim();if(!ob.name){$('onbmsg').textContent='Escribe el nombre para seguir.';$('onbn').focus();return}}
+  if(k==='citas'&&$('ocn')&&$('ocn').value.trim()&&!ob.citas.length){$('onbmsg').textContent='Toca "Agregar esta cita" para guardarla, o borra el nombre para seguir sin citas.';return}
+  if(k!=='listo'){ob.st++;drawOnb();if(ob.st===sts.length-1)say('¡Todo listo!');return}
+  // crear el perfil
+  const st={name:ob.name,kind:ob.kind==='bebe'?'bebe':'nino',mode:ob.mode,items:{},cust:[],edit:{}};
+  if(st.kind==='nino'){st.items.terapia={on:false,days:[3]};st.items.difer={on:false,days:[1]};st.items.remedio1={on:!!ob.med.m,days:ALL.slice()};st.items.remedio2={on:!!ob.med.n,days:ALL.slice()}}
+  ob.citas.forEach((c,j)=>{const id='c'+Date.now().toString(36)+j,h2=+c.hr.split(':')[0];st.cust.push({id,t:c.t,s:h2<12?'m':h2<18?'t':'n',hr:c.hr,i:c.i,img:null});st.items[id]={on:true,days:c.d.slice()}});
+  let p;if(ob.first&&PCUR.onb){p=PCUR;delete p.onb;p.name=ob.name;if(ob.img)p.img=ob.img}else{const id='p'+Date.now();p=Object.assign({id,name:ob.name,k:'rutina-'+id+'-v1'},ob.img?{img:ob.img}:{});PR.list.push(p)}
+  PR.cur=p.id;RESTORING=true;
+  try{localStorage.setItem(PKEY,JSON.stringify(PR));localStorage.setItem(p.k,JSON.stringify(st))}catch(err){RESTORING=false;$('onbmsg').textContent='No se pudo guardar. Puede que falte espacio en el dispositivo.';return}
+  try{sessionStorage.setItem('pp-wel','1')}catch(e){}location.reload();
+});
+if(PCUR.onb){$('ovWel').classList.remove('on');openOnb(true)}
 
 /* sin conexión: guarda la app en el dispositivo para que abra sin internet */
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
