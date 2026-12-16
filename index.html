@@ -261,6 +261,19 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     </div>
     <div class="pcol">
       <div class="pcard"><b class="pt">Kirbu se va a dormir a las</b><div class="pbed"><button id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button id="bedp" aria-label="Más tarde">+</button></div><small>Kirbu avisa antes de dormir y duerme hasta las 7:00.</small></div>
+      <div class="pcard"><b class="pt">Citas con especialistas</b><div id="pcitas"></div><p class="hint2" id="cfst" aria-live="polite" style="font-weight:800"></p>
+        <div class="cform" id="cform" hidden>
+          <div class="pk" id="cfp"></div>
+          <label class="f">Nombre <input id="cfn" maxlength="30" placeholder="Ej.: Neurólogo"></label>
+          <div class="f">Se repite <span class="seg" id="cfr"><button type="button" data-r="w">Cada semana</button><button type="button" data-r="o">Una sola vez</button></span></div>
+          <div class="f" id="cfdw">Días <span class="chips" id="cfd"></span></div>
+          <label class="f" id="cfdo">Fecha <input type="date" id="cfdt" style="flex:0 1 190px"></label>
+          <label class="f">Hora <input type="time" id="cfh" style="flex:0 1 160px"></label>
+          <p class="hint2" id="cfmsg" style="color:#C62828;font-weight:800"></p>
+          <div class="bacts" style="justify-content:flex-start"><button class="big" type="button" id="cfok">Guardar cita</button><button class="btn2" type="button" id="cfx">Cancelar</button></div>
+        </div>
+        <button class="addt" type="button" id="cfadd">+ Agregar cita</button>
+        <small>Kirbu las anuncia en Mi día. Si un día no hay, se marca "Hoy no hay" en Ajustes.</small></div>
       <div class="pcard"><b class="pt">Cómo se ha sentido</b><div class="pfeel" id="pfeel"></div><small>Lo que marca en Mi día en la mañana, la tarde y la noche, últimos 7 días.</small></div>
       <button class="pedit" id="rset">Editar rutinas y pictogramas</button>
       <button class="pedit pout" id="pout">Salir de la zona de padres</button>
@@ -433,6 +446,14 @@ body:not([data-view=calma]) .calma{display:none!important}
 .pdpick button{border:3px solid transparent;background:var(--bg);border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 13px/1.1 Nunito,sans-serif;color:var(--ink);text-align:center}
 .pdpick svg{width:56px;height:56px}
 .pfeel{display:flex;flex-direction:column;gap:8px}
+#pcitas .row :is(svg,img){width:48px;height:48px}
+#pcitas .row .btn2{flex:none}
+.cform{border:3px solid var(--line);border-radius:20px;padding:12px}
+.cform[hidden]{display:none}
+.cform .pk button{border:3px solid transparent;background:var(--bg);border-radius:14px;width:58px;height:58px;padding:4px}
+.cform .pk button[aria-pressed=true]{border-color:#5A1A6E}
+.cform .pk svg{width:100%;height:100%}
+.cform input{font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);flex:1;min-height:44px}
 .pfeel .fd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800}
 .pfeel .fd b{min-width:84px}
 .pfeel .fd span{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--soft)}
@@ -1288,7 +1309,7 @@ const buildDEF=()=>{
   S.cust=Array.isArray(S.cust)?S.cust:[];S.edit=S.edit&&typeof S.edit==='object'?S.edit:{};
   DEF.length=0;
   BASE.forEach(b=>{const d=Object.assign({},b),e=S.edit[b.id];if(e){if(e.t)d.t=e.t;if('hr' in e){if(e.hr)d.hr=e.hr;else delete d.hr}if(e.img)d.i=e.img;else if(e.i)d.i=e.i}DEF.push(d)});
-  S.cust.forEach(c=>{const d={id:c.id,t:c.t,s:c.s,i:c.img||c.i||'estrella',own:1};if(c.hr)d.hr=c.hr;DEF.push(d)});
+  S.cust.forEach(c=>{const d={id:c.id,t:c.t,s:c.s,i:c.img||c.i||'estrella',own:1};if(c.hr)d.hr=c.hr;if(c.date)d.date=c.date;if(c.esp)d.esp=1;DEF.push(d)});
   DEF.forEach(d=>{if(!S.items[d.id])S.items[d.id]={on:true,days:(d.days||ALL).slice()}});
 };
 buildDEF();
@@ -1304,7 +1325,8 @@ const expected=w=>S.mode==='vac'?'vac':(w===0||w===6)?'casa':'col';
 const fits=d=>!(S.mode==='vac'&&d.sc)&&!(S.mode==='col'&&d.va);
 const isCx=(id,k)=>(S.cancel[k||today]||[]).includes(id);
 const ODEF=()=>{const o=S.ord||[];return DEF.slice().sort((a,b)=>{const x=o.indexOf(a.id),y=o.indexOf(b.id);return (x<0?999+DEF.indexOf(a):x)-(y<0?999+DEF.indexOf(b):y)})};
-const forDay=(w,k)=>ODEF().filter(d=>fits(d)&&S.items[d.id].on&&S.items[d.id].days.includes(w)&&!(k&&isCx(d.id,k)));
+const wKey=w=>{const n=new Date();n.setDate(n.getDate()+((w-n.getDay()+7)%7));return dk(n)};
+const forDay=(w,k)=>ODEF().filter(d=>fits(d)&&(!d.date||d.date===(k||wKey(w)))&&S.items[d.id].on&&S.items[d.id].days.includes(w)&&!(k&&isCx(d.id,k)));
 const done=()=>S.log[today]||[];
 let VOICES=[];
 const loadVoices=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if($('ovSet').classList.contains('on'))drawVoice()}}catch(e){}
@@ -1684,7 +1706,7 @@ $('rset').addEventListener('click',openSet);
 /* zona de padres */
 let gA=0;
 function drawGate(){const x=3+Math.floor(Math.random()*6),y=3+Math.floor(Math.random()*6);gA=x*y;const nm=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];$('gq').textContent='Para entrar, responde: ¿cuánto es '+nm[x]+' por '+nm[y]+'?';const o=[gA,gA+x,gA-y].sort(()=>Math.random()-.5);$('gans').innerHTML=o.map(n=>`<button data-n="${n}">${n}</button>`).join('');$('gbad').hidden=true}
-function drawDash(){try{drawFeelDash()}catch(e){}
+function drawDash(){try{drawFeelDash();drawCitas()}catch(e){}
   $('pchips').innerHTML=PR.list.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===PCUR.id}">${esc(p.name)}</button>`).join('');
   const now=new Date();let full=0,got=0;const sx={m:[0,0],t:[0,0],n:[0,0]};
   for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=dk(d),l=forDay(d.getDay(),k),dn=S.log[k]||[];got+=dn.length;if(l.length&&l.every(x=>dn.includes(x.id)))full++;l.forEach(x=>{if(sx[x.s]){sx[x.s][1]++;if(dn.includes(x.id))sx[x.s][0]++}})}
@@ -1976,6 +1998,39 @@ $('pdauto').addEventListener('click',()=>{S.pd=pdAuto();save();$('pdpick').hidde
 const drawCalma=()=>{drawPD();if(!bT.length)$('bkir').src=KI('k_happy')};
 drawCalma();drawFeels();setInterval(()=>{if(!feelEdit)drawFeels()},60000);
 $('rail').addEventListener('click',()=>setTimeout(()=>{if(document.body.dataset.view==='calma'){drawCalma()}else if(document.body.dataset.view==='dia')drawFeels();else if(bT.length){bClear();$('btxt').textContent='Respira con Kirbu'}},0));
+
+/* ===== Citas con especialistas (Zona de padres) ===== */
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fechaTxt=k=>{const a=k.split('-').map(Number),d=new Date(a[0],a[1]-1,a[2]);return DN[d.getDay()].replace(/^./,c=>c.toUpperCase())+' '+a[2]+' de '+MESES[a[1]-1]};
+let cf=null;
+{const cut2=new Date();cut2.setDate(cut2.getDate()-7);const ck3=dk(cut2);const old=(S.cust||[]).filter(c=>c.date&&c.date<ck3).map(c=>c.id);if(old.length){S.cust=S.cust.filter(c=>!old.includes(c.id));old.forEach(id=>delete S.items[id]);S.ord=(S.ord||[]).filter(x=>!old.includes(x));buildDEF();save()}}
+function drawCitas(){const el=$('pcitas');if(!el)return;
+  const L2=ODEF().filter(d=>d.hr&&S.items[d.id]&&S.items[d.id].on&&(!d.date||d.date>=today)).sort((a,b)=>(a.date||'0').localeCompare(b.date||'0')||a.hr.localeCompare(b.hr));
+  el.innerHTML=L2.length?L2.map(d=>{const days=S.items[d.id].days;const when=d.date?fechaTxt(d.date):(days.length===7?'Todos los días':ORD.filter(w=>days.includes(w)).map(w=>DN[w].replace(/^./,c=>c.toUpperCase())).join(', '));return `<div class="row">${svg(d.i,'')}<span class="nm">${esc(d.t)}<small>${when} · ${d.hr}</small></span><button class="btn2" data-cdel="${d.id}">Eliminar</button></div>`}).join(''):'<p class="hint2">No hay citas. Agrega la primera.</p>'}
+const cfDraw=()=>{$('cfp').innerHTML=CPIC.map(i=>`<button type="button" data-i="${i}" aria-pressed="${cf.i===i}" aria-label="${CPN[i]||i}">${svg(i,'')}</button>`).join('');
+  [...$('cfr').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===cf.r));
+  $('cfd').innerHTML=ORD.map(w=>`<button type="button" class="chip" data-w="${w}" aria-pressed="${cf.d.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('');
+  $('cfdw').style.display=cf.r==='w'?'':'none';$('cfdo').style.display=cf.r==='o'?'':'none'};
+$('cfadd').addEventListener('click',()=>{cf={i:'fono',r:'w',d:[]};$('cfn').value=CPN.fono;$('cfh').value='';$('cfdt').value='';$('cfdt').min=today;$('cfmsg').textContent='';cfDraw();$('cform').hidden=false;$('cfadd').hidden=true});
+$('cfx').addEventListener('click',()=>{$('cform').hidden=true;$('cfadd').hidden=false;cf=null});
+$('cfp').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||!cf)return;const ot=CPN[cf.i];cf.i=b.dataset.i;const n=$('cfn').value.trim();if(!n||n===ot)$('cfn').value=CPN[cf.i]||n;cfDraw()});
+$('cfr').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||!cf)return;cf.r=b.dataset.r;cfDraw()});
+$('cfd').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||!cf)return;const w=+b.dataset.w,i=cf.d.indexOf(w);i>-1?cf.d.splice(i,1):cf.d.push(w);cfDraw()});
+$('cfok').addEventListener('click',()=>{if(!cf)return;const t=$('cfn').value.trim(),hr=$('cfh').value,dt=$('cfdt').value,m=$('cfmsg');
+  if(!t){m.textContent='Escribe el nombre de la cita.';return}
+  if(cf.r==='w'&&!cf.d.length){m.textContent='Elige al menos un día.';return}
+  if(cf.r==='o'&&!dt){m.textContent='Elige la fecha.';return}
+  if(cf.r==='o'&&dt<today){m.textContent='Esa fecha ya pasó.';return}
+  if(!hr){m.textContent='Elige la hora.';return}
+  const id='c'+Date.now().toString(36),h2=+hr.split(':')[0],c={id,t,s:h2<12?'m':h2<18?'t':'n',hr,i:cf.i,img:null,esp:1};
+  let days=cf.d.slice();if(cf.r==='o'){c.date=dt;const a=dt.split('-').map(Number);days=[new Date(a[0],a[1]-1,a[2]).getDay()]}
+  S.cust.push(c);S.items[id]={on:true,days};buildDEF();save();$('cform').hidden=true;$('cfadd').hidden=false;cf=null;drawCitas();render();$('cfst').textContent='Cita agregada: '+t+'.';
+});
+$('pcitas').addEventListener('click',e=>{const b=e.target.closest('[data-cdel]');if(!b)return;
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Eliminar? Toca otra vez';return}
+  const id=b.dataset.cdel,d=DEF.find(x=>x.id===id);if(!d)return;
+  if(d.own){S.cust=S.cust.filter(x=>x.id!==id);delete S.items[id];S.ord=(S.ord||[]).filter(x=>x!==id)}else S.items[id].on=false;
+  buildDEF();save();drawCitas();render();$('cfst').textContent='Cita eliminada: '+d.t+'.'});
 
 /* ===== Bienvenida paso a paso (familia nueva o niño nuevo) ===== */
 const CPIC=['terapia','fono','ocupacional','psicologo','kinesiologia','psicopedagogia','neurologo','psiquiatra','musicoterapia','equinoterapia','hidroterapia','difer','medico','musica','pelota','libro','dibujar','plaza','colegio','casa'];
