@@ -1278,10 +1278,10 @@ const DC=['#E53935','#FB8C00','#F9A825','#43A047','#1E88E5','#8E24AA','#EC407A']
 const DL=['D','L','M','M','J','V','S'],ORD=[1,2,3,4,5,6,0];
 const TYPES={vac:{i:'vacaciones',t:'Vacaciones',l:'Estoy de vacaciones, me quedo en casa'},casa:{i:'casa',t:'Casa',l:'Hoy no hay colegio, me quedo en casa'},col:{i:'colegio',t:'Colegio',l:'Hoy voy al colegio'}};
 const PCOL=['#F48FB1','#4DD0E1','#B39DDB','#FFD54F','#A5D6A7'];
-const DESTK={terapia:{t:'Terapia',i:'terapia'},fono:{t:'Fonoaudiología',i:'fono'},colegio:{t:'Colegio',i:'colegio',sc:1},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'}};
+const DESTK={colegio:{t:'Colegio',i:'colegio',sc:1},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'}};
 const ITEMSK={tablet:'Tablet',agua:'Botella de agua',colacion:'Colación',estuche:'Estuche',cuaderno:'Cuaderno',libreta:'Libreta de comunicaciones',dibujar:'Cuaderno de dibujo',chaqueta:'Chaqueta',audifonos:'Audífonos',juguete:'Peluche',panuelos:'Pañuelos'};
 const ITI={dibujar:'dibujar'};
-const DESTB={jardin:{t:'Sala cuna',i:'jardin'},plaza:{t:'Plaza',i:'plaza'},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'},terapia:{t:'Terapia',i:'terapia'},fono:{t:'Fonoaudiología',i:'fono'}};
+const DESTB={jardin:{t:'Sala cuna',i:'jardin'},plaza:{t:'Plaza',i:'plaza'},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'}};
 const ITEMSB={panal:'Pañales',mamadera:'Mamadera',vaso:'Vaso con tapa',chupete:'Chupete',tuto:'Tuto',babero:'Babero',gorro:'Gorro',chaqueta:'Chaqueta',juguete:'Peluche',panuelos:'Pañuelos',colacion:'Colación',libro_carton:'Libro de cartón'};
 const PDEFB={jardin:['panal','mamadera','tuto','babero','chaqueta'],plaza:['panal','vaso','gorro'],paseo:['panal','chupete','vaso'],compras:['chupete','tuto'],medico:['panal','tuto','chupete'],visita:['panal','mamadera','tuto'],terapia:['panal','vaso','tuto'],fono:['panal','vaso','tuto']};
 const PDEFK={terapia:['agua','colacion','panuelos'],fono:['agua','panuelos'],colegio:['estuche','cuaderno','libreta','colacion','agua'],paseo:[],compras:[],medico:[],visita:[]};
@@ -1301,7 +1301,7 @@ S.choice=S.choice||{};S.theme=S.theme||'auto';S.prize=S.prize||{name:'',goal:400
 S.pet=S.pet||{name:'Kirbu',col:PCOL[0],xp:0,tok:0,h:60,a:60,l:60,day:null};
 if(S.pet.name==='Pompón')S.pet.name='Kirbu';
 S.kind=S.kind==='bebe'?'bebe':'nino';const BB=S.kind==='bebe';
-const BASE=BB?DEFB:DEFK,DEF=[],DEST=BB?DESTB:DESTK,ITEMS=BB?ITEMSB:ITEMSK,PDEF=BB?PDEFB:PDEFK;
+const BASE=BB?DEFB:DEFK,DEF=[],DEST={},DESTBASE=BB?DESTB:DESTK,ITEMS=BB?ITEMSB:ITEMSK,PDEF=BB?PDEFB:PDEFK;
 S.pack=S.pack||{};S.out=S.out||{};S.cancel=S.cancel||{};
 Object.keys(PDEF).forEach(k=>{if(!S.pack[k])S.pack[k]=PDEF[k].slice()});
 /* tareas propias (S.cust) y cambios a las tareas de fábrica (S.edit): nombre, hora, pictograma o foto */
@@ -1311,6 +1311,12 @@ const buildDEF=()=>{
   BASE.forEach(b=>{const d=Object.assign({},b),e=S.edit[b.id];if(e){if(e.t)d.t=e.t;if('hr' in e){if(e.hr)d.hr=e.hr;else delete d.hr}if(e.img)d.i=e.img;else if(e.i)d.i=e.i}DEF.push(d)});
   S.cust.forEach(c=>{const d={id:c.id,t:c.t,s:c.s,i:c.img||c.i||'estrella',own:1};if(c.hr)d.hr=c.hr;if(c.date)d.date=c.date;if(c.esp)d.esp=1;DEF.push(d)});
   DEF.forEach(d=>{if(!S.items[d.id])S.items[d.id]={on:true,days:(d.days||ALL).slice()}});
+  /* Voy a salir: primero las citas programadas (con hora y activas), después los lugares de siempre */
+  const n0=new Date(),td=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0')+'-'+String(n0.getDate()).padStart(2,'0');
+  Object.keys(DEST).forEach(k=>delete DEST[k]);const seen={};
+  DEF.filter(d=>d.hr&&S.items[d.id].on&&S.items[d.id].days.length&&(!d.date||d.date>=td)).forEach(d=>{const n=d.t.trim().toLowerCase();if(seen[n])return;seen[n]=1;const k='cita_'+d.id;DEST[k]={t:d.t,i:d.i,cita:1};
+    if(S.pack&&!S.pack[k])S.pack[k]=(S.pack.terapia||PDEF.terapia||[]).slice()});
+  Object.keys(DESTBASE).forEach(k=>{DEST[k]=DESTBASE[k]});
 };
 buildDEF();
 const save=()=>{if(RESTORING)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(PCUR.name!==S.name){PCUR.name=S.name;savePR()}};
