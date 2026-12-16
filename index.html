@@ -1979,6 +1979,7 @@ $('rail').addEventListener('click',()=>setTimeout(()=>{if(document.body.dataset.
 
 /* ===== Bienvenida paso a paso (familia nueva o niño nuevo) ===== */
 const CPIC=['terapia','fono','ocupacional','psicologo','kinesiologia','psicopedagogia','neurologo','psiquiatra','musicoterapia','equinoterapia','hidroterapia','difer','medico','musica','pelota','libro','dibujar','plaza','colegio','casa'];
+const CPN={terapia:'Terapia',fono:'Fonoaudiología',ocupacional:'Terapia ocupacional',psicologo:'Psicología',kinesiologia:'Kinesiología',psicopedagogia:'Psicopedagogía',neurologo:'Neurólogo',psiquiatra:'Psiquiatra',musicoterapia:'Musicoterapia',equinoterapia:'Equinoterapia',hidroterapia:'Hidroterapia',difer:'Educación diferencial',medico:'Médico',musica:'Música',pelota:'Deporte',libro:'Biblioteca',dibujar:'Taller de arte',plaza:'Plaza',colegio:'Colegio',casa:'Visita'};
 let ob=null;
 function openOnb(first){ob={first,st:0,name:'',img:null,kind:'nino',mode:'col',med:{m:0,n:0},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
 const obSteps=()=>ob.kind==='bebe'?['nombre','tipo','citas','listo']:['nombre','tipo','modo','citas','remedio','listo'];
@@ -1994,7 +1995,7 @@ function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');
   if(k==='modo'){$('onbk').src=KI('p_thinking');T='¿Qué toca ahora?';
     B=`<div class="choice" id="onbc"><button data-v="col" aria-pressed="${ob.mode==='col'}">${svg('colegio','')}Período de clases<small>Colegio de lunes a viernes</small></button><button data-v="vac" aria-pressed="${ob.mode==='vac'}">${svg('vacaciones','')}Vacaciones<small>Más tiempo en casa</small></button></div><p class="hint2">Se puede cambiar cuando quieras en Ajustes para adultos.</p>`}
   if(k==='citas'){$('onbk').src=KI('p_present');T='¿Tiene terapias o clases fijas?';const nc=ob.nc;
-    B=`<p>Por ejemplo, terapia ocupacional los miércoles a las 11:00. Kirbu las anuncia y se pueden marcar como canceladas. Si no tiene, toca Siguiente.</p>
+    B=`<p>Por ejemplo, fonoaudiología los miércoles a las 11:00. Toca el dibujo y se pone el nombre. Kirbu las anuncia y se pueden marcar como canceladas. Si no tiene, toca Siguiente.</p>
     ${ob.citas.map((c,j)=>`<div class="row">${svg(c.i,'')}<span class="nm">${esc(c.t)}<small>${c.d.map(w=>DN[w].slice(0,3)).join(', ')} · ${c.hr}</small></span><button class="btn2" data-rm="${j}">Quitar</button></div>`).join('')}
     <div class="cita-add"><label class="f">Nombre <input id="ocn" maxlength="30" value="${esc(nc.t)}" placeholder="Ej.: Fonoaudiología"></label>
     <div class="f">Días <span class="chips" id="ocd">${ORD.map(w=>`<button class="chip" data-w="${w}" aria-pressed="${nc.d.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('')}</span></div>
@@ -2015,7 +2016,7 @@ $('onbb').addEventListener('click',e=>{const k=obSteps()[ob.st];
   const rm=e.target.closest('[data-rm]');if(rm){ob.citas.splice(+rm.dataset.rm,1);drawOnb();return}
   if(k==='citas'){ob.nc.t=$('ocn').value;ob.nc.hr=$('och').value;
     const d=e.target.closest('#ocd [data-w]');if(d){const w=+d.dataset.w,i=ob.nc.d.indexOf(w);i>-1?ob.nc.d.splice(i,1):ob.nc.d.push(w);drawOnb();return}
-    const pi=e.target.closest('#ocp [data-i]');if(pi){ob.nc.i=pi.dataset.i;drawOnb();return}
+    const pi=e.target.closest('#ocp [data-i]');if(pi){const ot=CPN[ob.nc.i];ob.nc.i=pi.dataset.i;if(!ob.nc.t.trim()||ob.nc.t===ot)ob.nc.t=CPN[ob.nc.i]||ob.nc.t;drawOnb();return}
     if(e.target.closest('#ocadd')){const nc=ob.nc;if(!nc.t.trim()){$('onbmsg').textContent='Escribe el nombre de la cita.';return}if(!nc.d.length){$('onbmsg').textContent='Elige al menos un día.';return}if(!nc.hr){$('onbmsg').textContent='Elige la hora.';return}
       ob.citas.push({t:nc.t.trim(),d:nc.d.slice(),hr:nc.hr,i:nc.i});ob.nc={t:'',d:[],hr:'',i:'terapia'};drawOnb();return}}
 });
