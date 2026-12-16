@@ -1116,7 +1116,7 @@ mariposa:`<path d="M50 50Q20 10 14 36q-2 18 36 14zM50 50Q80 10 86 36q2 18-36 14z
 P.estrellacara=`<path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3z" fill="#FFCA28" ${K}/><circle cx="40" cy="48" r="5" fill="#2b2d42"/><circle cx="60" cy="48" r="5" fill="#2b2d42"/><path d="M40 60q10 9 20 0" fill="none" ${K}/>`;
 /* pixel art: cada dibujo se reduce a una grilla, se ajusta a su paleta y se le pone contorno y sombra */
 const PX={},PXC={};
-const PIC=new Set(["agua", "almuerzo", "audifonos", "bano", "bateria", "burbujas", "cama", "cara", "carrito", "casa", "cena", "chaqueta", "colacion", "colegio", "control", "corazon", "cuaderno", "desayuno", "dibujar", "dientes", "dientes2", "difer", "dormir", "estrella", "estuche", "juguete", "juguetes", "libreta", "libro", "manana", "manos", "medico", "mochila", "no", "noche", "numeros", "panuelos", "paseo", "pelo", "pijama", "puerta", "remedio", "ropa", "si", "sol", "tablet", "tarde", "tarea", "terapia", "vacaciones", "wc", "zapatos", "mamadera", "papilla", "cuchara", "vaso", "babero", "silla_comer", "panal", "tina", "nariz", "cepillo_bebe", "siesta", "cuna", "chupete", "tuto", "luz", "silla_auto", "plaza", "jardin", "gorro", "bloques", "pelota", "libro_carton", "musica", "crayones", "abrazo", "beso", "mama", "papa"]);
+const PIC=new Set(["agua", "almuerzo", "audifonos", "bano", "bateria", "burbujas", "cama", "cara", "carrito", "casa", "cena", "chaqueta", "colacion", "colegio", "control", "corazon", "cuaderno", "desayuno", "dibujar", "dientes", "dientes2", "difer", "dormir", "estrella", "estuche", "juguete", "juguetes", "libreta", "libro", "manana", "manos", "medico", "mochila", "no", "noche", "numeros", "panuelos", "paseo", "pelo", "pijama", "puerta", "remedio", "ropa", "si", "sol", "tablet", "tarde", "tarea", "terapia", "vacaciones", "wc", "zapatos", "mamadera", "papilla", "cuchara", "vaso", "babero", "silla_comer", "panal", "tina", "nariz", "cepillo_bebe", "siesta", "cuna", "chupete", "tuto", "luz", "silla_auto", "plaza", "jardin", "gorro", "bloques", "pelota", "libro_carton", "musica", "crayones", "abrazo", "beso", "mama", "papa", "fono", "ocupacional", "psicologo", "kinesiologia", "psicopedagogia", "neurologo", "psiquiatra", "musicoterapia", "equinoterapia", "hidroterapia"]);
 const picF=k=>k==='mañana'?'manana':k;
 const isPh=k=>typeof k==='string'&&k.startsWith('data:image/');
 const svg=(k,c='p')=>`<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true">${isPh(k)?`<image href="${k}" x="4" y="4" width="92" height="92" preserveAspectRatio="xMidYMid slice" style="clip-path:inset(0 round 16px)"/>`:PIC.has(picF(k))?`<image href="pictos/${picF(k)}.svg" width="100" height="100"/>`:(P[k]||'')}</svg>`;
@@ -1257,13 +1257,13 @@ const DC=['#E53935','#FB8C00','#F9A825','#43A047','#1E88E5','#8E24AA','#EC407A']
 const DL=['D','L','M','M','J','V','S'],ORD=[1,2,3,4,5,6,0];
 const TYPES={vac:{i:'vacaciones',t:'Vacaciones',l:'Estoy de vacaciones, me quedo en casa'},casa:{i:'casa',t:'Casa',l:'Hoy no hay colegio, me quedo en casa'},col:{i:'colegio',t:'Colegio',l:'Hoy voy al colegio'}};
 const PCOL=['#F48FB1','#4DD0E1','#B39DDB','#FFD54F','#A5D6A7'];
-const DESTK={terapia:{t:'Terapia',i:'terapia'},colegio:{t:'Colegio',i:'colegio',sc:1},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'}};
+const DESTK={terapia:{t:'Terapia',i:'terapia'},fono:{t:'Fonoaudiología',i:'fono'},colegio:{t:'Colegio',i:'colegio',sc:1},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'}};
 const ITEMSK={tablet:'Tablet',agua:'Botella de agua',colacion:'Colación',estuche:'Estuche',cuaderno:'Cuaderno',libreta:'Libreta de comunicaciones',dibujar:'Cuaderno de dibujo',chaqueta:'Chaqueta',audifonos:'Audífonos',juguete:'Peluche',panuelos:'Pañuelos'};
 const ITI={dibujar:'dibujar'};
-const DESTB={jardin:{t:'Sala cuna',i:'jardin'},plaza:{t:'Plaza',i:'plaza'},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'},terapia:{t:'Terapia',i:'terapia'}};
+const DESTB={jardin:{t:'Sala cuna',i:'jardin'},plaza:{t:'Plaza',i:'plaza'},paseo:{t:'Paseo',i:'paseo'},compras:{t:'Compras',i:'carrito'},medico:{t:'Médico',i:'medico'},visita:{t:'Visita',i:'casa'},terapia:{t:'Terapia',i:'terapia'},fono:{t:'Fonoaudiología',i:'fono'}};
 const ITEMSB={panal:'Pañales',mamadera:'Mamadera',vaso:'Vaso con tapa',chupete:'Chupete',tuto:'Tuto',babero:'Babero',gorro:'Gorro',chaqueta:'Chaqueta',juguete:'Peluche',panuelos:'Pañuelos',colacion:'Colación',libro_carton:'Libro de cartón'};
-const PDEFB={jardin:['panal','mamadera','tuto','babero','chaqueta'],plaza:['panal','vaso','gorro'],paseo:['panal','chupete','vaso'],compras:['chupete','tuto'],medico:['panal','tuto','chupete'],visita:['panal','mamadera','tuto'],terapia:['panal','vaso','tuto']};
-const PDEFK={terapia:['agua','colacion','panuelos'],colegio:['estuche','cuaderno','libreta','colacion','agua'],paseo:[],compras:[],medico:[],visita:[]};
+const PDEFB={jardin:['panal','mamadera','tuto','babero','chaqueta'],plaza:['panal','vaso','gorro'],paseo:['panal','chupete','vaso'],compras:['chupete','tuto'],medico:['panal','tuto','chupete'],visita:['panal','mamadera','tuto'],terapia:['panal','vaso','tuto'],fono:['panal','vaso','tuto']};
+const PDEFK={terapia:['agua','colacion','panuelos'],fono:['agua','panuelos'],colegio:['estuche','cuaderno','libreta','colacion','agua'],paseo:[],compras:[],medico:[],visita:[]};
 const STG=[0,5,30,80,160],SN=['Apagado','Versión 1.0','Versión 2.0','Versión 3.0','Versión Súper'];
 
 let RESTORING=false;const BKKEY='pictopet-ultimo-respaldo';
@@ -1978,7 +1978,7 @@ drawCalma();drawFeels();setInterval(()=>{if(!feelEdit)drawFeels()},60000);
 $('rail').addEventListener('click',()=>setTimeout(()=>{if(document.body.dataset.view==='calma'){drawCalma()}else if(document.body.dataset.view==='dia')drawFeels();else if(bT.length){bClear();$('btxt').textContent='Respira con Kirbu'}},0));
 
 /* ===== Bienvenida paso a paso (familia nueva o niño nuevo) ===== */
-const CPIC=['terapia','difer','medico','musica','pelota','libro','dibujar','plaza','colegio','casa'];
+const CPIC=['terapia','fono','ocupacional','psicologo','kinesiologia','psicopedagogia','neurologo','psiquiatra','musicoterapia','equinoterapia','hidroterapia','difer','medico','musica','pelota','libro','dibujar','plaza','colegio','casa'];
 let ob=null;
 function openOnb(first){ob={first,st:0,name:'',img:null,kind:'nino',mode:'col',med:{m:0,n:0},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
 const obSteps=()=>ob.kind==='bebe'?['nombre','tipo','citas','listo']:['nombre','tipo','modo','citas','remedio','listo'];
