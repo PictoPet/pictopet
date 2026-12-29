@@ -1,7 +1,7 @@
 /* PictoPet · modo sin conexión
    Guarda la app, Kirbu y los pictogramas en el dispositivo para que abra sin internet.
    Si agregas archivos nuevos (pictogramas, poses), súmalos a ARCHIVOS y sube la VERSION. */
-const VERSION='pictopet-v2';
+const VERSION='pictopet-v4-basicos';
 const ARCHIVOS=[
 "./",
 "index.html",
@@ -122,6 +122,48 @@ const ARCHIVOS=[
 "pictos/vacaciones.svg",
 "pictos/vaso.svg",
 "pictos/wc.svg",
+"pictos/ayuda.svg",
+"pictos/esperar.svg",
+"pictos/terminar.svg",
+"pictos/mas.svg",
+"pictos/parar.svg",
+"pictos/hola.svg",
+"pictos/ducha.svg",
+"pictos/cantar.svg",
+"pictos/bailar.svg",
+"pictos/saltar.svg",
+"pictos/cocinar.svg",
+"pictos/television.svg",
+"pictos/plastilina.svg",
+"pictos/puzle.svg",
+"pictos/pan.svg",
+"pictos/manzana.svg",
+"pictos/platano.svg",
+"pictos/yogur.svg",
+"pictos/galletas.svg",
+"pictos/sopa.svg",
+"pictos/pizza.svg",
+"pictos/cono_helado.svg",
+"pictos/abuela.svg",
+"pictos/abuelo.svg",
+"pictos/familia.svg",
+"pictos/amigos.svg",
+"pictos/perro.svg",
+"pictos/gato.svg",
+"pictos/auto.svg",
+"pictos/bus.svg",
+"pictos/bicicleta.svg",
+"pictos/avion.svg",
+"pictos/piscina.svg",
+"pictos/playa.svg",
+"pictos/compras.svg",
+"pictos/peluqueria.svg",
+"pictos/cumpleanos.svg",
+"pictos/pantalon.svg",
+"pictos/calcetines.svg",
+"pictos/toalla.svg",
+"pictos/lentes.svg",
+"pictos/paraguas.svg",
 "pictos/zapatos.svg"
 ];
 const FUENTES=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
