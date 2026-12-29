@@ -85,6 +85,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
   <button class="rsal" id="rsal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6q2-3 4 0"/><rect x="5" y="6" width="14" height="15" rx="4"/><path d="M9 14h6"/></svg><span>Salir</span></button>
   <button data-v="kirbu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6L7 2M15 6l2-4"/><rect x="3" y="6" width="18" height="14" rx="4"/><rect x="7" y="9" width="10" height="8" rx="2"/></svg><span>Kirbu</span></button>
   <button data-v="calma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><path d="M8.5 10h.01M15.5 10h.01"/></svg><span>Calma</span></button>
+  <button data-v="desvelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 119.5 4a6.8 6.8 0 0010.5 10.5z"/><path d="M15 4h4l-4 4h4"/></svg><span>Desvelos</span></button>
   <button class="rpad" id="rpad" data-v="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Padres</span></button>
 </nav>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -236,6 +237,30 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .rot span{font-size:16px;font-weight:600}
 .tip{background:color-mix(in srgb,var(--star) 22%,var(--card));border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
 </style>
+<section class="desv wrap" aria-label="Desvelos">
+  <h2 id="dvh2">Desvelos</h2>
+  <div class="dvgrid" id="pdesv">
+    <div class="pcard dvA"><b class="pt">¿Se despertó en la noche?</b>
+        <button class="addt" type="button" id="dvadd" style="margin:0">+ Anotar desvelo</button>
+        <div class="cform" id="dform" hidden>
+          <div class="dvh"><button type="button" id="dnm" aria-label="Noche anterior">‹</button><strong id="dnt" aria-live="polite"></strong><button type="button" id="dnp" aria-label="Noche siguiente">›</button></div>
+          <label class="f">Se despertó a las <input type="time" id="dvt" style="flex:0 1 160px"></label>
+          <div class="f">Después <span class="seg" id="dvr" style="flex:1 1 100%"><button type="button" data-r="si">Siguió durmiendo</button><button type="button" data-r="no">No volvió a dormirse</button></span></div>
+          <p class="hint2" id="dvmsg" role="alert" style="color:#C62828;font-weight:800"></p>
+          <div class="bacts" style="justify-content:flex-start"><button class="big" type="button" id="dvok">Guardar</button><button class="btn2" type="button" id="dvx">Cancelar</button></div>
+        </div>
+        <p class="hint2" id="dvst" aria-live="polite" style="font-weight:800;margin:0"></p>
+    </div>
+    <div class="pcard dvB">
+        <div class="dvh"><button type="button" id="dmm" aria-label="Mes anterior">‹</button><strong id="dmt"></strong><button type="button" id="dmp" aria-label="Mes siguiente">›</button></div>
+        <div class="pstats" id="dvsum"></div>
+        <div class="dvcal" id="dvcal"></div>
+        <div class="dvleg"><span>×2: se despertó dos veces</span><span class="nv">No volvió a dormirse</span></div>
+        <small>Cada noche se cuenta en el día en que amaneció. Toca un día para ver esa noche.</small>
+    </div>
+    <div class="pcard dvC"><b class="pt">Noche por noche</b><div class="dvlist" id="dvlist"></div></div>
+  </div>
+</section>
 <section class="calma wrap" aria-label="Calma">
   <div class="cgrid">
     <div class="cpanel" id="crin"><h3>Rincón de calma</h3>
@@ -258,22 +283,6 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="pcol">
       <div class="pcard"><b class="pt">Esta semana</b><div class="pstats" id="pstats"></div></div>
       <div class="pcard"><b class="pt">Rutinas de la semana</b><div id="pbars"></div></div>
-      <div class="pcard" id="pdesv"><b class="pt">Desvelos de la noche</b>
-        <button class="addt" type="button" id="dvadd" style="margin:0">+ Anotar desvelo</button>
-        <div class="cform" id="dform" hidden>
-          <div class="dvh"><button type="button" id="dnm" aria-label="Noche anterior">‹</button><strong id="dnt" aria-live="polite"></strong><button type="button" id="dnp" aria-label="Noche siguiente">›</button></div>
-          <label class="f">Se despertó a las <input type="time" id="dvt" style="flex:0 1 160px"></label>
-          <div class="f">Después <span class="seg" id="dvr" style="flex:1 1 100%"><button type="button" data-r="si">Siguió durmiendo</button><button type="button" data-r="no">No volvió a dormirse</button></span></div>
-          <p class="hint2" id="dvmsg" role="alert" style="color:#C62828;font-weight:800"></p>
-          <div class="bacts" style="justify-content:flex-start"><button class="big" type="button" id="dvok">Guardar</button><button class="btn2" type="button" id="dvx">Cancelar</button></div>
-        </div>
-        <p class="hint2" id="dvst" aria-live="polite" style="font-weight:800;margin:0"></p>
-        <div class="dvh"><button type="button" id="dmm" aria-label="Mes anterior">‹</button><strong id="dmt"></strong><button type="button" id="dmp" aria-label="Mes siguiente">›</button></div>
-        <div class="pstats" id="dvsum"></div>
-        <div class="dvcal" id="dvcal"></div>
-        <div class="dvleg"><span>×2: se despertó dos veces</span><span class="nv">No volvió a dormirse</span></div>
-        <div class="dvlist" id="dvlist"></div>
-        <small>Cada noche se cuenta en el día en que amaneció. Toca un día para ver esa noche.</small></div>
     </div>
     <div class="pcol">
       <div class="pcard"><b class="pt">Kirbu se va a dormir a las</b><div class="pbed"><button id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button id="bedp" aria-label="Más tarde">+</button></div><small>Kirbu avisa antes de dormir y duerme hasta las 7:00.</small></div>
@@ -475,6 +484,11 @@ body:not([data-view=calma]) .calma{display:none!important}
 .pfeel .fd span{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--soft)}
 .pfeel svg{width:34px;height:34px}
 /* desvelos */
+.desv{padding-top:24px;padding-bottom:30px}
+body:not([data-view=desvelos]) .desv{display:none!important}
+.desv>h2{font:900 34px/1.1 Nunito,sans-serif;margin:0;padding:22px 0 14px}
+.dvgrid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);scroll-margin-top:12px}
+@media (min-width:900px){.dvgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;align-items:start}.dvB{grid-column:2;grid-row:1/span 2}}
 .dvh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dvh button{width:48px;height:48px;flex:none;border-radius:50%;border:3px solid var(--line);background:var(--card);font-size:22px;font-weight:900;line-height:1;color:var(--ink)}
 .dvh button:disabled{opacity:.35;cursor:default}
@@ -955,6 +969,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .rail .logo{display:none!important}
   .rail button{width:auto!important;flex:1 1 0;min-width:0;min-height:66px!important;font-size:12px!important;padding:4px 2px;border-radius:16px!important}
   .rail button svg{width:26px!important;height:26px!important}
+  .rail button[data-v=desvelos]{font-size:11px!important;padding:4px 0;letter-spacing:-.2px}
   .rail .rkid{min-height:66px!important;font-size:11px!important;box-shadow:0 3px 0 #1B1420!important}
   .rail .rkid .kav{width:30px!important;height:30px!important;font-size:15px!important;border-width:2px}
   .wrap{padding:0 14px!important}
@@ -1773,7 +1788,6 @@ function drawDash(){try{drawFeelDash();drawCitas()}catch(e){}
   $('pstats').innerHTML=`<div><strong>${got}</strong><span>logros</span></div><div><strong>${full}</strong><span>días completos</span></div><div><strong>${S.pet.xp}</strong><span>cuidados a ${esc(S.pet.name)}</span></div>`;
   $('pbars').innerHTML=Object.keys(SEC).map(k=>{const v=sx[k][1]?Math.round(sx[k][0]/sx[k][1]*100):0;return `<div class="pbar"><span>${SEC[k].n}</span><i><b style="width:${v}%"></b></i><em>${v}%</em></div>`}).join('');
   $('bedv').textContent=(S.bed||21)+':00';
-  try{drawDesv()}catch(e){}
 }
 function openPadres(){document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=$('rpad');document.body.classList.remove('padok');$('pdash').hidden=true;setView('padres');drawGate();drawDash()}
 $('rpad').addEventListener('click',openPadres);
@@ -2121,7 +2135,7 @@ $('pcitas').addEventListener('click',e=>{const b=e.target.closest('[data-cdel]')
   if(d.own){S.cust=S.cust.filter(x=>x.id!==id);delete S.items[id];S.ord=(S.ord||[]).filter(x=>x!==id)}else S.items[id].on=false;
   buildDEF();save();drawCitas();render();$('cfst').textContent='Cita eliminada: '+d.t+'.'});
 
-/* ===== Desvelos (Zona de padres) =====
+/* ===== Desvelos (sección del menú) =====
    S.desv: [{id, n: día en que amaneció esa noche (AAAA-MM-DD), h:'HH:MM', r:'si' siguió durmiendo | 'no' no volvió a dormirse}]
    Una noche va de las 18:00 a las 11:59 del día siguiente. No se borran con el tiempo. */
 S.desv=(Array.isArray(S.desv)?S.desv:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.n)&&/^\d\d:\d\d$/.test(x.h));
@@ -2138,6 +2152,7 @@ function drawDesv(){if(!$('dvcal'))return;
   const max=dvMax(),mm=max.slice(0,7);if(!dvM||dvM>mm)dvM=mm;
   const [y,m]=dvM.split('-').map(Number),L2=S.desv.filter(x=>x.n.slice(0,7)===dvM),by={};L2.forEach(x=>(by[x.n]=by[x.n]||[]).push(x));
   const ns=Object.keys(by).sort().reverse(),no=L2.filter(x=>x.r==='no').length,pl=(n,a,b)=>n===1?a:b;
+  $('dvh2').textContent='Desvelos'+(S.name?' de '+S.name:'');
   $('dmt').textContent=MESES[m-1].replace(/^./,c=>c.toUpperCase())+' '+y;$('dmp').disabled=dvM>=mm;
   $('dvsum').innerHTML=`<div><strong>${L2.length}</strong><span>${pl(L2.length,'vez se despertó','veces se despertó')}</span></div><div><strong>${ns.length}</strong><span>${pl(ns.length,'noche con desvelos','noches con desvelos')}</span></div><div><strong>${no}</strong><span>${pl(no,'vez no volvió a dormirse','veces no volvió a dormirse')}</span></div>`;
   let h=ORD.map(w=>`<i aria-hidden="true">${DL[w]}</i>`).join('')+'<span></span>'.repeat((new Date(y,m-1,1).getDay()+6)%7);
@@ -2150,6 +2165,7 @@ function drawDesv(){if(!$('dvcal'))return;
 const dvFD=()=>{$('dnt').textContent=dvNoche(dvF.n);$('dnp').disabled=dvF.n>=dvMax();[...$('dvr').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===dvF.r))};
 const dvOpen=(f,h)=>{dvF=f;$('dvt').value=h;$('dvmsg').textContent='';$('dvst').textContent='';dvFD();$('dform').hidden=false;$('dvadd').hidden=true};
 const dvClose=()=>{$('dform').hidden=true;$('dvadd').hidden=false;dvF=null};
+$('rail').addEventListener('click',e=>{if(e.target.closest('[data-v=desvelos]'))drawDesv()});
 $('dvadd').addEventListener('click',()=>{const n=new Date(),hh=n.getHours(),en=hh>=21||hh<6;
   /* de noche propone la hora actual; de día, la noche que acaba de pasar */
   dvOpen({n:dvSel||(en?dvMax():today),r:null},en&&!dvSel?String(hh).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'):'')});
