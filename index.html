@@ -258,7 +258,6 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="pcol">
       <div class="pcard"><b class="pt">Esta semana</b><div class="pstats" id="pstats"></div></div>
       <div class="pcard"><b class="pt">Rutinas de la semana</b><div id="pbars"></div></div>
-      <div class="pcard"><b class="pt">Perfiles</b><div id="pperf"></div><small>Se pueden tener hasta dos perfiles. Al eliminar uno se borra también todo lo que tiene guardado.</small></div>
     </div>
     <div class="pcol">
       <div class="pcard"><b class="pt">Kirbu se va a dormir a las</b><div class="pbed"><button id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button id="bedp" aria-label="Más tarde">+</button></div><small>Kirbu avisa antes de dormir y duerme hasta las 7:00.</small></div>
@@ -277,6 +276,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
         <small>Kirbu las anuncia en Mi día. Si un día no hay, se marca "Hoy no hay" en Ajustes.</small></div>
       <div class="pcard"><b class="pt">Cómo se ha sentido</b><div class="pfeel" id="pfeel"></div><small>Lo que marca en Mi día en la mañana, la tarde y la noche, últimos 7 días.</small></div>
       <button class="pedit" id="rset">Editar rutinas y pictogramas</button>
+      <div class="pcard"><b class="pt">Perfiles</b><div id="pperf"></div><small>Se pueden tener hasta dos perfiles. Al eliminar uno se borra también todo lo que tiene guardado.</small></div>
       <button class="pedit pout" id="pout">Salir de la zona de padres</button>
     </div>
   </div>
@@ -775,6 +775,7 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .pcard .pt{font-size:19px}
 #pperf .row b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:18px}
 #pperf .row i{width:48px;height:48px;flex:none;border-radius:50%;border:3px solid #1B1420;display:grid;place-items:center;font:800 22px/1 'Baloo 2',Nunito,sans-serif;color:#1B1420}
+#dpno{background:#7FD6C9;color:#1B1420}
 #pperf .btn2,.btn2.dpdel{color:#C62828;border-color:#C62828}
 .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pstats div{display:flex;flex-direction:column}.pstats strong{font:800 38px/1 'Baloo 2',Nunito,sans-serif}.pstats span{font-size:15px;color:var(--soft);font-weight:800}
