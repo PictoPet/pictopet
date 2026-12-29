@@ -1748,11 +1748,13 @@ $('pchips').addEventListener('click',e=>{const b=e.target.closest('button[data-p
 const PC=['#E85281','#7FD6C9','#FFC93C','#A99BFF','#FF8A65'];
 const avBg=(p,i)=>p.img?`background:${PC[i%PC.length]} url(${p.img}) center/cover`:`background:${PC[i%PC.length]}`;
 const avTx=p=>p.img?'':esc(p.name.trim().charAt(0).toUpperCase()||'?');
-function drawWel(){$('profs').innerHTML=PR.list.filter(p=>!p.onb).map((p,i)=>`<div class="pwr"><button class="prof${p.id===PCUR.id?' on':''}" data-p="${p.id}"><i style="${avBg(p,i)}">${avTx(p)}</i>${esc(p.name)}</button><button class="pcam" data-ph="${p.id}" aria-label="Poner foto o dibujo de ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>`).join('')+`<button class="prof add" id="padd"><i>+</i>Agregar perfil</button>`}
+/* máximo de perfiles (niños y bebés). Si ya había más, o un respaldo trae más, se conservan todos y solo no se puede sumar otro */
+const MAXP=2,canAddP=()=>PR.list.filter(p=>!p.onb).length<MAXP;
+function drawWel(){$('profs').innerHTML=PR.list.filter(p=>!p.onb).map((p,i)=>`<div class="pwr"><button class="prof${p.id===PCUR.id?' on':''}" data-p="${p.id}"><i style="${avBg(p,i)}">${avTx(p)}</i>${esc(p.name)}</button><button class="pcam" data-ph="${p.id}" aria-label="Poner foto o dibujo de ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>`).join('')+(canAddP()?`<button class="prof add" id="padd"><i>+</i>Agregar perfil</button>`:'')}
 function showWel(){drawWel();$('addp').hidden=true;$('ovWel').classList.add('on')}
 function pickProf(id){if(PCUR.onb&&id===PCUR.id)return;try{sessionStorage.setItem('pp-wel','1')}catch(e){}if(id===PCUR.id){$('ovWel').classList.remove('on');say('¡Hola, '+S.name+'!');return}PR.cur=id;savePR();location.reload()}
 $('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='padd'){$('ovWel').classList.remove('on');openOnb(!!PCUR.onb);return;phNew=null;$('addph').style.backgroundImage='';$('addph').classList.remove('has');$('addp').hidden=false;$('addn').value='';$('addn').focus();return}pickProf(b.dataset.p)});
-$('addp').addEventListener('submit',e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return;const id='p'+Date.now();PR.list.push(Object.assign({id,name:n,k:'rutina-'+id+'-v1'},phNew?{img:phNew}:{}));phNew=null;savePR();pickProf(id)});
+$('addp').addEventListener('submit',e=>{e.preventDefault();const n=$('addn').value.trim();if(!n||!canAddP())return;const id='p'+Date.now();PR.list.push(Object.assign({id,name:n,k:'rutina-'+id+'-v1'},phNew?{img:phNew}:{}));phNew=null;savePR();pickProf(id)});
 $('addx').addEventListener('click',()=>{$('addp').hidden=true});
 $('wadult').addEventListener('click',()=>{try{sessionStorage.setItem('pp-wel','1')}catch(e){}$('ovWel').classList.remove('on');if(getComputedStyle($('rail')).display!=='none')openPadres();else say('Mantén presionado el botón Adultos.')});
 $('rlogo').addEventListener('click',showWel);
@@ -2088,7 +2090,7 @@ const medT=t=>{t=(t||'').trim().replace(/^tomar\s+/i,'');return t?'Tomar '+(/^[A
 const CPIC=['terapia','fono','ocupacional','psicologo','kinesiologia','psicopedagogia','neurologo','psiquiatra','musicoterapia','equinoterapia','hidroterapia','difer','medico','musica','pelota','libro','dibujar','plaza','colegio','casa'];
 const CPN={terapia:'Terapia',fono:'Fonoaudiología',ocupacional:'Terapia ocupacional',psicologo:'Psicología',kinesiologia:'Kinesiología',psicopedagogia:'Psicopedagogía',neurologo:'Neurólogo',psiquiatra:'Psiquiatra',musicoterapia:'Musicoterapia',equinoterapia:'Equinoterapia',hidroterapia:'Hidroterapia',difer:'Educación diferencial',medico:'Médico',musica:'Música',pelota:'Deporte',libro:'Biblioteca',dibujar:'Taller de arte',plaza:'Plaza',colegio:'Colegio',casa:'Visita'};
 let ob=null;
-function openOnb(first){ob={first,st:0,name:'',img:null,kind:'nino',mode:'col',med:{on:null,list:[],nm:{t:'',hr:'',d:ALL.slice()}},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
+function openOnb(first){if(!canAddP()){showWel();return}ob={first,st:0,name:'',img:null,kind:'nino',mode:'col',med:{on:null,list:[],nm:{t:'',hr:'',d:ALL.slice()}},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
 const obSteps=()=>ob.kind==='bebe'?['nombre','tipo','citas','remedio','listo']:['nombre','tipo','modo','citas','remedio','listo'];
 function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');$('onbmsg').textContent='';
   $('onbdots').innerHTML=sts.map((x,i)=>`<i class="${i<=ob.st?'on':''}"></i>`).join('');
