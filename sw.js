@@ -1,7 +1,7 @@
 /* PictoPet · modo sin conexión
    Guarda la app, Kirbu y los pictogramas en el dispositivo para que abra sin internet.
    Si agregas archivos nuevos (pictogramas, poses), súmalos a ARCHIVOS y sube la VERSION. */
-const VERSION='pictopet-v8-zona-padres-nueva';
+const VERSION='pictopet-v9-zona-padres-nueva';
 const ARCHIVOS=[
 "./",
 "index.html",

@@ -232,7 +232,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 <style>
 .plan{padding-top:22px;padding-bottom:40px;user-select:text;-webkit-user-select:text}
 </style>
-<section class="desv wrap" aria-label="Desvelos">
+<section class="desv wrap" id="desv" aria-label="Desvelos">
   <h2 id="dvh2">Desvelos</h2>
   <div class="dvgrid" id="pdesv">
     <div class="pcard dvA"><b class="pt">¿Se despertó en la noche?</b>
@@ -347,6 +347,9 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
         <p class="hint2" id="dzst" aria-live="polite" style="font-weight:800"></p>
         <small>También se anota al entrar a Calma, con "Sí, anotar". Usar Calma sin marcarlo no deja registro.</small></div>
     </div>
+
+    <!-- el registro de desvelos es uno solo: #pdesv se muda aquí o a la sección del menú, según dónde se abra -->
+    <div class="psec" data-ps="desvelos" id="psdesv" hidden></div>
 
     <div class="psec two" data-ps="semana" hidden>
       <div class="pcard"><b class="pt">Últimos 7 días</b><div class="pstats" id="pstats"></div></div>
@@ -1969,7 +1972,7 @@ function drawDash(){try{drawFeelDash();drawCitas();drawSq();drawDz()}catch(e){}
 /* pantallas de la Zona de padres: inicio y una por tema */
 const PS={inicio:{t:'Zona de padres'},
   rutina:{t:'Rutina diaria',i:'cuaderno',c:'#FFE08A'},citas:{t:'Citas y terapias',i:'terapia',c:'#BDEBE3'},salir:{t:'Qué llevar al salir',i:'mochila',c:'#F9BFD0'},
-  fiestas:{t:'Fiestas',i:'regalos',c:'#F9BFD0'},semana:{t:'Cómo le ha ido',i:'estrella',c:'#FFE08A'},calma:{t:'Calma',i:'corazon',c:'#BDEBE3'},
+  desvelos:{t:'Desvelos',i:'noche',c:'#DCCBEF'},fiestas:{t:'Fiestas',i:'regalos',c:'#FFCFA6'},semana:{t:'Cómo le ha ido',i:'estrella',c:'#FFE08A'},calma:{t:'Calma',i:'corazon',c:'#BDEBE3'},
   nino:{t:'Datos personales',i:'hola'},premio:{t:'Premio y mascota',i:'control'},voz:{t:'Voz',i:'cantar'},
   respaldo:{t:'Respaldo',i:'tablet',f:1},cuenta:{t:'Perfiles y contraseña',i:'familia',f:1}};
 let PSEC='inicio',rtS=sec,rtO=false,pkD=null;
@@ -1981,17 +1984,18 @@ const daysTxt=a=>a.length===7?'Todos los días':!a.length?'Ningún día':a.lengt
 function drawHome(){
   const w=new Date().getDay(),l=forDay(w,today),dn=done(),ok=l.filter(d=>dn.includes(d.id)).length,all=l.length&&ok===l.length,nc=nextCita(),fl=(S.feel[today]||[]).slice(-1)[0],nm=esc(PCUR.onb?'tu hijo o hija':S.name);
   $('phoy').innerHTML=`<img src="${KI(all?'p_celebrate':ok?'k_happy':'p_wave')}" alt=""><div><b class="ln">${!l.length?'Hoy no hay tareas para '+nm:all?'¡Hoy '+nm+' completó todo!':'Hoy '+nm+' lleva '+ok+' de '+l.length+' tareas'}</b><span class="tr"><i style="width:${l.length?ok/l.length*100:0}%"></i></span></div><ul>${nc&&nc.k===today?`<li>${svg(nc.d.i,'')}<span>${esc(nc.d.t)} a las ${nc.d.hr}</span></li>`:''}${fl&&FC[fl.e]?`<li>${faceSVG(fl.e)}<span>Marcó: ${FC[fl.e][0].toLowerCase()}</span></li>`:''}</ul>`;
-  const fi=FI().filter(f=>f.on&&fiNext(f)>=today).sort((a,b)=>fiNext(a).localeCompare(fiNext(b)))[0],mz=S.dz.filter(x=>x.f.slice(0,7)===today.slice(0,7)).length,nq=CAL().length;let got=0;
+  const fi=FI().filter(f=>f.on&&fiNext(f)>=today).sort((a,b)=>fiNext(a).localeCompare(fiNext(b)))[0],mz=S.dz.filter(x=>x.f.slice(0,7)===today.slice(0,7)).length,nq=CAL().length,nd=S.desv.filter(x=>x.n.slice(0,7)===today.slice(0,7)).length;let got=0;
   for(let i=0;i<7;i++){const n=new Date();got+=(S.log[dk(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i))]||[]).length}
   const st={rutina:'Tareas, horas, días y fotos',citas:nc?nc.d.t+', '+rel(nc.k)+' a las '+nc.d.hr:'Sin citas en estos días',salir:'La mochila para cada lugar',
     fiestas:fi?fi.n+', '+rel(fiNext(fi)):'Anticipar lo que va a pasar',semana:got===1?'1 logro esta semana':got+' logros esta semana',calma:mz?(mz===1?'1 desregulación':mz+' desregulaciones')+' este mes':nq===1?'1 secuencia para calmarse':nq+' secuencias para calmarse',
-    nino:'Nombre, foto, vacaciones o clases',premio:(S.prize.name?S.prize.name+' · ':'')+curPts()+' de '+(S.prize.goal||400)+' puntos',voz:S.sound?'Activada':'Apagada',respaldo:$('bkage').textContent,cuenta:PR.list.filter(p=>!p.onb).map(p=>p.name).join(' y ')};
-  $('ptiles').innerHTML=['rutina','citas','salir','fiestas','semana','calma'].map(k=>`<button type="button" data-go="${k}" style="--c:${PS[k].c}">${svg(PS[k].i,'')}<span><b>${PS[k].t}</b><small>${esc(st[k])}</small></span></button>`).join('');
+    desvelos:!nd?'Sin desvelos este mes':nd===1?'1 desvelo este mes':nd+' desvelos este mes',nino:'Nombre, foto, vacaciones o clases',premio:(S.prize.name?S.prize.name+' · ':'')+curPts()+' de '+(S.prize.goal||400)+' puntos',voz:S.sound?'Activada':'Apagada',respaldo:$('bkage').textContent,cuenta:PR.list.filter(p=>!p.onb).map(p=>p.name).join(' y ')};
+  $('ptiles').innerHTML=['rutina','citas','salir','fiestas','semana','calma','desvelos'].map(k=>`<button type="button" data-go="${k}" style="--c:${PS[k].c}">${svg(PS[k].i,'')}<span><b>${PS[k].t}</b><small>${esc(st[k])}</small></span></button>`).join('');
   $('plinks').innerHTML=['nino','premio','voz','respaldo','cuenta'].map(k=>`<button type="button" data-go="${k}">${svg(PS[k].i,'')}<span><b>${PS[k].t}</b><small${k==='respaldo'&&$('bkage').classList.contains('warn')?' class="warn"':''}>${esc(st[k])}</small></span><em aria-hidden="true">›</em></button>`).join('')}
 function psShow(s){PSEC=PS[s]?s:'inicio';document.body.dataset.ps=PSEC;rtO=false;
   $('pdash').querySelectorAll('[data-ps]').forEach(x=>{x.hidden=x.dataset.ps!==PSEC});
   $('psback').hidden=PSEC==='inicio';$('pout').hidden=PSEC!=='inicio';$('psh').innerHTML=(PS[PSEC].i?svg(PS[PSEC].i,''):'')+'<span>'+PS[PSEC].t+'</span>';
   const r=$('reset');r.textContent='Borrar avances de hoy';delete r.dataset.c;['fist','sqst','dzst','cfst','bkmsg'].forEach(i=>{$(i).textContent=''});
+  if(PSEC==='desvelos')dvPut('psdesv');
   drawSet();drawVoice();drawPf();drawFi();drawDash();window.scrollTo(0,0)}
 const psGo=s=>padAsk(()=>{psShow(s);$('psh').focus({preventScroll:true})});
 ['ptiles','plinks'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)psGo(b.dataset.go)}));
@@ -2019,10 +2023,10 @@ function drawPk(){const l=PR.list.filter(p=>!p.onb);
 const padPass=id=>{try{sessionStorage.setItem('pp-pad',JSON.stringify({id,t:Date.now(),w:padW,s:PSEC}));return true}catch(e){return false}};
 /* si hay una cita o una desregulación a medio anotar, pregunta antes de perderla */
 let pkGo=null;
-function padAsk(go){const n=!$('cform').hidden?'una cita':!$('dzform').hidden?'una desregulación':'';if(!n||!document.body.classList.contains('padok'))return go();
+function padAsk(go){const n=!$('cform').hidden?'una cita':!$('dzform').hidden?'una desregulación':PSEC==='desvelos'&&!$('dform').hidden?'un desvelo':'';if(!n||!document.body.classList.contains('padok'))return go();
   pkGo=go;$('pktitle').textContent='Falta guardar';$('pktext').textContent='Tienes '+n+' de '+PCUR.name+' sin guardar. Si sales ahora, se pierde.';$('ovPk').classList.add('on');$('pkno').focus()}
 $('pkno').addEventListener('click',()=>{pkGo=null;$('ovPk').classList.remove('on')});
-$('pkyes').addEventListener('click',()=>{const g=pkGo;pkGo=null;$('ovPk').classList.remove('on');$('cfx').click();$('dzx').click();if(g)g()});
+$('pkyes').addEventListener('click',()=>{const g=pkGo;pkGo=null;$('ovPk').classList.remove('on');$('cfx').click();$('dzx').click();$('dvx').click();if(g)g()});
 $('pchips').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.dataset.p===PCUR.id||!document.body.classList.contains('padok'))return;
   padAsk(()=>{save();if(padPass(b.dataset.p))location.reload();else say('No se pudo cambiar de niño en este dispositivo.')})});
 /* al salir vuelve el niño que estaba usando la app; si se entró desde la bienvenida, se pregunta quién va a jugar */
@@ -2480,7 +2484,8 @@ function drawDesv(){if(!$('dvcal'))return;
 const dvFD=()=>{$('dnt').textContent=dvNoche(dvF.n);$('dnp').disabled=dvF.n>=dvMax();[...$('dvr').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===dvF.r))};
 const dvOpen=(f,h)=>{dvF=f;$('dvt').value=h;$('dvmsg').textContent='';$('dvst').textContent='';dvFD();$('dform').hidden=false;$('dvadd').hidden=true};
 const dvClose=()=>{$('dform').hidden=true;$('dvadd').hidden=false;dvF=null};
-$('rail').addEventListener('click',e=>{if(e.target.closest('[data-v=desvelos]'))drawDesv()});
+const dvPut=id=>{$(id).append($('pdesv'));dvClose();dvM=dvSel=null;dvAll=false;$('dvst').textContent='';drawDesv()};
+$('rail').addEventListener('click',e=>{if(e.target.closest('[data-v=desvelos]'))dvPut('desv')});
 $('dvadd').addEventListener('click',()=>{const n=new Date(),hh=n.getHours(),en=hh>=21||hh<6;
   /* de noche propone la hora actual; de día, la noche que acaba de pasar */
   dvOpen({n:dvSel||(en?dvMax():today),r:null},en&&!dvSel?String(hh).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'):'')});
@@ -2727,6 +2732,8 @@ body.padok .pkids{border-width:3px;margin-top:12px}
 .phoy li{display:flex;align-items:center;gap:8px}.phoy li svg{width:34px;height:34px;flex:none}
 .ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .ptiles button{border:3px solid #1B1420;border-radius:26px;padding:16px;background:var(--c);color:#1B1420;text-align:left;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;min-height:116px}
+.ptiles button:first-child{grid-column:1/-1}
+#psdesv .dvgrid{scroll-margin-top:130px;gap:18px}
 .ptiles svg{width:76px;height:76px;background:#fff;border:2px solid #1B1420;border-radius:18px;padding:5px}
 .ptiles b,.plinks b{display:block;font:800 22px/1.1 'Baloo 2',Nunito,sans-serif}
 .ptiles small,.plinks small{display:block;font-size:15px;line-height:1.25;font-weight:800;color:#3D2F45;margin-top:4px;overflow-wrap:anywhere}
@@ -2785,7 +2792,7 @@ body[data-view=padres] .set :is(input:not([type=range]),select){background:#fff;
   .vhead{padding-top:14px!important;gap:10px!important}.vhead h2{font-size:26px!important}.vhead h2 svg{width:38px;height:38px}
   .psb{padding:6px 14px;min-height:48px;font-size:16px}
   .phoy{grid-template-columns:84px minmax(0,1fr);padding:14px;gap:4px 14px}.phoy>img{width:84px;grid-row:1}.phoy>div{align-self:center}.phoy b.ln{font-size:22px}.phoy ul{grid-column:1/-1;font-size:16px}
-  .ptiles{gap:10px}.ptiles button{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;align-content:start;align-items:start}.ptiles svg{width:64px;height:64px}.ptiles b{font-size:19px}.ptiles small{font-size:14px}
+  .ptiles{gap:10px}.ptiles button:not(:first-child){grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;align-items:start}.ptiles button{padding:12px;min-height:0}.ptiles svg{width:64px;height:64px}.ptiles b{font-size:19px}.ptiles small{font-size:14px}
   .plinks button{padding:10px 14px}
   .plan .pcard{padding:16px 14px;border-radius:24px}
   .rtabs{gap:6px}.rtabs button{flex-direction:column;gap:2px;font-size:17px;padding:8px 2px}.rtabs svg{width:38px;height:38px}
