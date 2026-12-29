@@ -258,6 +258,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="pcol">
       <div class="pcard"><b class="pt">Esta semana</b><div class="pstats" id="pstats"></div></div>
       <div class="pcard"><b class="pt">Rutinas de la semana</b><div id="pbars"></div></div>
+      <div class="pcard"><b class="pt">Perfiles</b><div id="pperf"></div><small>Se pueden tener hasta dos perfiles. Al eliminar uno se borra también todo lo que tiene guardado.</small></div>
     </div>
     <div class="pcol">
       <div class="pcard"><b class="pt">Kirbu se va a dormir a las</b><div class="pbed"><button id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button id="bedp" aria-label="Más tarde">+</button></div><small>Kirbu avisa antes de dormir y duerme hasta las 7:00.</small></div>
@@ -772,6 +773,9 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .pcol{display:flex;flex-direction:column;gap:22px}
 .pcard{background:var(--card);border:3px solid var(--ol);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .pcard .pt{font-size:19px}
+#pperf .row b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:18px}
+#pperf .row i{width:48px;height:48px;flex:none;border-radius:50%;border:3px solid #1B1420;display:grid;place-items:center;font:800 22px/1 'Baloo 2',Nunito,sans-serif;color:#1B1420}
+#pperf .btn2,.btn2.dpdel{color:#C62828;border-color:#C62828}
 .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pstats div{display:flex;flex-direction:column}.pstats strong{font:800 38px/1 'Baloo 2',Nunito,sans-serif}.pstats span{font-size:15px;color:var(--soft);font-weight:800}
 .pbar{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:12px;align-items:center;font-weight:800;margin-top:8px}
@@ -991,6 +995,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   <div class="ohead"><span style="width:44px"></span><div class="dots" id="odots"></div><button class="x" id="oclose" aria-label="Cerrar">✕</button></div>
   <div id="obody"></div>
 </div></div>
+<div class="ov" id="ovDelP"><div class="party" role="dialog" aria-labelledby="dptitle" aria-describedby="dptext"><h2 id="dptitle"></h2><p id="dptext"></p><p class="hint2" id="dpmsg" style="color:#C62828;font-weight:800" aria-live="polite"></p><div class="tacts"><button class="big" id="dpno">Cancelar</button><button class="btn2 dpdel" id="dpyes">Sí, eliminar</button></div></div></div>
 <div class="ov" id="ovUn"><div class="party"><div class="pic" id="unpic"></div><h2 id="untitle"></h2><p id="untext">Si no lo hiciste, lo quitamos.</p><div class="tacts"><button class="big" id="unyes">Sí, lo hice</button><button class="big" id="unno">No lo hice</button></div></div></div>
 <div class="ov" id="ovCita"><div class="party"><div class="pic" id="cipic"></div><h2 id="cititle"></h2><p id="citext"></p><div class="tacts"><button class="big" id="ciyes">Sí, hay</button><button class="big" id="cino">No, se canceló</button></div><div class="tacts"><button class="btn2" id="ciclose">Cerrar</button></div></div></div>
 <div class="ov" id="ovName"><div class="party"><div class="pic" id="nmpic"></div><h2>¿Cómo se llama tu mascota?</h2><input id="nmin" maxlength="16" aria-label="Nombre de la mascota"><div class="sugg" id="nmsug"></div><div class="tacts"><button class="big" id="nmok">Guardar</button><button class="btn2" id="nmx">Cancelar</button></div></div></div>
@@ -1737,7 +1742,7 @@ function drawDash(){try{drawFeelDash();drawCitas()}catch(e){}
   $('pbars').innerHTML=Object.keys(SEC).map(k=>{const v=sx[k][1]?Math.round(sx[k][0]/sx[k][1]*100):0;return `<div class="pbar"><span>${SEC[k].n}</span><i><b style="width:${v}%"></b></i><em>${v}%</em></div>`}).join('');
   $('bedv').textContent=(S.bed||21)+':00';
 }
-function openPadres(){document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=$('rpad');document.body.classList.remove('padok');$('pdash').hidden=true;setView('padres');drawGate();drawDash()}
+function openPadres(){document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=$('rpad');document.body.classList.remove('padok');$('pdash').hidden=true;setView('padres');drawGate();drawDash();drawPf()}
 $('rpad').addEventListener('click',openPadres);
 $('gans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.n===gA){document.body.classList.add('padok');$('pdash').hidden=false;drawDash()}else{$('gbad').hidden=false;drawGate();$('gbad').hidden=false}});
 $('bedm').addEventListener('click',()=>{S.bed=Math.max(19,(S.bed||21)-1);save();drawDash();renderPet()});
@@ -1751,6 +1756,18 @@ const avTx=p=>p.img?'':esc(p.name.trim().charAt(0).toUpperCase()||'?');
 /* máximo de perfiles (niños y bebés). Si ya había más, o un respaldo trae más, se conservan todos y solo no se puede sumar otro */
 const MAXP=2,canAddP=()=>PR.list.filter(p=>!p.onb).length<MAXP;
 function drawWel(){$('profs').innerHTML=PR.list.filter(p=>!p.onb).map((p,i)=>`<div class="pwr"><button class="prof${p.id===PCUR.id?' on':''}" data-p="${p.id}"><i style="${avBg(p,i)}">${avTx(p)}</i>${esc(p.name)}</button><button class="pcam" data-ph="${p.id}" aria-label="Poner foto o dibujo de ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>`).join('')+(canAddP()?`<button class="prof add" id="padd"><i>+</i>Agregar perfil</button>`:'')}
+/* eliminar un perfil con todos sus registros (Zona de padres) */
+let dpId=null;
+function drawPf(){$('pperf').innerHTML=PR.list.map((p,i)=>p.onb?'':`<div class="row"><i style="${avBg(p,i)}">${avTx(p)}</i><b>${esc(p.name)}</b><button class="btn2" data-del="${p.id}" aria-label="Eliminar el perfil de ${esc(p.name)}">Eliminar</button></div>`).join('')}
+$('pperf').addEventListener('click',e=>{const b=e.target.closest('[data-del]'),p=b&&PR.list.find(x=>x.id===b.dataset.del);if(!p)return;dpId=p.id;$('dptitle').textContent='¿Eliminar el perfil de '+p.name+'?';$('dptext').textContent='Se borran su foto, sus rutinas, sus citas, sus estrellas y todos sus registros en este dispositivo. No se puede deshacer. Si quieres conservarlos, cancela y guarda antes un respaldo en Ajustes para adultos.';$('dpmsg').textContent='';$('ovDelP').classList.add('on');$('dpno').focus()});
+$('dpno').addEventListener('click',()=>{dpId=null;$('ovDelP').classList.remove('on')});
+$('dpyes').addEventListener('click',()=>{const p=PR.list.find(x=>x.id===dpId);if(!p)return;
+  let list=PR.list.filter(x=>x!==p);if(!list.length){const id='p'+Date.now();list=[{id,name:'',k:'rutina-'+id+'-v1',onb:1}]}
+  const mine=p===PCUR,nx={...PR,list,cur:mine?list[0].id:PR.cur};
+  try{localStorage.setItem(PKEY,JSON.stringify(nx));localStorage.removeItem(p.k)}catch(err){$('dpmsg').textContent='No se pudo eliminar. Inténtalo de nuevo.';return}
+  dpId=null;$('ovDelP').classList.remove('on');
+  if(mine){RESTORING=true;try{sessionStorage.removeItem('pp-wel')}catch(e){}location.reload();return}
+  PR.list=list;drawDash();drawPf();drawKav();say('Perfil eliminado.')});
 function showWel(){drawWel();$('addp').hidden=true;$('ovWel').classList.add('on')}
 function pickProf(id){if(PCUR.onb&&id===PCUR.id)return;try{sessionStorage.setItem('pp-wel','1')}catch(e){}if(id===PCUR.id){$('ovWel').classList.remove('on');say('¡Hola, '+S.name+'!');return}PR.cur=id;savePR();location.reload()}
 $('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='padd'){$('ovWel').classList.remove('on');openOnb(!!PCUR.onb);return;phNew=null;$('addph').style.backgroundImage='';$('addph').classList.remove('has');$('addp').hidden=false;$('addn').value='';$('addn').focus();return}pickProf(b.dataset.p)});
