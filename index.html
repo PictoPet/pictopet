@@ -106,7 +106,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="top">
       <button class="mini" id="mini" aria-label="Mi foto: cambiar de niño"></button>
       <h1 id="hola">¡Hola!</h1>
-      <span class="thpill" id="thpill"></span>
+      <button class="thpill" type="button" id="thpill"></button>
       <button class="kidsw" id="kidsw" aria-label="Cambiar de niño"><b class="kav" id="hkav"></b><span>Cambiar niño</span></button>
       <button class="kedit" id="kedit" aria-label="Cambiar el nombre"></button>
       <button class="adult" id="adult" aria-label="Ajustes para adultos: mantener presionado"><i></i><span>Adultos · mantener</span></button>
@@ -321,7 +321,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 
     <div class="psec" data-ps="fiestas" hidden>
       <div class="pcard" id="pfiestas"><b class="pt">Anticipar fiestas</b>
-        <small>Ese día, a la hora que elijas, PictoPet muestra con pictogramas lo que va a pasar.</small>
+        <small>Ese día, a la hora que elijas, PictoPet muestra con pictogramas lo que va a pasar. Arriba, en la pantalla del niño, siempre se ve cuánto falta para la próxima. Apaga las que tu familia no celebra.</small>
         <div class="cuask" id="cuask" hidden><span id="cuaski"></span><div><b id="cuaskt"></b><small>Con su fecha de nacimiento, PictoPet agrega la fiesta de su cumpleaños y la cuenta regresiva.</small>
           <label class="f">Fecha de nacimiento <input type="date" id="cuaskd" style="flex:0 1 190px"></label>
           <p class="hint2" id="cuaskm" role="alert" style="color:#C62828;font-weight:800"></p>
@@ -620,11 +620,8 @@ body:not([data-view=desvelos]) .desv{display:none!important}
 .fihoy small{display:block;font-size:16px;font-weight:800}
 .cuhoy{background:#FFD6EA;margin-bottom:12px}
 .fihoy:not([hidden])+.cuhoy{margin-top:12px}
-.cudots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.cudots i{width:16px;height:16px;border-radius:50%;border:2px solid #1B1420;background:#E85281}
-.cudots i:nth-child(3n+2){background:#FFC93C}.cudots i:nth-child(3n){background:#7FD6C9}
 .cuask{display:flex;gap:14px;align-items:flex-start;border:3px solid #1B1420;border-radius:20px;background:#FFD6EA;color:#1B1420;padding:14px;margin:10px 0}
-.cuask[hidden],#ferow[hidden],#nacok[hidden]{display:none}
+.cuask[hidden],#ferow[hidden],#ovFe .f[hidden],#nacok[hidden]{display:none}
 .cuask>span svg{width:72px;height:72px}.cuask>div{flex:1;min-width:0}.cuask b,.cuask small{display:block;color:inherit}
 @media (max-width:759px){.cuask>span{display:none}}
 #ovFi .fiv{max-width:920px}
@@ -1043,8 +1040,9 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .rail .rkid{width:80px;min-height:96px;font-size:13px;box-shadow:0 4px 0 #1B1420;border-width:3px}
   .rail .rkid .kav{width:44px;height:44px;font-size:22px}
   :root[data-th] .card::before,:root[data-th] .panel::before,:root[data-th] .salir::before,:root[data-th] header::after,:root[data-th] header::before{display:none!important}
-  .thpill:not(:empty){display:flex;align-items:center;gap:8px;background:#2E7D32;color:#fff;border:3px solid #1B1420;border-radius:999px;padding:6px 18px 6px 8px;font-weight:900;font-size:18px;margin-left:auto}
-  .thpill svg{width:34px;height:34px}
+  .thpill:not(:empty){display:flex;align-items:center;gap:8px;min-height:48px;text-align:left;line-height:1.15;background:#5A1A6E;color:#fff;border:3px solid #1B1420;border-radius:999px;padding:6px 18px 6px 8px;font-weight:900;font-size:18px;margin-left:auto}
+  .thpill svg{width:34px;height:34px;flex:none}
+  .thpill[data-k=navidad]{background:#2E7D32}.thpill[data-k=cu]{background:#FFD6EA;color:#1B1420}
   .thpill:not(:empty)~.hstar{margin-left:0}
   :root[data-th] .grid{padding-top:6px;row-gap:16px}
   header{padding:22px 0 6px}
@@ -1235,6 +1233,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   <h2 id="fet"></h2>
   <label class="f">Nombre <input type="text" id="fen" maxlength="30" placeholder="Ej.: Cumpleaños de la abuela"></label>
   <label class="f"><span id="fedl">Fecha</span> <input type="date" id="fed" style="flex:0 1 190px"></label>
+  <p class="hint2" id="fevn" hidden></p>
   <div class="f" id="ferow">Se repite <span class="seg" id="fer"><button type="button" data-r="1">Todos los años</button><button type="button" data-r="0">Solo esta vez</button></span></div>
   <h3>Horas de aviso</h3>
   <div class="fehs" id="fehs"></div>
@@ -1710,13 +1709,6 @@ function renderTheme(){
   document.documentElement.style.setProperty('--thbg',t.bg);
   const th=THK[mon()];if(document.documentElement.dataset.th!==th){document.documentElement.dataset.th=th;deco(th)}
   $('thlab').textContent=MN[mon()][0].toUpperCase()+MN[mon()].slice(1)+' · '+t.n;
-  let cd='';
-  if(mon()===11&&n.getMonth()===11&&n.getDate()<25){const d=25-n.getDate();cd=d===1?'¡Mañana es Navidad!':'Faltan '+d+' días para Navidad'}
-  if(mon()===11&&n.getMonth()===11&&n.getDate()===25)cd='¡Hoy es Navidad!';
-  if(mon()===9&&n.getMonth()===9&&n.getDate()<31){const d=31-n.getDate();cd='Faltan '+d+' días para Halloween'}
-  if(mon()===8&&n.getMonth()===8&&n.getDate()<18){const d=18-n.getDate();cd='Faltan '+d+' días para el 18'}
-  $('thcd').textContent=cd;
-  $('thpill').innerHTML=cd?svg(t.d[0],'')+'<span>'+cd+'</span>':'';
   const r=[];for(let i=0;i<14;i++)r.push(svg(t.d[i%t.d.length],''));
   $('throw').innerHTML=r.join('');
 }
@@ -2628,8 +2620,30 @@ if(PCUR.onb)showWel();
 const FIB=()=>[
 {id:'anonuevo',n:'Año Nuevo',i:'fuegos',f:'2026-12-31',r:1,on:1,hs:['12:00'],st:[
   {t:'Viene gente a la casa',i:'gente'},{t:'Cenamos todos juntos',i:'cena_familia'},{t:'Esperamos a las 12 de la noche',i:'doce'},{t:'Puede haber fuegos artificiales',i:'fuegos'},{t:'Busco mi protector de oídos',i:'protector'}]},
+{id:'pascua',v:'pascua',n:'Pascua',i:'conejo_pascua',r:1,on:1,hs:['09:00'],st:[
+  {t:'Viene el conejo de Pascua',i:'conejo_pascua'},{t:'Busco los huevitos',i:'huevitos'},{t:'Como un poco de chocolate',i:'dulces'},{t:'Comemos en familia',i:'cena_familia'}]},
+{id:'mama',v:'mama',n:'Día de la mamá',i:'dia_mama',r:1,on:1,hs:['10:00'],st:[
+  {t:'Hago un dibujo para mamá',i:'dibujar'},{t:'Le doy un abrazo',i:'abrazo'},{t:'Le entrego un regalo',i:'regalos'},{t:'Comemos en familia',i:'cena_familia'}]},
+{id:'papa',v:'papa',n:'Día del papá',i:'papa',r:1,on:1,hs:['10:00'],st:[
+  {t:'Hago un dibujo para papá',i:'dibujar'},{t:'Le doy un abrazo',i:'abrazo'},{t:'Le entrego un regalo',i:'regalos'},{t:'Comemos en familia',i:'cena_familia'}]},
+{id:'nino',v:'nino',n:'Día del niño',i:'globos',r:1,on:1,hs:['10:00'],st:[
+  {t:'Vamos a la plaza',i:'plaza'},{t:'Juego con lo que me gusta',i:'juguetes'},{t:'Puede haber un regalo',i:'regalos'}]},
+{id:'patrias',n:'Fiestas Patrias',i:'fiestas_patrias',f:'2026-09-18',r:1,on:1,hs:['12:00'],st:[
+  {t:'Hay banderas y mucha música',i:'fiestas_patrias'},{t:'La gente baila cueca',i:'bailar'},{t:'Comemos en familia',i:'cena_familia'},{t:'Encumbramos volantines',i:'encumbrar'},{t:'Si hay ruido, uso mi protector',i:'protector'}]},
+{id:'halloween',n:'Halloween',i:'halloween',f:'2026-10-31',r:1,on:1,hs:['12:00'],st:[
+  {t:'Veo gente disfrazada',i:'halloween'},{t:'Tocamos puertas',i:'puerta'},{t:'Pedimos dulces',i:'dulces'},{t:'Volvemos a la casa',i:'casa'}]},
 {id:'navidad',n:'Nochebuena',i:'regalos',f:'2026-12-24',r:1,on:1,hs:['12:00'],st:[
-  {t:'Viene gente a la casa',i:'gente'},{t:'Vamos a cenar',i:'cena_familia'},{t:'Esperamos al Viejito Pascuero',i:'viejito'},{t:'Abrimos los regalos',i:'regalos'}]}];
+  {t:'Viene gente a la casa',i:'gente'},{t:'Vamos a cenar',i:'cena_familia'},{t:'Esperamos al Viejito Pascuero',i:'viejito'},{t:'Abrimos los regalos',i:'regalos'}]},
+{id:'navidad25',n:'Navidad',i:'arbol_navidad',f:'2026-12-25',r:1,on:1,hs:['10:00'],st:[
+  {t:'Juego con mis regalos',i:'juguetes'},{t:'Almorzamos en familia',i:'cena_familia'},{t:'Descansamos en la casa',i:'casa'}]}];
+/* fiestas que cambian de fecha cada año en Chile: Pascua, mamá (2.º domingo de mayo), papá (3.º de junio) y niño (2.º de agosto) */
+const fvD=(y,m,n)=>dk(new Date(y,m,1+(7-new Date(y,m,1).getDay())%7+7*(n-1)));
+const FV={mama:y=>fvD(y,4,2),papa:y=>fvD(y,5,3),nino:y=>fvD(y,7,2),pascua:y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,q=h+l-7*((a+11*h+22*l)/451|0)+114;return dk(new Date(y,(q/31|0)-1,q%31+1))}};
+/* S.fiB: ids de fiestas de fábrica ya entregadas. Las nuevas se suman una vez, salvo que la familia ya tenga esa fiesta creada a mano */
+function fiSeed(){const L=FI(),had=S.fiB||['anonuevo','navidad'],B=FIB(),w=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  B.forEach(b=>{if(had.includes(b.id)||L.some(f=>f.id===b.id))return;
+    const o=L.find(f=>!f.cu&&fiNext(f)===fiNext(b)&&b.n.split(' ').some(x=>x.length>3&&w(f.n).includes(w(x))));if(!o)L.push(b)});
+  if(had.length!==B.length||!S.fiB){S.fiB=B.map(b=>b.id);save()}}
 const FI=()=>{if(!Array.isArray(S.fi))S.fi=FIB();if(!S.fv||typeof S.fv!=='object')S.fv={};return S.fi};
 /* cumpleaños: S.born es la fecha de nacimiento 'AAAA-MM-DD' y la fiesta marcada con cu:1 la sigue (f.f===S.born).
    Al quitar la fecha, la fiesta se guarda en S.cuF para no perder los pasos editados. Nacidos un 29 de febrero: el 28 en años no bisiestos */
@@ -2645,7 +2659,7 @@ const bornBad=v=>!v?'':!/^\d{4}-\d\d-\d\d$/.test(v)||dk(dvD(v))!==v||v<dvAdd(tod
 const cuHint=v=>!v?'La fecha es opcional. Sirve para la cuenta regresiva de su cumpleaños.':bornBad(v)||(cuDays(v)?'Va a cumplir '+cuY(v)+' el '+fechaTxt(cuNext(v)).toLowerCase()+': '+cuFalta(v)+'.':'¡Hoy cumple '+cuY(v)+'!')+(v.slice(5)==='02-29'?' Los años sin 29 de febrero se celebra el 28.':'');
 const cuGet=()=>FI().find(f=>f.cu);
 /* ¿es el mismo cumpleaños, creado a mano? Mismo día y dice "cumpleaños" solo o con el nombre del niño, no el de otra persona */
-const cuSame=(f,b)=>{if(f.cu||(f.r?f.f.slice(5)!==b.slice(5):f.f!==cuNext(b)))return false;
+const cuSame=(f,b)=>{if(f.cu||f.v||(f.r?f.f.slice(5)!==b.slice(5):f.f!==cuNext(b)))return false;
   const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[],w=nz(f.n);
   return w.some(x=>x.startsWith('cumple'))&&(w.includes(nz(S.name)[0])||w.every(x=>/^(cumple.*|mi|el|su|feliz)$/.test(x)))};
 function setBorn(v){const L=FI(),c=cuGet();let m='';
@@ -2653,16 +2667,18 @@ function setBorn(v){const L=FI(),c=cuGet();let m='';
   else{S.born=v;if(c)c.f=v;else{const o=L.find(f=>cuSame(f,v));
     if(o){Object.assign(o,{cu:1,f:v,r:1});m=' Usamos la fiesta que ya tenías: '+o.n+'.'}else L.push(S.cuF?Object.assign(S.cuF,{f:v}):CUB(v))}delete S.cuF}
   save();return m}
-const fiIs=(f,k)=>f.cu?+k.slice(0,4)>+f.f.slice(0,4)&&cuOn(f.f,+k.slice(0,4))===k:f.r?f.f.slice(5)===k.slice(5):f.f===k;
+const fiIs=(f,k)=>f.v?FV[f.v](+k.slice(0,4))===k:f.cu?+k.slice(0,4)>+f.f.slice(0,4)&&cuOn(f.f,+k.slice(0,4))===k:f.r?f.f.slice(5)===k.slice(5):f.f===k;
 /* próxima fecha; el 29 de febrero espera al siguiente año bisiesto */
-const fiNext=f=>{if(f.cu)return cuNext(f.f);if(!f.r)return f.f;for(let y=+today.slice(0,4),j=0;j<9;j++,y++){const k=y+f.f.slice(4),a=k.split('-').map(Number);if(k>=today&&dk(new Date(a[0],a[1]-1,a[2]))===k)return k}return f.f};
+const fiNext=f=>{if(f.cu)return cuNext(f.f);if(f.v){const y=+today.slice(0,4),k=FV[f.v](y);return k<today?FV[f.v](y+1):k}if(!f.r)return f.f;for(let y=+today.slice(0,4),j=0;j<9;j++,y++){const k=y+f.f.slice(4),a=k.split('-').map(Number);if(k>=today&&dk(new Date(a[0],a[1]-1,a[2]))===k)return k}return f.f};
 const fiHM=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
 const fiSteps=f=>f.st.map(s=>s.t);
-const fiSay=f=>say((f.cu?cuTit(f)+'. '+cuSub(f):'Hoy: '+f.n+'.')+' Esto es lo que va a pasar. '+fiSteps(f).map((t,j)=>(j?(j===f.st.length-1?'Al final: ':'Después: '):'Primero: ')+t+'.').join(' '));
-const cuTit=f=>{const n=cuDays(f.f);return !n?'¡Hoy es mi cumpleaños!':n===1?'¡Mañana es mi cumpleaños!':'Faltan '+n+' días para mi cumpleaños'};
+const fiSay=f=>say((f.cu?fiFalta(f)+'. '+cuSub(f):fiFalta(f)+'.')+' Esto es lo que va a pasar. '+fiSteps(f).map((t,j)=>(j?(j===f.st.length-1?'Al final: ':'Después: '):'Primero: ')+t+'.').join(' '));
+const fiDays=f=>Math.round((dvD(fiNext(f))-dvD(today))/864e5);
+const fiPara=f=>f.cu?'mi cumpleaños':/^(d[ií]a|cumplea)/i.test(f.n)?'el '+f.n[0].toLowerCase()+f.n.slice(1):f.n;
+const fiFalta=f=>{const n=fiDays(f),p=fiPara(f);return n<1?(f.cu?'¡Hoy es mi cumpleaños!':'Hoy: '+f.n):n===1?(f.cu?'¡Mañana es mi cumpleaños!':'Mañana: '+f.n):'Faltan '+n+' días para '+p};
 const cuSub=f=>(cuDays(f.f)?'Voy a cumplir ':'Cumplo ')+cuY(f.f)+'.';
 let fiCur=null,fiPre=0;
-function fiShow(f,pre){fiCur=f;fiPre=pre;$('fivk').src=KI('k_happy');$('fivt').textContent=f.cu?cuTit(f):(pre?'':'Hoy: ')+f.n;$('fivs').textContent=(f.cu?cuSub(f)+' ':'')+'Esto es lo que va a pasar:';
+function fiShow(f,pre){fiCur=f;fiPre=pre;$('fivk').src=KI('k_happy');$('fivt').textContent=pre<0||!pre||f.cu?fiFalta(f):f.n;$('fivs').textContent=(f.cu?cuSub(f)+' ':'')+'Esto es lo que va a pasar:';
   $('fisteps').innerHTML=f.st.map((s,j)=>`<li><button type="button" data-j="${j}"><i>${j+1}</i>${svg(s.img||s.i,'')}<span>${esc(s.t)}</span></button></li>`).join('');
   $('ovFi').classList.add('on');$('ovFi').firstElementChild.scrollTop=0;fiSay(f)}
 /* da por avisadas las horas que ya pasaron, para no repetir la misma fiesta dos veces seguidas */
@@ -2673,11 +2689,17 @@ $('fivok').addEventListener('click',fiClose);
 $('fivsay').addEventListener('click',()=>{if(fiCur)fiSay(fiCur)});
 /* fiestas de hoy cuya hora de aviso ya llegó */
 const fiDue=()=>{const k=dk(new Date()),h=fiHM();return FI().filter(f=>f.on&&fiIs(f,k)&&f.hs.some(x=>x<=h))};
-/* el cumpleaños tiene su propia tarjeta: así no tapa a otra fiesta del mismo día */
-function cuCard(){const f=cuGet(),b=$('cuhoy');b.hidden=!f||!f.on||!!PCUR.onb;if(b.hidden)return;
-  const n=cuDays(f.f),h=n+f.f+f.i;if(b._h===h)return;b._h=h;
-  b.innerHTML=svg(f.i,'')+`<span>${cuTit(f)}<small>${cuSub(f)} Ver qué va a pasar</small>${n>0&&n<=10?`<span class="cudots" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`:''}</span>`}
-$('cuhoy').addEventListener('click',()=>{const f=cuGet();if(f)fiShow(f,cuDays(f.f)?1:0)});
+/* arriba va siempre el próximo evento. El cumpleaños tiene además su tarjeta mientras no sea el próximo, así no lo tapa otra fiesta */
+const fiProx=()=>PCUR.onb?null:FI().filter(f=>f.on&&fiNext(f)>=today).sort((a,b)=>fiNext(a).localeCompare(fiNext(b))||(a.cu||0)-(b.cu||0))[0]||null;
+function cuCard(){const x=fiProx(),t=$('thpill'),th=x?fiFalta(x)+x.i+x.f:'';
+  if(t._h!==th){t._h=th;t.dataset.k=!x?'':x.cu?'cu':/^navidad/.test(x.id)?'navidad':'f';t.innerHTML=x?svg(x.i,'')+`<span>${esc(fiFalta(x))}</span>`:'';$('thcd').textContent=x?fiFalta(x):''}
+  const f=cuGet(),b=$('cuhoy');b.hidden=!f||!f.on||!!PCUR.onb||(f===x&&fiDays(f)>0);if(b.hidden)return;
+  const h=fiFalta(f)+f.f+f.i;if(b._h===h)return;b._h=h;
+  b.innerHTML=svg(f.i,'')+`<span>${fiFalta(f)}<small>${cuSub(f)} Ver qué va a pasar</small></span>`}
+/* pre: 0 el mismo día · 1 vista previa de los padres · -1 el niño mira un evento que todavía no llega */
+const fiPeek=f=>{if(f)fiShow(f,fiDays(f)>0?-1:0)};
+$('thpill').addEventListener('click',()=>fiPeek(fiProx()));
+$('cuhoy').addEventListener('click',()=>fiPeek(cuGet()));
 function fiBanner(){cuCard();const f=fiDue().filter(x=>!x.cu),b=$('fihoy');b.hidden=!f.length;
   const h=f.map(x=>x.id+x.n+x.i).join();if(b._h===h)return;b._h=h;
   b.innerHTML=f.length?svg(f[0].i,'')+`<span>Hoy: ${esc(f.map(x=>x.n).join(' y '))}<small>Ver qué va a pasar</small></span>`:''}
@@ -2689,7 +2711,7 @@ function fiCheck(){
   for(const f of fiDue()){if(f.hs.every(x=>x>h||seen.includes(f.id+'@'+x)))continue;
     fiSeen(f);chime();fiShow(f);return}
 }
-if(S.born&&bornBad(S.born))delete S.born;if(S.born&&(cuGet()||{}).f!==S.born)setBorn(S.born);
+if(S.born&&bornBad(S.born))delete S.born;if(S.born&&(cuGet()||{}).f!==S.born)setBorn(S.born);fiSeed();
 Object.keys((FI(),S.fv)).forEach(k=>{if(k<today)delete S.fv[k]});
 setInterval(fiCheck,10000);document.addEventListener('visibilitychange',()=>setTimeout(fiCheck,300));
 $('ovWel').addEventListener('click',()=>setTimeout(fiCheck,900));$('pout').addEventListener('click',()=>setTimeout(fiCheck,900));
@@ -2700,7 +2722,7 @@ const fiIcs=f=>{
   const fold=l=>{let o='',c=0;for(const ch of l){const w=n.encode(ch).length;if(c+w>73){o+='\r\n ';c=1}o+=ch;c+=w}return o};
   const st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),d=fiNext(f).replace(/-/g,'');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PictoPet//Fiestas//ES','CALSCALE:GREGORIAN'];
-  f.hs.forEach((h,j)=>L.push('BEGIN:VEVENT','UID:'+PCUR.id+'-'+f.id+'-'+j+'@pictopet','DTSTAMP:'+st,'DTSTART:'+d+'T'+h.replace(':','')+'00','DURATION:PT15M',...(f.r?['RRULE:FREQ=YEARLY'+(f.cu&&f.f.slice(5)==='02-29'?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),
+  f.hs.forEach((h,j)=>L.push('BEGIN:VEVENT','UID:'+PCUR.id+'-'+f.id+'-'+j+'@pictopet','DTSTAMP:'+st,'DTSTART:'+d+'T'+h.replace(':','')+'00','DURATION:PT15M',...(f.r&&f.v!=='pascua'?['RRULE:FREQ=YEARLY'+(f.v?';BYMONTH='+{mama:'5;BYDAY=2SU',papa:'6;BYDAY=3SU',nino:'8;BYDAY=2SU'}[f.v]:f.cu&&f.f.slice(5)==='02-29'?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),
     'SUMMARY:'+q('PictoPet: '+(f.cu?'cumpleaños de '+S.name:'anticipar '+f.n)),'DESCRIPTION:'+q('Abre PictoPet y muestra los pictogramas:\n'+f.st.map((s,i)=>(i+1)+'. '+s.t).join('\n')),
     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(f.cu?'Cumpleaños de '+S.name:'Anticipar '+f.n+' con PictoPet'),'TRIGGER:PT0M','END:VALARM','END:VEVENT'));
   return L.concat('END:VCALENDAR').map(fold).join('\r\n')+'\r\n'};
@@ -2710,7 +2732,7 @@ function fiCal(f){
   if(ios){a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t);a.target='_self'}
   else{u=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.href=u;a.download='PictoPet-'+f.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-')+'.ics'}
   document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();if(u)URL.revokeObjectURL(u)},4000);
-  $('fist').textContent=(ios?'Toca "Agregar" en la ventana del Calendario. Si no se abre, crea':'Abre el archivo descargado para agregarlo. Si no funciona, crea')+' el aviso a mano: '+fechaTxt(fiNext(f))+' a las '+f.hs.join(' y ')+'.';
+  $('fist').textContent=(ios?'Toca "Agregar" en la ventana del Calendario. Si no se abre, crea':'Abre el archivo descargado para agregarlo. Si no funciona, crea')+' el aviso a mano: '+fechaTxt(fiNext(f))+' a las '+f.hs.join(' y ')+'.'+(f.v==='pascua'?' La Pascua cambia de fecha: agrégala de nuevo el próximo año.':'');
 }
 
 /* lista y editor en Zona de padres */
@@ -2722,12 +2744,12 @@ $('nacok').addEventListener('click',()=>{const v=$('nac').value,m=$('nac').valid
 $('cuaskok').addEventListener('click',()=>{const v=$('cuaskd').value,m=!v?'Elige la fecha de nacimiento.':bornBad(v);$('cuaskm').textContent=m;if(m)return;
   const x=setBorn(v);$('cuaskd').value='';drawFi();fiBanner();render();$('fist').textContent='Guardado. '+cuHint(v)+x});
 function drawFi(){drawNac();
-  $('filist').innerHTML=FI().slice().sort((a,b)=>fiNext(a).localeCompare(fiNext(b))).map(f=>{const past=fiNext(f)<today;return `<div class="row">${svg(f.i,'')}<span class="nm">${esc(f.n)}<small>${f.cu?'Cumple '+cuY(f.f)+', '+cuFalta(f.f)+' · ':past?'Ya pasó: ':''}${fechaTxt(fiNext(f))} · ${f.hs.join(' y ')}</small></span><button class="sw" type="button" data-fo="${f.id}" aria-pressed="${!!f.on}" aria-label="Avisar ${esc(f.n)}"></button><span class="fib"><button class="btn2" type="button" data-fe="${f.id}">Editar</button><button class="btn2" type="button" data-fp="${f.id}">Ver</button>${past?'':`<button class="btn2" type="button" data-fc="${f.id}">Avisar en el Calendario</button>`}</span></div>`}).join('')||'<p class="hint2">No hay fiestas. Agrega la primera.</p>'}
+  $('filist').innerHTML=FI().slice().sort((a,b)=>fiNext(a).localeCompare(fiNext(b))).map(f=>{const past=fiNext(f)<today;return `<div class="row">${svg(f.i,'')}<span class="nm">${esc(f.n)}<small>${f.cu?'Cumple '+cuY(f.f)+', '+cuFalta(f.f)+' · ':past?'Ya pasó: ':['Hoy','Falta 1 día'][fiDays(f)]||'Faltan '+fiDays(f)+' días'}${past||f.cu?'':' · '}${fechaTxt(fiNext(f))} · ${f.hs.join(' y ')}</small></span><button class="sw" type="button" data-fo="${f.id}" aria-pressed="${!!f.on}" aria-label="Avisar ${esc(f.n)}"></button><span class="fib"><button class="btn2" type="button" data-fe="${f.id}">Editar</button><button class="btn2" type="button" data-fp="${f.id}">Ver</button>${past?'':`<button class="btn2" type="button" data-fc="${f.id}">Avisar en el Calendario</button>`}</span></div>`}).join('')||'<p class="hint2">No hay fiestas. Agrega la primera.</p>'}
 $('filist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=FI().find(x=>x.id===(d.fo||d.fe||d.fp||d.fc));if(!f)return;
   if(d.fo){f.on=f.on?0:1;save();drawFi();fiBanner()}else if(d.fe)feOpen(f);else if(d.fp)fiShow(f,1);else fiCal(f)});
 $('rpad').addEventListener('click',()=>{$('fist').textContent='';drawFi()});
 let fe=null,feP=-1;
-const feRead=()=>{fe.n=$('fen').value.trim();fe.f=$('fed').value;fe.hs=[...$('fehs').querySelectorAll('input')].map(x=>x.value);$('fesl').querySelectorAll('input').forEach((x,j)=>{fe.st[j].t=x.value.trim()})};
+const feRead=()=>{fe.n=$('fen').value.trim();if(!fe.v)fe.f=$('fed').value;fe.hs=[...$('fehs').querySelectorAll('input')].map(x=>x.value);$('fesl').querySelectorAll('input').forEach((x,j)=>{fe.st[j].t=x.value.trim()})};
 function feDraw(){
   [...$('fer').children].forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.r===!!fe.r));
   $('fehs').innerHTML=fe.hs.map((h,j)=>`<span><input type="time" value="${esc(h)}" aria-label="Hora de aviso ${j+1}">${fe.hs.length>1?`<button class="fex" type="button" data-hx="${j}" aria-label="Quitar hora">✕</button>`:''}</span>`).join('')+(fe.hs.length<4?'<button class="btn2" type="button" data-ha="1">+ Otra hora</button>':'');
@@ -2736,7 +2758,7 @@ function feDraw(){
 }
 function feOpen(f){
   fe=f?JSON.parse(JSON.stringify(f)):{id:null,n:'',i:'estrella',f:'',r:1,on:1,hs:['12:00'],st:[{t:'Viene gente a la casa',i:'gente'}]};feP=-1;
-  $('fet').textContent=f?'Editar: '+f.n:'Nueva fiesta';$('fen').value=fe.n;$('fed').value=f?(fe.cu?fe.f:fiNext(fe)):'';$('fedl').textContent=fe.cu?'Fecha de nacimiento':'Fecha';$('ferow').hidden=!!fe.cu;$('femsg').textContent='';
+  $('fet').textContent=f?'Editar: '+f.n:'Nueva fiesta';$('fen').value=fe.n;$('fed').value=f?(fe.cu?fe.f:fiNext(fe)):'';$('fedl').textContent=fe.cu?'Fecha de nacimiento':'Fecha';$('ferow').hidden=!!(fe.cu||fe.v);$('fed').parentNode.hidden=!!fe.v;$('fevn').hidden=!fe.v;$('fevn').textContent=fe.v?'Cae el '+fechaTxt(fiNext(fe)).toLowerCase()+'. La fecha se ajusta sola cada año.':'';$('femsg').textContent='';
   const d=$('fedel'),base=f&&(f.cu||FIB().some(x=>x.id===f.id));d.style.display=f?'':'none';delete d.dataset.c;d.textContent=base?'Volver a la original':'Borrar fiesta';
   feDraw();$('ovFe').classList.add('on');$('ovFe').firstElementChild.scrollTop=0}
 const feClose=()=>{$('ovFe').classList.remove('on');fe=null};
@@ -2751,7 +2773,7 @@ $('fesl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   else if(d.ph){$('fein').click();return}
   feDraw()});
 $('fein').addEventListener('change',e=>{const f=e.target.files[0],j=feP;e.target.value='';if(!f||!fe||j<0)return;readPh(f,url=>{if(!fe||!fe.st[j])return;feRead();fe.st[j].img=url;feP=-1;feDraw()},false)});
-const feBad=()=>{feRead();return !fe.n?'Escribe el nombre de la fiesta.':!fe.f?'Elige la fecha.':fe.cu&&bornBad(fe.f)?bornBad(fe.f):S.born&&cuSame(fe,S.born)?'Ese cumpleaños ya está en la lista de fiestas.':!fe.r&&fe.f<today?'Esa fecha ya pasó.':fe.hs.some(h=>!h)?'Elige la hora del aviso.':!fe.st.length?'Agrega al menos un paso.':fe.st.some(s=>!s.t)?'Escribe qué va a pasar en cada paso.':''};
+const feBad=()=>{feRead();return !fe.n?'Escribe el nombre de la fiesta.':!fe.v&&!fe.f?'Elige la fecha.':fe.cu&&bornBad(fe.f)?bornBad(fe.f):S.born&&cuSame(fe,S.born)?'Ese cumpleaños ya está en la lista de fiestas.':!fe.r&&fe.f<today?'Esa fecha ya pasó.':fe.hs.some(h=>!h)?'Elige la hora del aviso.':!fe.st.length?'Agrega al menos un paso.':fe.st.some(s=>!s.t)?'Escribe qué va a pasar en cada paso.':''};
 $('fev').addEventListener('click',()=>{if(!fe)return;const m=feBad();$('femsg').textContent=m;if(!m)fiShow(JSON.parse(JSON.stringify(fe)),1)});
 $('fex').addEventListener('click',feClose);$('fiadd').addEventListener('click',()=>feOpen(null));
 $('feok').addEventListener('click',()=>{if(!fe)return;const m=feBad();$('femsg').textContent=m;if(m)return;
