@@ -1,7 +1,7 @@
 /* PictoPet · modo sin conexión
    Guarda la app, Kirbu y los pictogramas en el dispositivo para que abra sin internet.
    Si agregas archivos nuevos (pictogramas, poses), súmalos a ARCHIVOS y sube la VERSION. */
-const VERSION='pictopet-v5-categorias';
+const VERSION='pictopet-v6-mas-fiestas';
 const ARCHIVOS=[
 "./",
 "index.html",
@@ -171,6 +171,17 @@ const ARCHIVOS=[
 "pictos/toalla.svg",
 "pictos/lentes.svg",
 "pictos/paraguas.svg",
+"pictos/arbol_navidad.svg",
+"pictos/conejo_pascua.svg",
+"pictos/dia_mama.svg",
+"pictos/dulces.svg",
+"pictos/encumbrar.svg",
+"pictos/fiestas_patrias.svg",
+"pictos/globos.svg",
+"pictos/halloween.svg",
+"pictos/hermana.svg",
+"pictos/hermano.svg",
+"pictos/huevitos.svg",
 "pictos/zapatos.svg"
 ];
 const FUENTES=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
