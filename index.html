@@ -237,17 +237,18 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 .tip{background:color-mix(in srgb,var(--star) 22%,var(--card));border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
 </style>
 <section class="calma wrap" aria-label="Calma">
+  <div class="dzbar" id="dzbar" aria-live="polite"></div>
   <div class="cgrid">
     <div class="cpanel" id="crin"><h3>Rincón de calma</h3>
       <div class="breath"><div class="bcirc" id="bcirc"><img id="bkir" alt=""></div><div class="bnum" id="bnum" aria-hidden="true"></div></div>
       <p class="btxt" id="btxt" aria-live="polite">Respira con Kirbu</p>
       <div class="bacts"><button class="big" id="bgo">Respirar</button><button class="big alt" id="bcount">Contar hasta 10</button></div>
     </div>
-    <div class="cpanel"><h3>Primero y después</h3>
-      <div class="pd"><button class="pds" id="pd1"></button><span class="pdarr" aria-hidden="true">→</span><button class="pds" id="pd2"></button></div>
-      <p class="hint2" style="margin-top:8px">Toca una tarjeta para cambiarla.</p>
-      <div class="pdpick" id="pdpick" hidden></div>
-      <div class="bacts"><button class="big" id="pdok">¡Terminé lo primero!</button><button class="btn2" id="pdauto">Usar mi rutina</button></div>
+    <div class="cpanel" id="cqp"><h3>Lo que me calma</h3>
+      <div class="cqch" id="cqch" hidden></div>
+      <ol class="cqs" id="cqs"></ol>
+      <p class="btxt" id="cqt" aria-live="polite"></p>
+      <div class="bacts" id="cqb"><button class="big" type="button" id="cqok">¡Listo!</button><button class="btn2" type="button" id="cqsay">Escuchar</button></div>
     </div>
   </div>
 </section>
@@ -258,6 +259,24 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="pcol">
       <div class="pcard"><b class="pt">Esta semana</b><div class="pstats" id="pstats"></div></div>
       <div class="pcard"><b class="pt">Rutinas de la semana</b><div id="pbars"></div></div>
+      <div class="pcard"><b class="pt">Secuencias de calma</b>
+        <small>Los pasos que ayudan a tu hijo o hija a regularse. Aparecen en Calma, en "Lo que me calma".</small>
+        <div id="sqlist"></div>
+        <button class="addt" type="button" id="sqadd">+ Agregar otra secuencia</button>
+        <p class="hint2" id="sqst" aria-live="polite" style="font-weight:800"></p></div>
+      <div class="pcard" id="pdz"><b class="pt">Registro de desregulaciones</b>
+        <div class="dzh"><button type="button" id="dzmm" aria-label="Mes anterior">‹</button><strong id="dzmt" aria-live="polite"></strong><button type="button" id="dzmp" aria-label="Mes siguiente">›</button></div>
+        <div id="dzlist"></div>
+        <div class="cform" id="dzform" hidden>
+          <label class="f">Fecha <input type="date" id="dzf" style="flex:0 1 190px"></label>
+          <label class="f">Hora <input type="time" id="dzt" style="flex:0 1 160px"></label>
+          <label class="f">Nota (opcional) <input type="text" id="dzn" maxlength="200" placeholder="Ej.: había mucho ruido" style="flex:1 1 100%"></label>
+          <p class="hint2" id="dzmsg" role="alert" style="color:#C62828;font-weight:800"></p>
+          <div class="bacts" style="justify-content:flex-start"><button class="big" type="button" id="dzok">Guardar</button><button class="btn2" type="button" id="dzx">Cancelar</button><button class="btn2" type="button" id="dzdel">Eliminar</button></div>
+        </div>
+        <button class="addt" type="button" id="dzadd">+ Anotar una desregulación</button>
+        <p class="hint2" id="dzst" aria-live="polite" style="font-weight:800"></p>
+        <small>También se anota al entrar a Calma, con "Sí, anotar". Usar Calma sin marcarlo no deja registro.</small></div>
     </div>
     <div class="pcol">
       <div class="pcard"><b class="pt">Kirbu se va a dormir a las</b><div class="pbed"><button id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button id="bedp" aria-label="Más tarde">+</button></div><small>Kirbu avisa antes de dormir y duerme hasta las 7:00.</small></div>
@@ -432,19 +451,38 @@ body:not([data-view=calma]) .calma{display:none!important}
 .bnum{position:absolute;inset:0;display:grid;place-items:center;font:900 120px/1 Nunito,sans-serif;color:#FFF1E4;text-shadow:0 6px 0 #1B1420;pointer-events:none}
 .btxt{font:900 24px/1.2 Nunito,sans-serif;text-align:center;margin:12px 0 4px;min-height:30px}
 .bacts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-.pd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
-.pds{border:4px solid var(--line);background:var(--bg);border-radius:26px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);min-height:200px;position:relative}
-.pds em{font:900 16px Nunito,sans-serif;font-style:normal;text-transform:none;color:#fff;background:#5A1A6E;border-radius:999px;padding:2px 12px}
-.pds svg{width:min(120px,90%);height:auto;aspect-ratio:1}
-.pds b{font:900 19px/1.15 Nunito,sans-serif;text-align:center}
-.pds.now{border-color:#E85281;box-shadow:0 0 0 4px color-mix(in srgb,#E85281 30%,transparent)}
-.pds.ok{border-color:var(--ok)}.pds.ok svg{opacity:.5}
-.pds.ok::after{content:"✓";position:absolute;top:-12px;right:-8px;width:44px;height:44px;border-radius:50%;background:var(--ok);color:#1B1420;display:grid;place-items:center;font:900 26px Nunito,sans-serif}
-.pdarr{font:900 40px Nunito,sans-serif;color:var(--soft)}
-.pdpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px;max-height:300px;overflow:auto;border:3px solid var(--line);border-radius:20px;padding:8px}
-.pdpick[hidden]{display:none}
-.pdpick button{border:3px solid transparent;background:var(--bg);border-radius:16px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 13px/1.1 Nunito,sans-serif;color:var(--ink);text-align:center}
-.pdpick svg{width:56px;height:56px}
+.dzbar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px 16px;margin:18px 0;font:900 18px/1.2 Nunito,sans-serif}
+.dzbar span{flex:1 1 210px}
+.dzbar small{display:block;font-weight:800;font-size:14px;color:var(--soft)}
+.dzbar .btn2{flex:none}
+.cqch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cqch[hidden]{display:none}
+.cqch button{border:3px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:48px;font:900 16px Nunito,sans-serif;color:var(--ink)}
+.cqch button[aria-pressed=true]{background:#5A1A6E;border-color:#5A1A6E;color:#fff}
+.cqs{list-style:none;margin:0;padding:8px 6px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 14px}
+.cqs li{flex:0 1 calc(50% - 7px);max-width:200px;min-width:0}
+.cqs button{position:relative;width:100%;height:100%;border:4px solid var(--line);background:var(--bg);border-radius:26px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font:900 18px/1.15 Nunito,sans-serif;text-align:center;overflow-wrap:anywhere}
+.cqs svg{width:min(120px,90%);height:auto;aspect-ratio:1}
+.cqs i{position:absolute;top:-12px;left:-8px;width:38px;height:38px;border-radius:50%;background:#5A1A6E;color:#fff;border:3px solid #1B1420;display:grid;place-items:center;font:900 18px Nunito,sans-serif}
+.cqs .now button{border-color:#E85281;box-shadow:0 0 0 4px color-mix(in srgb,#E85281 30%,transparent)}
+.cqs .ok button{border-color:var(--ok)}.cqs .ok svg{opacity:.5}.cqs .ok i{background:var(--ok);color:#1B1420}
+#cqb[hidden]{display:none}
+/* editor de secuencias de calma y registro */
+#ovSq{z-index:10}
+#sqlist .row :is(svg,img){width:48px;height:48px}
+#sqlist .btn2,#dzlist .btn2{flex:none}
+.sqx{border:2px solid var(--line);background:transparent;border-radius:12px;width:44px;height:44px;font-weight:900;font-size:16px;color:var(--ink);flex:none}
+.sqp{border:3px solid var(--line);background:var(--bg);border-radius:16px;width:68px;height:68px;padding:4px;flex:none}
+.sqp[aria-expanded=true]{border-color:#5A1A6E}.sqp svg{width:100%;height:100%}
+#sql .row{flex-wrap:nowrap}#sql .row .mv button{width:44px;height:32px}#sql .row input{min-width:0}
+.sqg{padding:10px 0}
+.addt[hidden]{display:none}
+.dzh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dzh button{width:48px;height:48px;flex:none;border-radius:50%;border:3px solid var(--line);background:var(--card);font-size:22px;font-weight:900;line-height:1;color:var(--ink)}
+.dzh button:disabled{opacity:.35;cursor:default}
+.dzh strong{font-size:18px;font-weight:900;text-align:center}
+#dzlist .nm{overflow-wrap:anywhere}
+@media (max-width:759px){#sql .row{flex-wrap:wrap}#sql .row input{order:2;flex:1 1 100%}#sql .row .sqx{margin-left:auto}.cqs button{font-size:16px}}
 .pfeel{display:flex;flex-direction:column;gap:8px}
 #pcitas .row :is(svg,img){width:48px;height:48px}
 #pcitas .row .btn2{flex:none}
@@ -1037,6 +1075,17 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   <p class="hint2">Toca ✎ para cambiarle el nombre, la hora o la imagen a una tarea. Puedes usar fotos reales, por ejemplo de su colegio o de su terapeuta. Al final de cada momento puedes agregar tareas propias.</p>
   <div id="list"></div>
   <div class="acts"><button class="big" id="sclose">Listo</button><button class="btn2" id="reset">Borrar avances de hoy</button></div>
+</div></div>
+<div class="ov" id="ovSq"><div class="set" role="dialog" aria-labelledby="sqt">
+  <h2 id="sqt"></h2>
+  <label class="f">Nombre <input type="text" id="sqn" maxlength="30" placeholder="Ej.: Cuando hay mucho ruido"></label>
+  <h3>Pasos</h3>
+  <p class="hint2">Toca un pictograma para cambiarlo por otro o por una foto, por ejemplo de su peluche. Usa ▲▼ para ordenar.</p>
+  <div id="sql"></div>
+  <button class="addt" type="button" id="sqpa">+ Agregar paso</button>
+  <input type="file" id="sqin" accept="image/*" hidden>
+  <p class="hint2" id="sqmsg" role="alert" style="color:#C62828;font-weight:800"></p>
+  <div class="acts"><button class="big" type="button" id="sqok">Guardar</button><button class="btn2" type="button" id="sqx">Cancelar</button><button class="btn2" type="button" id="sqdel">Eliminar secuencia</button></div>
 </div></div>
 <div class="ov" id="ovOnb"><div class="set" role="dialog" aria-label="Bienvenida">
   <div class="onbtop"><img id="onbk" alt=""><div><h2 id="onbt">¡Hola!</h2><div class="onbdots" id="onbdots"></div></div></div>
@@ -1729,7 +1778,7 @@ $('rset').addEventListener('click',openSet);
 /* zona de padres */
 let gA=0;
 function drawGate(){const x=3+Math.floor(Math.random()*6),y=3+Math.floor(Math.random()*6);gA=x*y;const nm=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];$('gq').textContent='Para entrar, responde: ¿cuánto es '+nm[x]+' por '+nm[y]+'?';const o=[gA,gA+x,gA-y].sort(()=>Math.random()-.5);$('gans').innerHTML=o.map(n=>`<button data-n="${n}">${n}</button>`).join('');$('gbad').hidden=true}
-function drawDash(){try{drawFeelDash();drawCitas()}catch(e){}
+function drawDash(){try{drawFeelDash();drawCitas();drawSq();drawDz()}catch(e){}
   $('pchips').innerHTML=PR.list.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===PCUR.id}">${esc(p.name)}</button>`).join('');
   const now=new Date();let full=0,got=0;const sx={m:[0,0],t:[0,0],n:[0,0]};
   for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=dk(d),l=forDay(d.getDay(),k),dn=S.log[k]||[];got+=dn.length;if(l.length&&l.every(x=>dn.includes(x.id)))full++;l.forEach(x=>{if(sx[x.s]){sx[x.s][1]++;if(dn.includes(x.id))sx[x.s][0]++}})}
@@ -2029,25 +2078,81 @@ function startCount(){bClear();$('bcount').dataset.on=1;$('bcount').textContent=
 $('bgo').addEventListener('click',()=>{if($('bgo').dataset.on){bClear();$('btxt').textContent='Respira con Kirbu';return}startBreath()});
 $('bcount').addEventListener('click',()=>{if($('bcount').dataset.on){bClear();$('btxt').textContent='Respira con Kirbu';return}startCount()});
 
-/* ===== Primero y después ===== */
-const PDX={tablet:'Tablet',control:'Jugar',juguete:'Peluche',dibujar:'Dibujar',libro:'Leer',paseo:'Paseo',plaza:'Plaza',musica:'Música',pelota:'Pelota',burbujas:'Burbujas',bloques:'Bloques',crayones:'Crayones',estrella:'Premio',abrazo:'Abrazo',cama:'Descansar'};
-const pdAuto=()=>{const dn=done(),l=forDay(new Date().getDay(),today),ss=['m','t','n'],o=l.slice().sort((a,b)=>ss.indexOf(a.s)-ss.indexOf(b.s)),i=o.findIndex(x=>!dn.includes(x.id)&&(ss.indexOf(x.s)>=ss.indexOf(momNow())));
-  const a=o[i],b=a&&o[i+1];return{a:a?{t:a.t,i:a.i}:{t:'Lavar las manos',i:'manos'},b:b?{t:b.t,i:b.i}:{t:'Jugar',i:'control'},ok:0}};
-const pdOk=v=>v&&typeof v==='object'&&v.a&&v.b&&typeof v.a.t==='string'&&typeof v.b.t==='string';
-if(!pdOk(S.pd))S.pd=null;
-let pdSlot=null;
-const pdCard=(x,lab)=>`<em>${lab}</em>${svg(x.i,'')}<b>${esc(x.t)}</b>`;
-function drawPD(){if(!S.pd)S.pd=pdAuto();const P2=S.pd;$('pd1').innerHTML=pdCard(P2.a,'Primero');$('pd2').innerHTML=pdCard(P2.b,'Después');
-  $('pd1').className='pds'+(P2.ok?' ok':' now');$('pd2').className='pds'+(P2.ok?' now':'');$('pdok').textContent=P2.ok?'Volver a empezar':'¡Terminé lo primero!';
-  $('pd1').setAttribute('aria-label','Primero: '+P2.a.t+'. Tocar para cambiar');$('pd2').setAttribute('aria-label','Después: '+P2.b.t+'. Tocar para cambiar')}
-const pdPick=slot=>{pdSlot=slot;const seen=new Set(),opts=[];ODEF().forEach(d=>{const k=d.t+'|'+d.i;if(!seen.has(k)){seen.add(k);opts.push({t:d.t,i:d.i})}});Object.keys(PDX).forEach(k=>opts.push({t:PDX[k],i:k}));
-  $('pdpick').innerHTML=opts.map((o,j)=>`<button data-j="${j}">${svg(o.i,'')}${esc(o.t)}</button>`).join('');$('pdpick')._o=opts;$('pdpick').hidden=false;$('pdpick').scrollTop=0;say(slot==='a'?'¿Qué toca primero?':'¿Qué toca después?')};
-$('pd1').addEventListener('click',()=>pdPick('a'));$('pd2').addEventListener('click',()=>pdPick('b'));
-$('pdpick').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||!pdSlot)return;const o=$('pdpick')._o[+b.dataset.j];S.pd[pdSlot]={t:o.t,i:o.i};S.pd.ok=0;save();$('pdpick').hidden=true;drawPD();say('Primero '+S.pd.a.t+'. Después '+S.pd.b.t+'.')});
-$('pdok').addEventListener('click',()=>{if(S.pd.ok){S.pd=pdAuto();save();drawPD();say('Primero '+S.pd.a.t+'. Después '+S.pd.b.t+'.');return}S.pd.ok=1;save();drawPD();say('¡Muy bien! Ahora toca: '+S.pd.b.t)});
-$('pdauto').addEventListener('click',()=>{S.pd=pdAuto();save();$('pdpick').hidden=true;drawPD();say('Primero '+S.pd.a.t+'. Después '+S.pd.b.t+'.')});
-const drawCalma=()=>{drawPD();if(!bT.length)$('bkir').src=KI('k_happy')};
-drawCalma();drawFeels();setInterval(()=>{if(!feelEdit)drawFeels()},60000);
+/* ===== Lo que me calma: secuencias que arma cada familia =====
+   S.cal: [{id,n nombre,st:[{t,i,img}]}] · se editan en Zona de padres */
+const CAL=()=>{if(!Array.isArray(S.cal))S.cal=[{id:'calma1',n:'Mi calma',st:BB?[{t:'Un abrazo',i:'abrazo'},{t:'Mi tuto',i:'tuto'}]:[{t:'Me lavo la cara',i:'cara'},{t:'Busco mi peluche favorito',i:'juguete'}]}];return S.cal};
+let cqId=null,cqN=0;
+const cqCur=()=>{const l=CAL();return l.find(x=>x.id===cqId)||l[0]};
+function drawCq(){const l=CAL(),c=cqCur(),n=c?c.st.length:0,fin=c&&cqN>=n;
+  $('cqch').hidden=l.length<2;$('cqch').innerHTML=l.map(x=>`<button type="button" data-c="${x.id}" aria-pressed="${x===c}">${esc(x.n)}</button>`).join('');
+  $('cqs').innerHTML=c?c.st.map((s,j)=>`<li class="${j<cqN?'ok':j===cqN?'now':''}"><button type="button" data-j="${j}"><i>${j<cqN?'✓':j+1}</i>${svg(s.img||s.i,'')}<span>${esc(s.t)}</span></button></li>`).join(''):'';
+  $('cqb').hidden=!c;$('cqok').textContent=fin?'Volver a empezar':'¡Listo!';$('cqsay').hidden=!!fin;
+  $('cqt').textContent=!c?'Un adulto puede armar la secuencia en la Zona de padres.':fin?'¡Lo hiciste! Kirbu está contigo.':''}
+const cqTell=()=>{const c=cqCur();if(c&&c.st[cqN])say((cqN?'Ahora: ':'Primero: ')+c.st[cqN].t)};
+$('cqch').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cqId=b.dataset.c;cqN=0;drawCq();cqTell()});
+$('cqs').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)say(cqCur().st[+b.dataset.j].t)});
+$('cqsay').addEventListener('click',cqTell);
+$('cqok').addEventListener('click',()=>{const n=cqCur().st.length;cqN=cqN>=n?0:cqN+1;drawCq();if(cqN>=n)say('¡Lo hiciste! Kirbu está contigo.');else cqTell()});
+
+/* editor en Zona de padres */
+function drawSq(){$('sqlist').innerHTML=CAL().map(c=>`<div class="row">${svg(c.st[0].img||c.st[0].i,'')}<span class="nm">${esc(c.n)}<small>${c.st.map(s=>esc(s.t)).join(' → ')}</small></span><button class="btn2" type="button" data-s="${c.id}">Editar</button></div>`).join('')||'<p class="hint2">No hay secuencias. Agrega la primera.</p>'}
+let sq=null,sqP=-1;
+const sqRead=()=>{sq.n=$('sqn').value.trim();$('sql').querySelectorAll('input').forEach((x,j)=>{sq.st[j].t=x.value.trim()})};
+function sqDraw(){
+  $('sql').innerHTML=sq.st.map((s,j)=>`<div class="row"><span class="mv"><button type="button" data-up="${j}" ${j?'':'disabled'} aria-label="Subir">▲</button><button type="button" data-dn="${j}" ${j<sq.st.length-1?'':'disabled'} aria-label="Bajar">▼</button></span><button class="sqp" type="button" data-pc="${j}" aria-expanded="${sqP===j}" aria-label="Cambiar pictograma">${svg(s.img||s.i,'')}</button><input type="text" maxlength="50" value="${esc(s.t)}" placeholder="Qué hace para calmarse" aria-label="Paso ${j+1}"><button class="sqx" type="button" data-sx="${j}" aria-label="Quitar paso">✕</button></div>`+(sqP===j?`<div class="sqg"><button class="big alt" type="button" data-ph="1" style="margin-bottom:10px">Tomar o elegir foto</button><div class="tkgrid">${[...PIC].map(k=>`<button type="button" data-pi="${k}" aria-pressed="${!s.img&&picF(s.i)===k}" aria-label="Pictograma ${k}">${svg(k,'')}</button>`).join('')}</div></div>`:'')).join('');
+  $('sqpa').hidden=sq.st.length>=8;$('sqmsg').textContent=''}
+function sqOpen(c){sq=c?JSON.parse(JSON.stringify(c)):{id:null,n:'',st:[{t:'',i:'corazon'}]};sqP=-1;
+  $('sqt').textContent=c?'Editar: '+c.n:'Nueva secuencia de calma';$('sqn').value=sq.n;$('sqmsg').textContent='';
+  const d=$('sqdel');d.style.display=c?'':'none';delete d.dataset.c;d.textContent='Eliminar secuencia';
+  sqDraw();$('ovSq').classList.add('on');$('ovSq').firstElementChild.scrollTop=0}
+const sqClose=m=>{$('ovSq').classList.remove('on');sq=null;if(m){cqN=0;save();drawSq();drawCq()}$('sqst').textContent=m||''};
+$('sqlist').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)sqOpen(CAL().find(x=>x.id===b.dataset.s))});
+$('sqadd').addEventListener('click',()=>sqOpen(null));$('sqx').addEventListener('click',()=>sqClose());
+$('sqpa').addEventListener('click',()=>{if(!sq)return;sqRead();sq.st.push({t:'',i:'corazon'});sqP=sq.st.length-1;sqDraw()});
+$('sql').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sq)return;const d=b.dataset;sqRead();
+  if(d.pc!==undefined)sqP=sqP===+d.pc?-1:+d.pc;
+  else if(d.up!==undefined||d.dn!==undefined){const j=+(d.up!==undefined?d.up:d.dn),t=d.up!==undefined?j-1:j+1;[sq.st[j],sq.st[t]]=[sq.st[t],sq.st[j]];sqP=-1}
+  else if(d.sx!==undefined){sq.st.splice(+d.sx,1);sqP=-1}
+  else if(d.pi){sq.st[sqP].i=d.pi;delete sq.st[sqP].img;sqP=-1}
+  else if(d.ph){$('sqin').click();return}
+  sqDraw()});
+$('sqin').addEventListener('change',e=>{const f=e.target.files[0],o=sq&&sq.st[sqP];e.target.value='';if(!f||!o)return;readPh(f,url=>{if(!sq||!sq.st.includes(o))return;sqRead();o.img=url;sqP=-1;sqDraw()},false)});
+$('sqok').addEventListener('click',()=>{if(!sq)return;sqRead();
+  const m=!sq.n?'Escribe un nombre para la secuencia.':!sq.st.length?'Agrega al menos un paso.':sq.st.some(s=>!s.t)?'Escribe qué hace en cada paso.':'';$('sqmsg').textContent=m;if(m)return;
+  const l=CAL(),j=l.findIndex(x=>x.id===sq.id);if(j<0){sq.id='q'+Date.now().toString(36);l.push(sq)}else l[j]=sq;sqClose('Guardado: '+sq.n+'.')});
+$('sqdel').addEventListener('click',e=>{if(!sq)return;const b=e.currentTarget;if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez';return}
+  S.cal=CAL().filter(x=>x.id!==sq.id);sqClose('Secuencia eliminada: '+sq.n+'.')});
+
+/* ===== Registro de desregulaciones =====
+   S.dz: [{id,f:'AAAA-MM-DD',h:'HH:MM',n nota,c cuándo se marcó en Calma}] · solo si un adulto lo marca; no se borra con el tiempo */
+S.dz=(Array.isArray(S.dz)?S.dz:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.f)&&/^\d\d:\d\d$/.test(x.h));
+const dzHM=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
+const dzH=h=>{const n=+h.slice(0,2);return (n%12||12)+h.slice(2)+(n<12?' am':' pm')};
+/* la que se marcó en Calma hace menos de 20 minutos: se muestra como anotada y se puede deshacer */
+const dzRec=()=>S.dz.find(x=>x.c&&Date.now()-x.c<12e5&&Date.now()>=x.c);
+function drawDzBar(){const r=dzRec();$('dzbar').innerHTML=r?`<span>Desregulación anotada a las ${dzH(r.h)}<small>Puedes agregar una nota en la Zona de padres.</small></span><button class="btn2" type="button" data-u="1">Deshacer</button>`:'<span>¿Hubo una desregulación?<small>Para adultos: anótala solo si la hubo.</small></span><button class="btn2" type="button" data-a="1">Sí, anotar</button>'}
+$('dzbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a)S.dz.push({id:'z'+Date.now().toString(36),f:dk(new Date()),h:dzHM(),n:'',c:Date.now()});else{const r=dzRec();if(r)S.dz=S.dz.filter(x=>x!==r)}
+  save();drawDzBar()});
+let dzM=null,dzE=null;
+function drawDz(){const mm=dk(new Date()).slice(0,7);if(!dzM||dzM>mm)dzM=mm;
+  const [y,m]=dzM.split('-').map(Number),l=S.dz.filter(x=>x.f.slice(0,7)===dzM).sort((a,b)=>(b.f+b.h).localeCompare(a.f+a.h));
+  $('dzmt').textContent=MESES[m-1].replace(/^./,c=>c.toUpperCase())+' '+y+' · '+(l.length===1?'1 vez':l.length+' veces');$('dzmp').disabled=dzM>=mm;
+  $('dzlist').innerHTML=l.map(x=>`<div class="row"><span class="nm">${fechaTxt(x.f)} · ${dzH(x.h)}${x.n?`<small>${esc(x.n)}</small>`:''}</span><button class="btn2" type="button" data-z="${x.id}">Editar</button></div>`).join('')||'<p class="hint2">No hay desregulaciones anotadas este mes.</p>'}
+const dzMove=n=>{const [y,m]=dzM.split('-').map(Number);dzM=dk(new Date(y,m-1+n,1)).slice(0,7);drawDz()};
+$('dzmm').addEventListener('click',()=>dzMove(-1));$('dzmp').addEventListener('click',()=>dzMove(1));
+function dzOpen(x){dzE=x||{};$('dzf').value=x?x.f:dk(new Date());$('dzf').max=dk(new Date());$('dzt').value=x?x.h:dzHM();$('dzn').value=x?x.n||'':'';$('dzmsg').textContent=$('dzst').textContent='';
+  const d=$('dzdel');d.style.display=x?'':'none';delete d.dataset.c;d.textContent='Eliminar';$('dzform').hidden=false;$('dzadd').hidden=true;$('dzform').scrollIntoView({block:'nearest'})}
+const dzClose=m=>{$('dzform').hidden=true;$('dzadd').hidden=false;dzE=null;$('dzst').textContent=m||'';if(m){save();drawDz();drawDzBar()}};
+$('dzlist').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)dzOpen(S.dz.find(x=>x.id===b.dataset.z))});
+$('dzadd').addEventListener('click',()=>dzOpen(null));$('dzx').addEventListener('click',()=>dzClose());
+$('dzok').addEventListener('click',()=>{if(!dzE)return;const f=$('dzf').value,h=$('dzt').value,k=dk(new Date());
+  const m=!f?'Elige la fecha.':!h?'Elige la hora.':f>k||(f===k&&h>dzHM())?'Esa hora todavía no llega.':'';$('dzmsg').textContent=m;if(m)return;
+  Object.assign(dzE,{f,h,n:$('dzn').value.trim()});if(!dzE.id){dzE.id='z'+Date.now().toString(36);S.dz.push(dzE)}dzM=f.slice(0,7);dzClose('Guardado.')});
+$('dzdel').addEventListener('click',e=>{if(!dzE)return;const b=e.currentTarget;if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez';return}S.dz=S.dz.filter(x=>x!==dzE);dzClose('Eliminada.')});
+$('rpad').addEventListener('click',()=>{dzM=null;dzClose();$('sqst').textContent=''});
+const drawCalma=()=>{const c=cqCur();if(c&&cqN>=c.st.length)cqN=0;drawCq();drawDzBar();if(!bT.length)$('bkir').src=KI('k_happy')};
+drawCalma();drawFeels();setInterval(()=>{if(!feelEdit)drawFeels();drawDzBar()},60000);
 $('rail').addEventListener('click',()=>setTimeout(()=>{if(document.body.dataset.view==='calma'){drawCalma()}else if(document.body.dataset.view==='dia')drawFeels();else if(bT.length){bClear();$('btxt').textContent='Respira con Kirbu'}},0));
 
 /* ===== Citas con especialistas (Zona de padres) ===== */
