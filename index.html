@@ -272,20 +272,62 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     </div>
   </div>
 </section>
-<section class="plan wrap" aria-label="Plan para adultos">
-  <div class="vhead"><h2>Zona de padres</h2></div>
+<section class="plan wrap" aria-label="Zona de padres">
+  <div class="vhead">
+    <button class="psb" type="button" id="psback" hidden><span aria-hidden="true">‹</span> Volver</button>
+    <h2 id="psh" tabindex="-1">Zona de padres</h2>
+    <button class="psb" type="button" id="pout">Salir</button>
+  </div>
   <div class="pkids" id="pkids"><p id="pkl" aria-live="polite"></p><div class="pchips" id="pchips" role="group" aria-label="Elegir a quién ver y editar"></div></div>
   <div class="gate" id="gate"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b id="gt" aria-live="polite">Solo para adultos</b><p id="gq" aria-live="polite"></p><div class="gdots" id="gdots" role="img"><i></i><i></i><i></i><i></i></div><p class="gbad" id="gbad" role="alert" hidden></p><div class="gans" id="gans"></div><button class="glink" type="button" id="gfor">Olvidé mi contraseña</button><button class="glink" type="button" id="gback">Volver</button></div>
   <div class="pdash" id="pdash" hidden>
-    <div class="pcol">
-      <div class="pcard"><b class="pt">Esta semana</b><div class="pstats" id="pstats"></div></div>
+    <div class="psec" data-ps="inicio">
+      <div class="phoy" id="phoy"></div>
+      <h3 class="psg">¿Qué quieres hacer?</h3>
+      <div class="ptiles" id="ptiles"></div>
+      <h3 class="psg">Ajustes</h3>
+      <div class="plinks" id="plinks"></div>
+    </div>
+
+    <div class="psec" data-ps="rutina" hidden>
+      <p class="pslead">Toca una tarea para cambiar su nombre, hora, días o foto. Con el botón de la derecha eliges si se muestra.</p>
+      <div class="rtabs" id="rtabs" role="group" aria-label="Momento del día"></div>
+      <div class="pcard"><div class="rthead"><b class="pt" id="rttit"></b><button class="btn2" type="button" id="rtord" aria-pressed="false">Cambiar el orden</button></div><div id="list"></div></div>
+      <div class="pcard"><b class="pt">Empezar el día de nuevo</b><small>Borra lo que ya se marcó hoy. No cambia las tareas ni los días anteriores.</small><button class="btn2 dpdel" type="button" id="reset">Borrar avances de hoy</button></div>
+    </div>
+
+    <div class="psec two" data-ps="citas" hidden>
+      <div class="pcard"><b class="pt">Citas programadas</b><div id="pcitas"></div><p class="hint2" id="cfst" aria-live="polite" style="font-weight:800"></p>
+        <div class="cform" id="cform" hidden>
+          <div class="pk" id="cfp"></div>
+          <label class="f">Nombre <input id="cfn" maxlength="30" placeholder="Ej.: Neurólogo"></label>
+          <div class="f">Se repite <span class="seg" id="cfr"><button type="button" data-r="w">Cada semana</button><button type="button" data-r="o">Una sola vez</button></span></div>
+          <div class="f" id="cfdw">Días <span class="chips" id="cfd"></span></div>
+          <label class="f" id="cfdo">Fecha <input type="date" id="cfdt" style="flex:0 1 190px"></label>
+          <label class="f">Hora <input type="time" id="cfh" style="flex:0 1 160px"></label>
+          <p class="hint2" id="cfmsg" style="color:#C62828;font-weight:800"></p>
+          <div class="bacts" style="justify-content:flex-start"><button class="big" type="button" id="cfok">Guardar cita</button><button class="btn2" type="button" id="cfx">Cancelar</button></div>
+        </div>
+        <button class="addt" type="button" id="cfadd">+ Agregar cita</button>
+        <small>Kirbu las anuncia en Mi día.</small></div>
+      <div class="pcard"><b class="pt">¿Hay cita hoy y mañana?</b><small>Si se canceló, marca "No va" y no contará para completar el día.</small><div id="citaset"></div></div>
+    </div>
+
+    <div class="psec" data-ps="salir" hidden>
+      <p class="pslead">Elige un lugar y marca qué hay que llevar. Si no marcas nada, ese lugar va sin mochila.</p>
+      <div class="pcard" id="packset"></div>
+    </div>
+
+    <div class="psec" data-ps="fiestas" hidden>
       <div class="pcard" id="pfiestas"><b class="pt">Anticipar fiestas</b>
         <small>Ese día, a la hora que elijas, PictoPet muestra con pictogramas lo que va a pasar.</small>
         <div id="filist"></div>
         <button class="addt" type="button" id="fiadd">+ Agregar otra fiesta</button>
         <p class="hint2" id="fist" aria-live="polite" style="font-weight:800"></p>
-        <small>El aviso aparece solo con PictoPet abierto. Para que también suene con la app cerrada, toca "Avisar en el Calendario": guarda la fecha con alarma en el calendario del iPad o iPhone. Si después cambias la hora, agrégalo de nuevo y borra el aviso antiguo.</small></div>
-      <div class="pcard"><b class="pt">Rutinas de la semana</b><div id="pbars"></div></div>
+        <details><summary>¿Cómo funciona el aviso?</summary><small>El aviso aparece solo con PictoPet abierto. Para que también suene con la app cerrada, toca "Avisar en el Calendario": guarda la fecha con alarma en el calendario del iPad o iPhone. Si después cambias la hora, agrégalo de nuevo y borra el aviso antiguo.</small></details></div>
+    </div>
+
+    <div class="psec two" data-ps="calma" hidden>
       <div class="pcard"><b class="pt">Secuencias de calma</b>
         <small>Los pasos que ayudan a tu hijo o hija a regularse. Aparecen en Calma, en "Lo que me calma".</small>
         <div id="sqlist"></div>
@@ -305,26 +347,67 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
         <p class="hint2" id="dzst" aria-live="polite" style="font-weight:800"></p>
         <small>También se anota al entrar a Calma, con "Sí, anotar". Usar Calma sin marcarlo no deja registro.</small></div>
     </div>
-    <div class="pcol">
-      <div class="pcard"><b class="pt">Kirbu se va a dormir a las</b><div class="pbed"><button id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button id="bedp" aria-label="Más tarde">+</button></div><small>Kirbu avisa antes de dormir y duerme hasta las 7:00.</small></div>
-      <div class="pcard"><b class="pt">Citas con especialistas</b><div id="pcitas"></div><p class="hint2" id="cfst" aria-live="polite" style="font-weight:800"></p>
-        <div class="cform" id="cform" hidden>
-          <div class="pk" id="cfp"></div>
-          <label class="f">Nombre <input id="cfn" maxlength="30" placeholder="Ej.: Neurólogo"></label>
-          <div class="f">Se repite <span class="seg" id="cfr"><button type="button" data-r="w">Cada semana</button><button type="button" data-r="o">Una sola vez</button></span></div>
-          <div class="f" id="cfdw">Días <span class="chips" id="cfd"></span></div>
-          <label class="f" id="cfdo">Fecha <input type="date" id="cfdt" style="flex:0 1 190px"></label>
-          <label class="f">Hora <input type="time" id="cfh" style="flex:0 1 160px"></label>
-          <p class="hint2" id="cfmsg" style="color:#C62828;font-weight:800"></p>
-          <div class="bacts" style="justify-content:flex-start"><button class="big" type="button" id="cfok">Guardar cita</button><button class="btn2" type="button" id="cfx">Cancelar</button></div>
-        </div>
-        <button class="addt" type="button" id="cfadd">+ Agregar cita</button>
-        <small>Kirbu las anuncia en Mi día. Si un día no hay, se marca "Hoy no hay" en Ajustes.</small></div>
+
+    <div class="psec two" data-ps="semana" hidden>
+      <div class="pcard"><b class="pt">Últimos 7 días</b><div class="pstats" id="pstats"></div></div>
       <div class="pcard"><b class="pt">Cómo se ha sentido</b><div class="pfeel" id="pfeel"></div><small>Lo que marca en Mi día en la mañana, la tarde y la noche, últimos 7 días.</small></div>
-      <button class="pedit" id="rset">Editar rutinas y pictogramas</button>
-      <button class="pedit pout" type="button" id="gchg">Cambiar contraseña</button>
-      <div class="pcard"><b class="pt">Perfiles</b><div id="pperf"></div><small>Los perfiles y la contraseña son para toda la familia. Se pueden tener hasta dos perfiles. Al eliminar uno se borra también todo lo que tiene guardado.</small></div>
-      <button class="pedit pout" id="pout">Salir de la zona de padres</button>
+      <div class="pcard"><b class="pt">Cuánto completó de cada rutina</b><div id="pbars"></div></div>
+    </div>
+
+    <div class="psec two" data-ps="nino" hidden>
+      <div class="pcard"><b class="pt">Nombre y foto</b>
+        <div class="pfoto"><i class="kav" id="pfav"></i><button class="btn2" type="button" id="pfph">Cambiar foto</button></div>
+        <label class="f">Nombre <input type="text" id="nombre" maxlength="20"></label></div>
+      <div class="pcard"><b class="pt">Qué toca ahora</b>
+        <span class="seg" id="modo"><button type="button" data-m="col">Período de clases</button><button type="button" data-m="vac">Vacaciones</button></span>
+        <small>En período de clases, toca colegio de lunes a viernes y casa el fin de semana.</small></div>
+      <div class="pcard"><b class="pt">Tipo de rutina</b>
+        <span class="seg" id="tipo"><button type="button" data-k="nino">Niño o niña</button><button type="button" data-k="bebe">Bebé</button></span>
+        <small>Bebé cambia la rutina y las cosas de la mochila por otras de bebé: mamadera, pañal, siesta y cuna.</small></div>
+    </div>
+
+    <div class="psec two" data-ps="premio" hidden>
+      <div class="pcard"><b class="pt">Premio del mes</b>
+        <label class="f">Premio <input type="text" id="prem" maxlength="40" placeholder="Ej.: set de plumones"></label>
+        <label class="f">Meta de puntos <input type="number" id="meta" min="10" max="2000" step="10"></label>
+        <small>Un día completo da unos 30 puntos. Con una meta de 400, puede lograrla en dos semanas o más.</small></div>
+      <div class="pcard"><b class="pt">La mascota</b>
+        <label class="f">Nombre <input type="text" id="pnm" maxlength="16"></label>
+        <div class="f">Se va a dormir a las</div>
+        <div class="pbed"><button type="button" id="bedm" aria-label="Más temprano">−</button><strong id="bedv"></strong><button type="button" id="bedp" aria-label="Más tarde">+</button></div>
+        <small>Avisa antes de dormir y duerme hasta las 7:00.</small></div>
+      <div class="pcard"><b class="pt">Tema del mes</b><label class="f"><select id="tema" aria-label="Tema del mes"></select></label></div>
+    </div>
+
+    <div class="psec" data-ps="voz" hidden>
+      <div class="pcard">
+        <label class="f fsw"><b class="pt">Hablar al tocar</b><button class="sw" type="button" id="voz" aria-label="Hablar al tocar"></button></label>
+        <label class="f">Voz <select id="vsel" aria-label="Elegir voz"></select></label>
+        <label class="f">Velocidad <input type="range" id="vrate" min="0.6" max="1.3" step="0.05"></label>
+        <label class="f">Tono <input type="range" id="vpitch" min="0.5" max="2" step="0.1"></label>
+        <button class="big" type="button" id="vtest">Probar la voz</button>
+        <small>En iPad puedes descargar voces más naturales en Ajustes → Accesibilidad → Contenido leído → Voces → Español.</small></div>
+    </div>
+
+    <div class="psec" data-ps="respaldo" hidden>
+      <div class="pcard"><b class="pt">Guardar una copia</b>
+        <p class="hint2 bkage" id="bkage"></p>
+        <small>Todo se guarda solo en este dispositivo. Haz una copia cada semana en Archivos o iCloud Drive, o mándatela por correo. Incluye a todos los niños, con sus fotos, rutinas y estrellas.</small>
+        <button class="big" type="button" id="bkfile">Guardar respaldo</button>
+        <button class="btn2" type="button" id="bkpick">Cargar un respaldo</button>
+        <input type="file" id="bkin" accept=".json,application/json,text/plain" hidden>
+        <div id="bkapw" style="display:none"><button class="big" type="button" id="bkapply">Reemplazar con este respaldo</button></div>
+        <p class="hint2" id="bkmsg" aria-live="polite" style="font-weight:800"></p>
+        <details class="bkold" id="bkold"><summary>Respaldo antiguo (copiar y pegar texto)</summary>
+          <div class="acts" style="margin-top:8px"><button class="btn2" type="button" id="bkcopy">Copiar respaldo en texto</button></div>
+          <textarea id="bkbox" rows="3" placeholder="Pega aquí el respaldo para recuperarlo" aria-label="Respaldo en texto"></textarea>
+          <div class="acts" style="margin-top:8px"><button class="btn2" type="button" id="bkload">Recuperar progreso</button></div>
+        </details></div>
+    </div>
+
+    <div class="psec two" data-ps="cuenta" hidden>
+      <div class="pcard"><b class="pt">Perfiles</b><div id="pperf"></div><small>Se pueden tener hasta dos perfiles. Al eliminar uno se borra también todo lo que tiene guardado.</small></div>
+      <div class="pcard"><b class="pt">Contraseña</b><small>Son 4 números y sirve para toda la familia.</small><button class="btn2" type="button" id="gchg">Cambiar contraseña</button></div>
     </div>
   </div>
 </section>
@@ -1099,50 +1182,6 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
 <div class="ov" id="ovUn"><div class="party"><div class="pic" id="unpic"></div><h2 id="untitle"></h2><p id="untext">Si no lo hiciste, lo quitamos.</p><div class="tacts"><button class="big" id="unyes">Sí, lo hice</button><button class="big" id="unno">No lo hice</button></div></div></div>
 <div class="ov" id="ovCita"><div class="party"><div class="pic" id="cipic"></div><h2 id="cititle"></h2><p id="citext"></p><div class="tacts"><button class="big" id="ciyes">Sí, hay</button><button class="big" id="cino">No, se canceló</button></div><div class="tacts"><button class="btn2" id="ciclose">Cerrar</button></div></div></div>
 <div class="ov" id="ovName"><div class="party"><div class="pic" id="nmpic"></div><h2>¿Cómo se llama tu mascota?</h2><input id="nmin" maxlength="16" aria-label="Nombre de la mascota"><div class="sugg" id="nmsug"></div><div class="tacts"><button class="big" id="nmok">Guardar</button><button class="btn2" id="nmx">Cancelar</button></div></div></div>
-<div class="ov" id="ovSet"><div class="set" role="dialog" aria-label="Ajustes para adultos">
-  <h2>Ajustes para adultos</h2>
-  <h3>Respaldo del progreso</h3>
-  <p class="hint2">El avance se guarda en esta tablet. Guarda un respaldo una vez por semana en Archivos o iCloud Drive, o mándatelo por correo. Incluye a todos los niños, sus fotos, rutinas, tareas propias y estrellas.</p>
-  <p class="hint2 bkage" id="bkage"></p>
-  <div class="acts" style="margin-top:8px"><button class="big alt" id="bkfile">Guardar respaldo</button><button class="btn2" id="bkpick">Cargar respaldo</button></div>
-  <input type="file" id="bkin" accept=".json,application/json,text/plain" hidden>
-  <div class="acts" id="bkapw" style="margin-top:8px;display:none"><button class="big" id="bkapply">Reemplazar con este respaldo</button></div>
-  <p class="hint2" id="bkmsg"></p>
-  <details class="bkold" id="bkold"><summary>Respaldo antiguo (copiar y pegar texto)</summary>
-  <div class="acts" style="margin-top:8px"><button class="btn2" id="bkcopy">Copiar respaldo en texto</button></div>
-  <textarea id="bkbox" rows="3" placeholder="Pega aquí el respaldo para recuperarlo" style="width:100%;font:16px Nunito,sans-serif;padding:10px;border:3px solid var(--ol);background:var(--bg);color:var(--ink)"></textarea>
-  <div class="acts" style="margin-top:8px"><button class="btn2" id="bkload">Recuperar progreso</button></div>
-  </details>
-  <label class="f">Nombre <input type="text" id="nombre" maxlength="20"></label>
-  <div class="f">Tipo de rutina <span class="seg" id="tipo"><button data-k="nino">Niño o niña</button><button data-k="bebe">Bebé</button></span></div>
-  <p class="hint2">Bebé cambia la rutina, Voy a salir y las cosas de la mochila por pictogramas de bebé (mamadera, pañal, siesta, cuna…). Cada perfil guarda su tipo.</p>
-  <div class="f">Qué toca ahora <span class="seg" id="modo"><button data-m="vac">Vacaciones</button><button data-m="col">Período de clases</button></span></div>
-  <p class="hint2">Cada mañana elige qué toca (colegio, casa o vacaciones). Esto define la respuesta correcta: en período de clases, colegio de lunes a viernes y casa el fin de semana.</p>
-  <h3>Citas</h3>
-  <p class="hint2">Si se cancela una terapia o clase, márcala aquí. También puedes mantener presionada la tarjeta de la cita.</p>
-  <div id="citaset"></div>
-  <label class="f">Voz al tocar <button class="sw" id="voz" aria-label="Voz"></button></label>
-  <label class="f">Voz <select id="vsel" aria-label="Elegir voz"></select></label>
-  <label class="f">Velocidad <input type="range" id="vrate" min="0.6" max="1.3" step="0.05" style="flex:1"></label>
-  <label class="f">Tono <input type="range" id="vpitch" min="0.5" max="2" step="0.1" style="flex:1"></label>
-  <div class="acts" style="margin-top:4px"><button class="btn2" id="vtest">Probar voz</button></div>
-  <p class="hint2">En iPad puedes descargar voces más naturales en Ajustes → Accesibilidad → Contenido leído → Voces → Español.</p>
-  <h3>Tema del mes</h3>
-  <label class="f"><select id="tema"></select></label>
-  <h3>Premio del mes</h3>
-  <label class="f">Premio <input type="text" id="prem" maxlength="40" placeholder="Ej.: set de plumones"></label>
-  <label class="f">Meta de puntos <input type="number" id="meta" min="10" max="2000" step="10"></label>
-  <p class="hint2">Un día completo da unos 30 puntos. Con una meta de 400, puede lograrla en dos semanas o más.</p>
-  <h3>Mascota</h3>
-  <label class="f">Nombre <input type="text" id="pnm" maxlength="16"></label>
-  <h3>Antes de salir: qué llevar en la mochila</h3>
-  <p class="hint2">Si un lugar no tiene nada marcado, la respuesta correcta a "¿Llevo mochila?" es No.</p>
-  <div id="packset"></div>
-  <h3>Rutina: tareas, pictogramas y días</h3>
-  <p class="hint2">Toca ✎ para cambiarle el nombre, la hora o la imagen a una tarea. Puedes usar fotos reales, por ejemplo de su colegio o de su terapeuta. Al final de cada momento puedes agregar tareas propias.</p>
-  <div id="list"></div>
-  <div class="acts"><button class="big" id="sclose">Listo</button><button class="btn2" id="reset">Borrar avances de hoy</button></div>
-</div></div>
 <div class="ov" id="ovSq"><div class="set" role="dialog" aria-labelledby="sqt">
   <h2 id="sqt"></h2>
   <label class="f">Nombre <input type="text" id="sqn" maxlength="30" placeholder="Ej.: Cuando hay mucho ruido"></label>
@@ -1194,6 +1233,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
     <label class="f">Nombre <input type="text" id="tkname" maxlength="30" placeholder="Ej.: Darle comida al perro"></label>
     <div class="f" id="tksecw">Momento <span class="seg" id="tksec"><button type="button" data-s="m">Mañana</button><button type="button" data-s="t">Tarde</button><button type="button" data-s="n">Noche</button></span></div>
     <div class="f">Hora <input type="time" id="tkhr" style="flex:0 1 160px"><button class="btn2" type="button" id="tkhrx">Sin hora</button></div>
+    <div class="f" id="tkdw">Días <span class="chips" id="tkd"></span></div>
     <p class="hint2" id="tkhint">Si le pones hora, se muestra como cita: Kirbu la anuncia y puedes marcar "Hoy no hay" si se cancela.</p>
   </div></div>
   <h3>Imagen</h3>
@@ -1522,7 +1562,7 @@ const wKey=w=>{const n=new Date();n.setDate(n.getDate()+((w-n.getDay()+7)%7));re
 const forDay=(w,k)=>ODEF().filter(d=>fits(d)&&(!d.date||d.date===(k||wKey(w)))&&S.items[d.id].on&&S.items[d.id].days.includes(w)&&!(k&&isCx(d.id,k)));
 const done=()=>S.log[today]||[];
 let VOICES=[];
-const loadVoices=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if($('ovSet').classList.contains('on'))drawVoice()}}catch(e){}
+const loadVoices=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};loadVoices();try{speechSynthesis.onvoiceschanged=()=>{loadVoices();if(document.body.dataset.ps==='voz')drawVoice()}}catch(e){}
 const pickVoice=()=>VOICES.find(v=>v.voiceURI===S.voice)||VOICES.find(v=>/^es[-_]CL/i.test(v.lang))||VOICES.find(v=>/^es[-_](MX|US|419)/i.test(v.lang))||VOICES.find(v=>/^es/i.test(v.lang));
 const say=t=>{if(!S.sound)return;try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='es-CL';u.rate=S.rate||.9;u.pitch=S.pitch||1;u.onend=u.onerror=()=>talk(0);speechSynthesis.cancel();speechSynthesis.speak(u);talk(Math.min(9000,600+t.length*75));}catch(e){}};
 const durTxt=m=>m>=60?(m/60)+' hora':m+' min';
@@ -1881,7 +1921,7 @@ $('obody').addEventListener('click',e=>{
 $('oclose').addEventListener('click',()=>{$('ovOut').classList.remove('on');O=null;try{speechSynthesis.cancel()}catch(e){}});
 $('salir').addEventListener('click',openOut);
 $('citaset').addEventListener('click',e=>{const b=e.target.closest('button[data-ck]');if(!b)return;setCancel(b.dataset.ck,b.dataset.ci,b.dataset.cv==='1');drawSet()});
-$('packset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=S.pack[b.dataset.pd],i=a.indexOf(b.dataset.pi);i>-1?a.splice(i,1):a.push(b.dataset.pi);save();drawSet()});
+$('packset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pg){pkD=b.dataset.pg;drawSet();return}const a=S.pack[b.dataset.pd],i=a.indexOf(b.dataset.pi);i>-1?a.splice(i,1):a.push(b.dataset.pi);save();drawSet()});
 
 
 /* barra lateral (iPad) */
@@ -1894,7 +1934,6 @@ b2=document.querySelector('#rail [data-v=dia]');setView('dia');if(PADT)setView('
 else if(location.hash==='#kirbu'){b2=document.querySelector('#rail [data-v=kirbu]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('kirbu')}
 $('rsal').addEventListener('click',openOut);
 $('mini').addEventListener('click',()=>showWel());
-$('rset').addEventListener('click',openSet);
 
 /* zona de padres */
 /* contraseña de 4 números, una para todo el dispositivo. Vive solo aquí: no va en el respaldo ni sale del dispositivo.
@@ -1908,7 +1947,7 @@ function gStep(m,bad){gM=m;gV='';gBusy=false;
   $('gq').textContent={in:'Escribe tu contraseña de 4 números.',year:'Para confirmar que eres adulto, escribe el año en que naciste. No se guarda.',new:'Elige 4 números que recuerdes.',rep:'Escríbela otra vez para confirmar.'}[m];
   $('gbad').textContent=bad||'';$('gbad').hidden=!bad;$('gfor').hidden=m!=='in';$('gback').hidden=!gP||m==='in';gDots()}
 function drawGate(){gChg=false;gN='';gStep(gP?'in':'year')}
-function gOpen(){gV=gN='';gChg=false;document.body.classList.add('padok');$('pdash').hidden=false;drawDash()}
+function gOpen(){gV=gN='';gChg=false;document.body.classList.add('padok');$('pdash').hidden=false;psShow(PSEC)}
 function gDone(){const v=gV;
   if(gM==='in')return v===gP?gOpen():gStep('in','Esa no es. Inténtalo de nuevo.');
   if(gM==='year'){const a=new Date().getFullYear()-v;return a>=18&&a<=100?gStep('new'):gStep('year','Ese año no sirve. Inténtalo de nuevo.')}
@@ -1924,8 +1963,43 @@ function drawDash(){try{drawFeelDash();drawCitas();drawSq();drawDz()}catch(e){}
   $('pstats').innerHTML=`<div><strong>${got}</strong><span>logros</span></div><div><strong>${full}</strong><span>días completos</span></div><div><strong>${S.pet.xp}</strong><span>cuidados a ${esc(S.pet.name)}</span></div>`;
   $('pbars').innerHTML=Object.keys(SEC).map(k=>{const v=sx[k][1]?Math.round(sx[k][0]/sx[k][1]*100):0;return `<div class="pbar"><span>${SEC[k].n}</span><i><b style="width:${v}%"></b></i><em>${v}%</em></div>`}).join('');
   $('bedv').textContent=(S.bed||21)+':00';
+  $('pfav').innerHTML=avTx(PCUR);$('pfav').style.cssText=avBg(PCUR,PR.list.indexOf(PCUR));
+  drawBkAge();drawHome();
 }
-function openPadres(){document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=$('rpad');document.body.classList.remove('padok');$('pdash').hidden=true;setView('padres');drawGate();drawDash();drawPf()}
+/* pantallas de la Zona de padres: inicio y una por tema */
+const PS={inicio:{t:'Zona de padres'},
+  rutina:{t:'Rutina diaria',i:'cuaderno',c:'#FFE08A'},citas:{t:'Citas y terapias',i:'terapia',c:'#BDEBE3'},salir:{t:'Qué llevar al salir',i:'mochila',c:'#F9BFD0'},
+  fiestas:{t:'Fiestas',i:'regalos',c:'#F9BFD0'},semana:{t:'Cómo le ha ido',i:'estrella',c:'#FFE08A'},calma:{t:'Calma',i:'corazon',c:'#BDEBE3'},
+  nino:{t:'Datos personales',i:'hola'},premio:{t:'Premio y mascota',i:'control'},voz:{t:'Voz',i:'cantar'},
+  respaldo:{t:'Respaldo',i:'tablet',f:1},cuenta:{t:'Perfiles y contraseña',i:'familia',f:1}};
+let PSEC='inicio',rtS=sec,rtO=false,pkD=null;
+const rel=k=>{const n=Math.round((new Date(k+'T12:00')-new Date(today+'T12:00'))/864e5);return n<=0?'hoy':n===1?'mañana':n<7?'el '+DN[new Date(k+'T12:00').getDay()]:'en '+n+' días'};
+/* la próxima cita que no esté cancelada, en las próximas dos semanas */
+function nextCita(){const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  for(let i=0;i<14;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),k=dk(d),l=forDay(d.getDay(),k).filter(x=>x.hr&&(i||x.hr>=hm)).sort((a,b)=>a.hr.localeCompare(b.hr));if(l.length)return {d:l[0],k}}return null}
+const daysTxt=a=>a.length===7?'Todos los días':!a.length?'Ningún día':a.length===5&&WD.every(w=>a.includes(w))?'Lunes a viernes':a.length===2&&a.includes(0)&&a.includes(6)?'Fin de semana':ORD.filter(w=>a.includes(w)).map(w=>DN[w].replace(/^./,c=>c.toUpperCase())).join(', ');
+function drawHome(){
+  const w=new Date().getDay(),l=forDay(w,today),dn=done(),ok=l.filter(d=>dn.includes(d.id)).length,all=l.length&&ok===l.length,nc=nextCita(),fl=(S.feel[today]||[]).slice(-1)[0],nm=esc(PCUR.onb?'tu hijo o hija':S.name);
+  $('phoy').innerHTML=`<img src="${KI(all?'p_celebrate':ok?'k_happy':'p_wave')}" alt=""><div><b class="ln">${!l.length?'Hoy no hay tareas para '+nm:all?'¡Hoy '+nm+' completó todo!':'Hoy '+nm+' lleva '+ok+' de '+l.length+' tareas'}</b><span class="tr"><i style="width:${l.length?ok/l.length*100:0}%"></i></span></div><ul>${nc&&nc.k===today?`<li>${svg(nc.d.i,'')}<span>${esc(nc.d.t)} a las ${nc.d.hr}</span></li>`:''}${fl&&FC[fl.e]?`<li>${faceSVG(fl.e)}<span>Marcó: ${FC[fl.e][0].toLowerCase()}</span></li>`:''}</ul>`;
+  const fi=FI().filter(f=>f.on&&fiNext(f)>=today).sort((a,b)=>fiNext(a).localeCompare(fiNext(b)))[0],mz=S.dz.filter(x=>x.f.slice(0,7)===today.slice(0,7)).length,nq=CAL().length;let got=0;
+  for(let i=0;i<7;i++){const n=new Date();got+=(S.log[dk(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i))]||[]).length}
+  const st={rutina:'Tareas, horas, días y fotos',citas:nc?nc.d.t+', '+rel(nc.k)+' a las '+nc.d.hr:'Sin citas en estos días',salir:'La mochila para cada lugar',
+    fiestas:fi?fi.n+', '+rel(fiNext(fi)):'Anticipar lo que va a pasar',semana:got===1?'1 logro esta semana':got+' logros esta semana',calma:mz?(mz===1?'1 desregulación':mz+' desregulaciones')+' este mes':nq===1?'1 secuencia para calmarse':nq+' secuencias para calmarse',
+    nino:'Nombre, foto, vacaciones o clases',premio:(S.prize.name?S.prize.name+' · ':'')+curPts()+' de '+(S.prize.goal||400)+' puntos',voz:S.sound?'Activada':'Apagada',respaldo:$('bkage').textContent,cuenta:PR.list.filter(p=>!p.onb).map(p=>p.name).join(' y ')};
+  $('ptiles').innerHTML=['rutina','citas','salir','fiestas','semana','calma'].map(k=>`<button type="button" data-go="${k}" style="--c:${PS[k].c}">${svg(PS[k].i,'')}<span><b>${PS[k].t}</b><small>${esc(st[k])}</small></span></button>`).join('');
+  $('plinks').innerHTML=['nino','premio','voz','respaldo','cuenta'].map(k=>`<button type="button" data-go="${k}">${svg(PS[k].i,'')}<span><b>${PS[k].t}</b><small${k==='respaldo'&&$('bkage').classList.contains('warn')?' class="warn"':''}>${esc(st[k])}</small></span><em aria-hidden="true">›</em></button>`).join('')}
+function psShow(s){PSEC=PS[s]?s:'inicio';document.body.dataset.ps=PSEC;rtO=false;
+  $('pdash').querySelectorAll('[data-ps]').forEach(x=>{x.hidden=x.dataset.ps!==PSEC});
+  $('psback').hidden=PSEC==='inicio';$('pout').hidden=PSEC!=='inicio';$('psh').innerHTML=(PS[PSEC].i?svg(PS[PSEC].i,''):'')+'<span>'+PS[PSEC].t+'</span>';
+  const r=$('reset');r.textContent='Borrar avances de hoy';delete r.dataset.c;['fist','sqst','dzst','cfst','bkmsg'].forEach(i=>{$(i).textContent=''});
+  drawSet();drawVoice();drawPf();drawFi();drawDash();window.scrollTo(0,0)}
+const psGo=s=>padAsk(()=>{psShow(s);$('psh').focus({preventScroll:true})});
+['ptiles','plinks'].forEach(i=>$(i).addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)psGo(b.dataset.go)}));
+$('psback').addEventListener('click',()=>psGo('inicio'));
+$('rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){rtS=b.dataset.s;drawSet()}});
+$('rtord').addEventListener('click',()=>{rtO=!rtO;drawSet()});
+$('pfph').addEventListener('click',()=>{phFor=PCUR.id;$('phin').click()});
+function openPadres(){PSEC='inicio';$('psh').textContent=PS.inicio.t;document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=$('rpad');document.body.classList.remove('padok');$('pdash').hidden=true;setView('padres');drawGate();drawDash();drawPf()}
 $('rpad').addEventListener('click',openPadres);
 $('gans').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gKey(b.dataset.n)});
 $('gfor').addEventListener('click',()=>gStep('year'));
@@ -1938,10 +2012,11 @@ $('bedp').addEventListener('click',()=>{S.bed=Math.min(22,(S.bed||21)+1);save();
 let padW=!!(PADT&&PADT.w);/* se entró desde la bienvenida, sin elegir niño */
 const pkAv=p=>`<i class="kav" style="${avBg(p,PR.list.indexOf(p))};font-style:normal">${avTx(p)}</i>`;
 function drawPk(){const l=PR.list.filter(p=>!p.onb);
-  $('pkl').innerHTML=PCUR.onb?'':'Estás viendo y editando a <b>'+esc(PCUR.name)+'</b>';
+  const fam=!!PS[PSEC].f;$('pkids').classList.toggle('fam',fam);
+  $('pkl').innerHTML=fam?'Esto es para <b>toda la familia</b>':PCUR.onb?'':PSEC==='inicio'&&l.length>1?'¿A quién quieres ver? Ahora ves a <b>'+esc(PCUR.name)+'</b>':'Estás viendo y editando a <b>'+esc(PCUR.name)+'</b>';
   $('pchips').innerHTML=l.length>1?l.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${p===PCUR}">${pkAv(p)}<span>${esc(p.name)}</span></button>`).join(''):'';
-  ['ovSet','ovSq','ovFe','ovTask'].forEach(id=>{const h=$(id).querySelector('h2');let t=$(id).querySelector('.pkt');if(!t){t=document.createElement('div');t.className='pkt';h.after(t)}t.hidden=!!PCUR.onb;t.innerHTML=pkAv(PCUR)+'<span>Para '+esc(PCUR.name)+'</span>'})}
-const padPass=id=>{try{sessionStorage.setItem('pp-pad',JSON.stringify({id,t:Date.now(),w:padW}));return true}catch(e){return false}};
+  ['ovSq','ovFe','ovTask'].forEach(id=>{const h=$(id).querySelector('h2');let t=$(id).querySelector('.pkt');if(!t){t=document.createElement('div');t.className='pkt';h.after(t)}t.hidden=!!PCUR.onb;t.innerHTML=pkAv(PCUR)+'<span>Para '+esc(PCUR.name)+'</span>'})}
+const padPass=id=>{try{sessionStorage.setItem('pp-pad',JSON.stringify({id,t:Date.now(),w:padW,s:PSEC}));return true}catch(e){return false}};
 /* si hay una cita o una desregulación a medio anotar, pregunta antes de perderla */
 let pkGo=null;
 function padAsk(go){const n=!$('cform').hidden?'una cita':!$('dzform').hidden?'una desregulación':'';if(!n||!document.body.classList.contains('padok'))return go();
@@ -1956,10 +2031,11 @@ function padLeave(v){padAsk(()=>{const ask=padW&&PR.list.filter(p=>!p.onb).lengt
   padHome(ask?'dia':v);if(ask)showWel()})}
 function padHome(v){padW=false;document.body.classList.remove('padok');const b=document.querySelector('#rail [data-v=dia]');if(v==='salir'){b.click();$('rsal').click()}else (document.querySelector('#rail [data-v='+v+']')||b).click()}
 $('pout').addEventListener('click',()=>padLeave('dia'));
-$('rail').addEventListener('click',e=>{const b=e.target.closest('#rsal,button[data-v]');if(!b||b.id==='rpad'||document.body.dataset.view!=='padres'||(PCUR.id===PR.cur&&!padW))return;
+$('rail').addEventListener('click',e=>{const b=e.target.closest('#rsal,button[data-v]');
+  if(b&&b.id==='rpad'&&document.body.dataset.view==='padres'&&document.body.classList.contains('padok')){e.stopPropagation();psGo('inicio');return}
+  if(!b||b.id==='rpad'||document.body.dataset.view!=='padres'||(PCUR.id===PR.cur&&!padW))return;
   e.stopPropagation();padLeave(b.id==='rsal'?'salir':b.dataset.v)},true);
 $('rpad').addEventListener('click',()=>{if(PCUR.id===PR.cur)padW=false});
-$('sclose').addEventListener('click',()=>{if(document.body.dataset.view==='padres'){drawDash();drawPf()}});
 $('nombre').addEventListener('input',()=>setTimeout(drawPk,0));
 /* bienvenida y perfiles */
 const PC=['#E85281','#7FD6C9','#FFC93C','#A99BFF','#FF8A65'];
@@ -1971,7 +2047,7 @@ function drawWel(){$('profs').innerHTML=PR.list.filter(p=>!p.onb).map((p,i)=>`<d
 /* eliminar un perfil con todos sus registros (Zona de padres) */
 let dpId=null;
 function drawPf(){$('pperf').innerHTML=PR.list.map((p,i)=>p.onb?'':`<div class="row"><i style="${avBg(p,i)}">${avTx(p)}</i><b>${esc(p.name)}</b><button class="btn2" data-del="${p.id}" aria-label="Eliminar el perfil de ${esc(p.name)}">Eliminar</button></div>`).join('')}
-$('pperf').addEventListener('click',e=>{const b=e.target.closest('[data-del]'),p=b&&PR.list.find(x=>x.id===b.dataset.del);if(!p)return;dpId=p.id;$('dptitle').textContent='¿Eliminar el perfil de '+p.name+'?';$('dptext').textContent='Se borran su foto, sus rutinas, sus citas, sus estrellas y todos sus registros en este dispositivo. No se puede deshacer. Si quieres conservarlos, cancela y guarda antes un respaldo en Ajustes para adultos.';$('dpmsg').textContent='';$('ovDelP').classList.add('on');$('dpno').focus()});
+$('pperf').addEventListener('click',e=>{const b=e.target.closest('[data-del]'),p=b&&PR.list.find(x=>x.id===b.dataset.del);if(!p)return;dpId=p.id;$('dptitle').textContent='¿Eliminar el perfil de '+p.name+'?';$('dptext').textContent='Se borran su foto, sus rutinas, sus citas, sus estrellas y todos sus registros en este dispositivo. No se puede deshacer. Si quieres conservarlos, cancela y guarda antes un respaldo en la Zona de padres.';$('dpmsg').textContent='';$('ovDelP').classList.add('on');$('dpno').focus()});
 $('dpno').addEventListener('click',()=>{dpId=null;$('ovDelP').classList.remove('on')});
 $('dpyes').addEventListener('click',()=>{const p=PR.list.find(x=>x.id===dpId);if(!p)return;
   let list=PR.list.filter(x=>x!==p);if(!list.length){const id='p'+Date.now();list=[{id,name:'',k:'rutina-'+id+'-v1',onb:1}]}
@@ -2018,10 +2094,9 @@ $('cx').addEventListener('click',crClose);
 $('cok').addEventListener('click',()=>{if(!CR)return;const o=document.createElement('canvas');o.width=o.height=320;crPaint(o,320);const url=o.toDataURL('image/jpeg',.85),cb=CR.cb;crClose();cb(url)});
 $('profs').addEventListener('click',e=>{const b=e.target.closest('.pcam');if(!b)return;e.stopPropagation();phFor=b.dataset.ph;$('phin').click()},true);
 $('addph').addEventListener('click',()=>{phFor='new';$('phin').click()});
-$('phin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;readPh(f,url=>{if(phFor==='new'){phNew=url;$('addph').style.backgroundImage=`url(${url})`;$('addph').classList.add('has');return}const p=PR.list.find(x=>x.id===phFor);if(!p)return;p.img=url;savePR();drawWel();drawKav();if(p===PCUR)renderPet();say('¡Qué linda foto!')})});
+$('phin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;readPh(f,url=>{if(phFor==='new'){phNew=url;$('addph').style.backgroundImage=`url(${url})`;$('addph').classList.add('has');return}const p=PR.list.find(x=>x.id===phFor);if(!p)return;p.img=url;savePR();drawWel();drawKav();if(document.body.classList.contains('padok'))drawDash();if(p===PCUR)renderPet();say('¡Qué linda foto!')})});
 let welSeen=null;try{welSeen=sessionStorage.getItem('pp-wel')}catch(e){}
 if(!welSeen&&!PADT)showWel();
-try{if(sessionStorage.getItem('pp-set')){sessionStorage.removeItem('pp-set');setTimeout(openSet,0)}}catch(e){}
 
 
 /* pantallas del prototipo en iPad */
@@ -2060,11 +2135,11 @@ new MutationObserver(heroDraw).observe($('tok'),{childList:true,subtree:true});
 heroDraw();
 /* ajustes: mantener presionado 1.5 s */
 const ad=$('adult');let ht=null;
-const start=e=>{e.preventDefault();ad.classList.add('hold');ht=setTimeout(()=>{ad.classList.remove('hold');openSet()},1500)};
+const start=e=>{e.preventDefault();ad.classList.add('hold');ht=setTimeout(()=>{ad.classList.remove('hold');openPadres()},1500)};
 const stop=()=>{clearTimeout(ht);ad.classList.remove('hold')};
 ad.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(t=>ad.addEventListener(t,stop));
 ad.addEventListener('contextmenu',e=>e.preventDefault());
-ad.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSet()}});
+ad.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPadres()}});
 $('tema').innerHTML='<option value="auto">Automático según el mes</option>'+TH.map((t,i)=>`<option value="${i}">${MN[i][0].toUpperCase()+MN[i].slice(1)} · ${t.n}</option>`).join('');
 function drawSet(){
   $('nombre').value=S.name;$('voz').setAttribute('aria-pressed',S.sound);
@@ -2073,33 +2148,35 @@ function drawSet(){
   $('tema').value=S.theme;$('prem').value=S.prize.name;$('meta').value=S.prize.goal;$('pnm').value=S.pet.name;
   const tm=new Date();tm.setDate(tm.getDate()+1);
   $('citaset').innerHTML=[[today,new Date(),'Hoy'],[dk(tm),tm,'Mañana']].map(([k,d,l])=>{const its=forDay(d.getDay()).filter(x=>x.hr);return `<div class="pkd">${l} · ${DN[d.getDay()]}</div>`+(its.length?its.map(x=>{const cx=isCx(x.id,k);return `<div class="row">${svg(x.i,'')}<span class="nm">${esc(x.t)}<small>A las ${x.hr}</small></span><span class="seg"><button data-ck="${k}" data-ci="${x.id}" data-cv="1" aria-pressed="${!cx}">Va</button><button data-ck="${k}" data-ci="${x.id}" data-cv="0" aria-pressed="${cx}">No va</button></span></div>`}).join(''):'<p class="hint2">No hay citas.</p>')}).join('');
-  $('packset').innerHTML=Object.keys(DEST).map(d=>`<div class="pkd">${svg(DEST[d].i,'')}${DEST[d].t}</div><div class="pk">${Object.keys(ITEMS).map(it=>`<button data-pd="${d}" data-pi="${it}" aria-pressed="${S.pack[d].includes(it)}">${svg(itI(it),'')}${ITEMS[it]}</button>`).join('')}</div>`).join('');
-  $('list').innerHTML=Object.keys(SEC).map(k=>`<h3>${SEC[k].n}</h3>`+ODEF().filter(d=>d.s===k).map((d,ix,arr)=>{const c=S.items[d.id];let note=d.sc?'Solo en período de clases':d.va?'Solo en vacaciones':d.hr?'A las '+d.hr:d.med?'Remedio':'';if(d.own)note=(note?note+' · ':'')+'Tarea propia';return `<div class="row"><span class="mv"><button data-up="${d.id}" ${ix===0?'disabled':''} aria-label="Subir ${esc(d.t)}">▲</button><button data-dn="${d.id}" ${ix===arr.length-1?'disabled':''} aria-label="Bajar ${esc(d.t)}">▼</button></span>${svg(d.i,'')}<span class="nm">${esc(d.t)}${note?`<small>${note}</small>`:''}</span><span class="chips">${ORD.map(w=>`<button class="chip" data-id="${d.id}" data-w="${w}" aria-pressed="${c.days.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('')}</span><button class="sw" data-on="${d.id}" aria-pressed="${c.on}" aria-label="Mostrar ${esc(d.t)}"></button><button class="ed" data-ed="${d.id}" aria-label="Editar ${esc(d.t)}">✎</button></div>`}).join('')+`<button class="addt" data-add="${k}">+ Agregar tarea a la ${SEC[k].n.toLowerCase()}</button>`).join('');
+  if(!DEST[pkD])pkD=Object.keys(DEST)[0];
+  $('packset').innerHTML=`<b class="pt">¿A dónde van?</b><div class="pkds">${Object.keys(DEST).map(d=>{const n=S.pack[d].length;return `<button type="button" data-pg="${d}" aria-pressed="${d===pkD}">${svg(DEST[d].i,'')}${esc(DEST[d].t)}<small>${n?n===1?'1 cosa':n+' cosas':'Sin mochila'}</small></button>`}).join('')}</div><b class="pt">Qué llevar: ${esc(DEST[pkD].t)}</b><div class="pkis">${Object.keys(ITEMS).map(it=>`<button type="button" data-pd="${pkD}" data-pi="${it}" aria-pressed="${S.pack[pkD].includes(it)}">${svg(itI(it),'')}${ITEMS[it]}</button>`).join('')}</div>`;
+  const rl=ODEF().filter(d=>d.s===rtS);
+  $('rtabs').innerHTML=Object.keys(SEC).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===rtS}">${svg(SEC[k].i,'')}${SEC[k].n}</button>`).join('');
+  $('rttit').textContent='Tareas de la '+SEC[rtS].n.toLowerCase();$('rtord').textContent=rtO?'Listo':'Cambiar el orden';$('rtord').setAttribute('aria-pressed',rtO);
+  $('list').innerHTML=rl.map((d,ix)=>{const c=S.items[d.id],nt=[d.date?fechaTxt(d.date):daysTxt(c.days)];if(d.hr||d.mt)nt.push(d.hr||d.mt);if(d.sc)nt.push('solo en clases');if(d.va)nt.push('solo en vacaciones');if(!c.on)nt.unshift('No se muestra');
+    return `<div class="rt${c.on?'':' off'}"><button type="button" class="rtb" data-ed="${d.id}" aria-label="Editar ${esc(d.t)}">${svg(d.i,'')}<span><b>${esc(d.t)}</b><small>${nt.join(' · ')}</small></span>${rtO?'':'<em>Editar</em>'}</button>`+(rtO?`<span class="mv"><button type="button" data-up="${d.id}" ${ix===0?'disabled':''} aria-label="Subir ${esc(d.t)}">▲</button><button type="button" data-dn="${d.id}" ${ix===rl.length-1?'disabled':''} aria-label="Bajar ${esc(d.t)}">▼</button></span>`:`<button class="sw" type="button" data-on="${d.id}" aria-pressed="${c.on}" aria-label="Mostrar ${esc(d.t)}"></button>`)+'</div>'}).join('')+`<button class="addt" type="button" data-add="${rtS}">+ Agregar tarea a la ${SEC[rtS].n.toLowerCase()}</button>`;
   drawBkAge();
 }
-function openSet(){drawSet();drawVoice();$('ovSet').classList.add('on')}
 $('list').addEventListener('click',e=>{
-  const c=e.target.closest('.chip'),s=e.target.closest('.sw');
+  const s=e.target.closest('.sw');
   const mv=e.target.closest('[data-up],[data-dn]');
   const ed=e.target.closest('[data-ed]'),ad=e.target.closest('[data-add]');
   if(ed){openTask(ed.dataset.ed);return}
   if(ad){openTask(null,ad.dataset.add);return}
   if(mv){const id=mv.dataset.up||mv.dataset.dn,up=!!mv.dataset.up,o=ODEF().map(x=>x.id),d=DEF.find(x=>x.id===id),same=o.filter(x=>DEF.find(y=>y.id===x).s===d.s),j=same.indexOf(id),t=same[up?j-1:j+1];if(!t)return;const a=o.indexOf(id),b=o.indexOf(t);o[a]=t;o[b]=id;S.ord=o;save();drawSet();render();return}
-  if(c){const it=S.items[c.dataset.id],w=+c.dataset.w,i=it.days.indexOf(w);i>-1?it.days.splice(i,1):it.days.push(w)}
-  else if(s){const it=S.items[s.dataset.on];it.on=!it.on}
+  if(s){const it=S.items[s.dataset.on];it.on=!it.on}
   else return;
   save();drawSet();render();
 });
 $('modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();drawSet();render()});
 $('voz').addEventListener('click',()=>{S.sound=!S.sound;save();drawSet()});
-$('tipo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.kind)return;S.kind=b.dataset.k;save();try{sessionStorage.setItem('pp-wel','1');sessionStorage.setItem('pp-set','1')}catch(err){}if(document.body.dataset.view==='padres')padPass(PCUR.id);location.reload()});
+$('tipo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.kind)return;S.kind=b.dataset.k;save();try{sessionStorage.setItem('pp-wel','1')}catch(err){}if(document.body.dataset.view==='padres')padPass(PCUR.id);location.reload()});
 $('nombre').addEventListener('input',e=>{S.name=e.target.value.trim()||PCUR.name||S.name;save();render()});
 $('tema').addEventListener('change',e=>{S.theme=e.target.value;save();render()});
 $('prem').addEventListener('input',e=>{S.prize.name=e.target.value.trim();save();renderPts()});
 $('meta').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>0){S.prize.goal=v;save();renderPts()}});
 $('pnm').addEventListener('input',e=>{S.pet.name=e.target.value.trim()||'Pompón';save();renderPet()});
 $('reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){delete S.log[today];delete S.choice[today];delete S.out[today];S.timer=null;save();render();b.textContent='Avances de hoy borrados';delete b.dataset.c}else{b.dataset.c=1;b.textContent='Toca otra vez para confirmar'}});
-$('sclose').addEventListener('click',()=>{$('ovSet').classList.remove('on');$('reset').textContent='Borrar avances de hoy';delete $('reset').dataset.c});
 
 /* respaldo */
 const enc=o=>'RAFA1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
@@ -2166,6 +2243,7 @@ $('bkapply').addEventListener('click',()=>{
 /* editor de tareas */
 let tk=null;
 const tkDraw=()=>{
+  $('tkdw').style.display=tk.d?'':'none';if(tk.d)$('tkd').innerHTML=ORD.map(w=>`<button type="button" class="chip" data-w="${w}" aria-pressed="${tk.d.includes(w)}" aria-label="${DN[w]}">${DL[w]}</button>`).join('');
   $('tkpic').innerHTML=svg(tk.img||tk.i||'estrella','');
   [...$('tksec').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===tk.s));
   const md=tk.med||(tk.own&&!tk.img&&tk.i==='remedio');$('tkhint').textContent=md?'Es un medicamento: la hora se muestra en la tarjeta en rojo, para no olvidarlo.':'Si le pones hora, se muestra como cita: Kirbu la anuncia y puedes marcar "Hoy no hay" si se cancela.';
@@ -2174,7 +2252,7 @@ const tkDraw=()=>{
 function openTask(id,s){
   const d=id?DEF.find(x=>x.id===id):null;if(id&&!d)return;
   const own=!d||!!d.own;
-  tk={id:id||null,own,med:!!(d&&d.med),s:d?d.s:s,i:d&&!isPh(d.i)?d.i:(d?null:'estrella'),img:d&&isPh(d.i)?d.i:null};
+  tk={id:id||null,own,med:!!(d&&d.med),s:d?d.s:s,i:d&&!isPh(d.i)?d.i:(d?null:'estrella'),img:d&&isPh(d.i)?d.i:null,d:d&&d.date?null:d?S.items[d.id].days.slice():ALL.slice()};
   $('tktitle').textContent=id?'Editar tarea':'Nueva tarea · '+SEC[tk.s].n;
   $('tkname').value=d?d.t:'';$('tkhr').value=d&&(d.med?d.mt:d.hr)||'';
   $('tksecw').style.display=own?'':'none';
@@ -2184,6 +2262,7 @@ function openTask(id,s){
   $('tkgrid').innerHTML=picPicker(picF(tk.i||''));
   tkDraw();$('ovTask').classList.add('on');if(!id)setTimeout(()=>$('tkname').focus(),50);
 }
+$('tkd').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||!tk||!tk.d)return;const w=+b.dataset.w,i=tk.d.indexOf(w);i>-1?tk.d.splice(i,1):tk.d.push(w);tkDraw()});
 const tkClose=()=>{$('ovTask').classList.remove('on');tk=null};
 $('tksec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!tk)return;tk.s=b.dataset.s;tkDraw()});
 $('tkgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!tk)return;tk.i=b.dataset.pi;tk.img=null;tkDraw()});
@@ -2194,6 +2273,7 @@ $('tkx').addEventListener('click',tkClose);
 $('tkok').addEventListener('click',()=>{
   if(!tk)return;const t=$('tkname').value.trim(),hr=$('tkhr').value||'';
   if(!t){$('tkmsg').textContent='Escribe el nombre de la tarea.';$('tkname').focus();return}
+  if(tk.d&&!tk.d.length){$('tkmsg').textContent='Elige al menos un día.';return}
   if(tk.own){
     const md=tk.med||(!tk.img&&tk.i==='remedio');
     const v=md?{t,s:tk.s,hr:'',mt:hr,med:1,i:tk.img?null:(tk.i||'remedio'),img:tk.img||null}:{t,s:tk.s,hr,i:tk.img?null:(tk.i||'estrella'),img:tk.img||null};
@@ -2206,7 +2286,7 @@ $('tkok').addEventListener('click',()=>{
     if(tk.img)e.img=tk.img;else if(tk.i&&tk.i!==b.i)e.i=tk.i;
     if(Object.keys(e).length)S.edit[tk.id]=e;else delete S.edit[tk.id];
   }
-  buildDEF();save();drawSet();render();tkClose();
+  buildDEF();if(tk.d)S.items[tk.id||S.cust[S.cust.length-1].id].days=tk.d.slice();if(tk.own)rtS=tk.s;save();drawSet();render();tkClose();
 });
 $('tkdel').addEventListener('click',e=>{
   const b=e.currentTarget;if(!tk||!tk.id)return;
@@ -2441,7 +2521,7 @@ function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');
   if(k==='tipo'){$('onbk').src=KI('k_curious');T='¿Qué tipo de rutina necesita '+nm+'?';
     B=`<div class="choice" id="onbc"><button data-v="nino" aria-pressed="${ob.kind==='nino'}">${svg('colegio','')}Niño o niña<small>Colegio, tareas, mochila</small></button><button data-v="bebe" aria-pressed="${ob.kind==='bebe'}">${svg('mamadera','')}Bebé<small>Mamadera, pañal, siesta, cuna</small></button></div>`}
   if(k==='modo'){$('onbk').src=KI('p_thinking');T='¿Qué toca ahora?';
-    B=`<div class="choice" id="onbc"><button data-v="col" aria-pressed="${ob.mode==='col'}">${svg('colegio','')}Período de clases<small>Colegio de lunes a viernes</small></button><button data-v="vac" aria-pressed="${ob.mode==='vac'}">${svg('vacaciones','')}Vacaciones<small>Más tiempo en casa</small></button></div><p class="hint2">Se puede cambiar cuando quieras en Ajustes para adultos.</p>`}
+    B=`<div class="choice" id="onbc"><button data-v="col" aria-pressed="${ob.mode==='col'}">${svg('colegio','')}Período de clases<small>Colegio de lunes a viernes</small></button><button data-v="vac" aria-pressed="${ob.mode==='vac'}">${svg('vacaciones','')}Vacaciones<small>Más tiempo en casa</small></button></div><p class="hint2">Se puede cambiar cuando quieras en la Zona de padres.</p>`}
   if(k==='citas'){$('onbk').src=KI('p_present');T='¿Tiene terapias o clases fijas?';const nc=ob.nc;
     B=`<p>Por ejemplo, fonoaudiología los miércoles a las 11:00. Toca el dibujo y se pone el nombre. Kirbu las anuncia y se pueden marcar como canceladas. Si no tiene, toca Siguiente.</p>
     ${ob.citas.map((c,j)=>`<div class="row">${svg(c.i,'')}<span class="nm">${esc(c.t)}<small>${c.d.map(w=>DN[w].slice(0,3)).join(', ')} · ${c.hr}</small></span><button class="btn2" data-rm="${j}">Quitar</button></div>`).join('')}
@@ -2620,10 +2700,102 @@ const tick=()=>{const k=dk(new Date());if(k!==today){today=k;S._miss=false;S._dm
 setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{tick();tickTimer()});
 render();
 /* después de recargar: seguir en la Zona de padres con el niño elegido, o ir a la sección que se tocó al salir */
-if(PADT){const w=padW;$('rpad').click();padW=w;gOpen()}
+if(PADT){const w=padW;$('rpad').click();padW=w;PSEC=PS[PADT.s]?PADT.s:'inicio';gOpen()}
 else{let v=null;try{v=sessionStorage.getItem('pp-ir');sessionStorage.removeItem('pp-ir')}catch(e){}if(v&&!PCUR.onb)padHome(v)}
 }
 </script>
+<style id="padres-nueva">
+/* Zona de padres: un inicio con botones grandes y una pantalla por tema */
+body[data-view=padres] .snow{display:none}
+.plan.wrap{max-width:1080px;margin:0 auto;padding-bottom:40px}
+.vhead{justify-content:flex-start!important;min-height:60px}
+.vhead h2{flex:1;display:flex;align-items:center;gap:12px;outline:0;overflow-wrap:anywhere}.vhead h2 svg{width:48px;height:48px;flex:none}
+body:not(.padok) .vhead .psb{display:none}
+.psb{border:3px solid #1B1420;background:#fff;color:#1B1420;border-radius:999px;padding:8px 20px;min-height:52px;font:900 17px/1 Nunito,sans-serif;flex:none}
+.psb span{font-size:24px;line-height:.6;vertical-align:-1px}.psb[hidden]{display:none}
+body.padok .pkids{border-width:3px;margin-top:12px}
+.pkids.fam .pchips{display:none}
+.pdash{display:block;margin:18px 0}
+.psec{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.psec[hidden]{display:none}
+.pslead{margin:0;font-size:17px;font-weight:800;color:#5C4E63;max-width:62ch}
+.psg{margin:10px 0 -4px;font:800 26px/1.1 'Baloo 2',Nunito,sans-serif!important}
+.phoy{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;align-items:center;background:#5A1A6E;color:#fff;border:3px solid #1B1420;border-radius:28px;padding:16px 22px}
+.phoy>img{width:120px;height:auto;grid-row:1/span 2}.phoy>div{align-self:end}.phoy>ul{align-self:start}.phoy ul:empty{display:none}.phoy:has(ul:empty)>div{grid-row:1/span 2;align-self:center}
+.phoy b.ln{display:block;font:800 28px/1.1 'Baloo 2',Nunito,sans-serif;overflow-wrap:anywhere}
+.phoy .tr{display:block;height:18px;border:2px solid #1B1420;border-radius:99px;background:#F4D8C2;overflow:hidden;margin:10px 0}.phoy .tr i{display:block;height:100%;background:#7FD6C9}
+.phoy ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px;font-weight:800;color:#FFF4EA}
+.phoy li{display:flex;align-items:center;gap:8px}.phoy li svg{width:34px;height:34px;flex:none}
+.ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ptiles button{border:3px solid #1B1420;border-radius:26px;padding:16px;background:var(--c);color:#1B1420;text-align:left;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;min-height:116px}
+.ptiles svg{width:76px;height:76px;background:#fff;border:2px solid #1B1420;border-radius:18px;padding:5px}
+.ptiles b,.plinks b{display:block;font:800 22px/1.1 'Baloo 2',Nunito,sans-serif}
+.ptiles small,.plinks small{display:block;font-size:15px;line-height:1.25;font-weight:800;color:#3D2F45;margin-top:4px;overflow-wrap:anywhere}
+.ptiles button:active,.plinks button:active,.psb:active{transform:scale(.98)}
+.plinks{background:#fff;border:3px solid #1B1420;border-radius:26px;overflow:hidden}
+.plinks button{width:100%;border:0;border-bottom:2px solid #EADCD0;background:none;color:#1B1420;text-align:left;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 18px;min-height:72px}
+.plinks button:last-child{border:0}.plinks svg{width:48px;height:48px}.plinks b{font-size:20px}.plinks small{color:#5C4E63;margin-top:1px}.plinks small.warn{color:#C62828}.plinks em{font:900 26px/1 Nunito,sans-serif;color:#5A1A6E}
+/* tarjetas y botones más tranquilos para el adulto */
+.plan .pcard{border-width:3px;padding:20px;gap:12px}.plan .pcard .pt{font:800 23px/1.15 'Baloo 2',Nunito,sans-serif}
+body[data-view=padres] :is(.plan,.set,.party) .btn2{border:2px solid #1B1420;box-shadow:none;background:#fff;color:#1B1420;font-size:16px;padding:8px 18px;min-height:48px}
+body[data-view=padres] :is(.plan,.set,.party) .btn2.dpdel,body[data-view=padres] #pperf .btn2{color:#C62828;border-color:#C62828}
+body[data-view=padres] :is(.plan,.set:not(.fiv)) .big{background:#5A1A6E!important;color:#fff;border:3px solid #1B1420;box-shadow:none;font-size:19px;padding:10px 26px;min-height:56px}
+body[data-view=padres] :is(.set,.party){border-width:3px;box-shadow:none}
+body[data-view=padres] .seg{width:100%}
+body[data-view=padres] .seg button{flex:1 1 auto;border:2px solid #1B1420;box-shadow:none;background:#fff;color:#1B1420;min-height:52px}
+body[data-view=padres] .seg button[aria-pressed=true]{background:#5A1A6E;color:#fff}
+body[data-view=padres] .chip{width:44px;height:44px;font-size:16px;border-radius:50%;border-color:#8B7C92}
+body[data-view=padres] .chip[aria-pressed=true]{border-color:#5A1A6E}
+body[data-view=padres] .addt{border-color:#5A1A6E;color:#5A1A6E;min-height:58px;font-size:17px}
+body[data-view=padres] .sw{width:64px;height:38px;background:#B9ABBD}body[data-view=padres] .sw::after{width:30px;height:30px;border-radius:50%}
+body[data-view=padres] .sw[aria-pressed=true]{background:#2FA89A}body[data-view=padres] .sw[aria-pressed=true]::after{left:30px}
+.plan :is(input:not([type=range]),select,textarea){font:800 17px Nunito,sans-serif;padding:10px 14px;border:2px solid #8B7C92;border-radius:14px;background:#fff;color:#1B1420;min-height:52px;flex:1 1 180px;width:100%}
+.plan input[type=range]{flex:1 1 180px;accent-color:#5A1A6E;min-height:44px}
+.plan .f{margin:0;font-weight:800}
+.fsw{justify-content:space-between;flex-wrap:nowrap!important}
+.plan .row{padding:12px 0}.plan .row:last-child{border-bottom:0}.plan .row .nm{font-size:18px}.plan .row .nm small{font-size:15px}
+.plan .pcard>:is(.big,.btn2){align-self:flex-start}
+.pfoto{display:flex;align-items:center;gap:18px}.pfoto .kav{width:92px;height:92px;font-size:42px;font-style:normal;color:#1B1420}
+.plan .pcard details{border:0!important;box-shadow:none!important;background:none;padding:0;border-radius:0}
+body[data-view=padres] .set :is(input:not([type=range]),select){background:#fff;border-color:#8B7C92}
+/* rutina */
+.rtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rtabs button{display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid #1B1420;border-radius:20px;background:#fff;color:#1B1420;min-height:68px;padding:6px;font:800 21px/1 'Baloo 2',Nunito,sans-serif}
+.rtabs svg{width:44px;height:44px;flex:none}.rtabs button[aria-pressed=true]{background:#5A1A6E;color:#fff}
+.rthead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rt{display:flex;align-items:center;gap:12px;border-bottom:2px solid #EADCD0;min-height:80px}
+.rtb{flex:1;border:0;background:none;color:#1B1420;text-align:left;display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;min-height:76px}
+.rtb svg{width:60px;height:60px}.rtb b{display:block;font-size:19px;font-weight:900;line-height:1.15;overflow-wrap:anywhere}.rtb small{display:block;margin-top:2px}
+.rtb em{font-style:normal;font-weight:900;font-size:15px;color:#5A1A6E;text-decoration:underline}
+.rt.off .rtb>:is(svg,span){opacity:.5}
+.rt .mv{display:flex;gap:8px}.rt .mv button{width:52px;height:52px;border:2px solid #1B1420;border-radius:14px;background:#fff;color:#1B1420;font-size:18px;padding:0}.rt .mv button:disabled{opacity:.25}
+/* mochila */
+.pkds{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pkds button,.pkis button{border:3px solid #D9C9CF;border-radius:20px;background:#fff;color:#1B1420;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;font:900 16px/1.15 Nunito,sans-serif;text-align:center;position:relative;overflow-wrap:break-word;hyphens:auto}
+.pkds svg{width:60px;height:60px}.pkds button[aria-pressed=true]{border-color:#1B1420;background:#FFC93C}.pkds button[aria-pressed=true] small{color:#3D2F45}
+.pkis{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}.pkis svg{width:56px;height:56px}
+.pkis button[aria-pressed=true]{border-color:#1B7F73;background:#DDF4F0}.pkis button[aria-pressed=true]::after{content:"✓";position:absolute;top:-8px;right:-6px;width:30px;height:30px;border-radius:50%;background:#1B7F73;color:#fff;font:900 18px/30px Nunito,sans-serif}
+#packset .pt{margin-top:8px}
+#citaset .row .seg{width:auto}
+.pcard .bkold textarea{width:100%;margin-top:8px}
+.plan details summary{font-weight:900;min-height:44px;display:flex;align-items:center;cursor:pointer;color:#5A1A6E;text-decoration:underline}
+.pfeel .fd{border-bottom:2px solid #EADCD0;padding-bottom:8px}.pfeel .fd:last-child{border:0}.pfeel .fd b{flex:1}.pfeel .fd span{flex-direction:column;width:58px;text-align:center}.pfeel .fd i{margin:0!important}
+@media (min-width:900px){[data-ps=semana]>:nth-child(2){grid-column:2;grid-row:1/span 2}[data-ps=semana]{grid-template-rows:auto 1fr}.psec.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#filist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}}
+@media (max-width:1000px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:759px){
+  .vhead{padding-top:14px!important;gap:10px!important}.vhead h2{font-size:26px!important}.vhead h2 svg{width:38px;height:38px}
+  .psb{padding:6px 14px;min-height:48px;font-size:16px}
+  .phoy{grid-template-columns:84px minmax(0,1fr);padding:14px;gap:4px 14px}.phoy>img{width:84px;grid-row:1}.phoy>div{align-self:center}.phoy b.ln{font-size:22px}.phoy ul{grid-column:1/-1;font-size:16px}
+  .ptiles{gap:10px}.ptiles button{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;align-content:start;align-items:start}.ptiles svg{width:64px;height:64px}.ptiles b{font-size:19px}.ptiles small{font-size:14px}
+  .plinks button{padding:10px 14px}
+  .plan .pcard{padding:16px 14px;border-radius:24px}
+  .rtabs{gap:6px}.rtabs button{flex-direction:column;gap:2px;font-size:17px;padding:8px 2px}.rtabs svg{width:38px;height:38px}
+  .rtb{grid-template-columns:52px minmax(0,1fr);gap:10px}.rtb svg{width:52px;height:52px}.rtb em{display:none}.rtb b{font-size:17px}
+  .pkds{grid-template-columns:repeat(3,minmax(0,1fr))}.pkds button,.pkis button{font-size:13px!important;padding:10px 3px!important}.pkds svg{width:48px;height:48px}
+  .pkis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body[data-view=padres] .chip{width:40px;height:40px}
+  .plan .pcard>.big{align-self:stretch}
+}
+</style>
 <style>
 /* Pantalla fija y adaptable: la app no se arrastra hacia los lados, no rebota y no se amplía.
    Solo hay scroll vertical cuando el contenido no cabe. */
