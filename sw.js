@@ -1,7 +1,7 @@
 /* PictoPet · modo sin conexión
    Guarda la app, Kirbu y los pictogramas en el dispositivo para que abra sin internet.
    Si agregas archivos nuevos (pictogramas, poses), súmalos a ARCHIVOS y sube la VERSION. */
-const VERSION='pictopet-v2';
+const VERSION='pictopet-v3-fiestas';
 const ARCHIVOS=[
 "./",
 "index.html",
@@ -77,6 +77,13 @@ const ARCHIVOS=[
 "pictos/musicoterapia.svg",
 "pictos/equinoterapia.svg",
 "pictos/hidroterapia.svg",
+"pictos/gente.svg",
+"pictos/cena_familia.svg",
+"pictos/doce.svg",
+"pictos/fuegos.svg",
+"pictos/protector.svg",
+"pictos/viejito.svg",
+"pictos/regalos.svg",
 "pictos/gorro.svg",
 "pictos/jardin.svg",
 "pictos/juguete.svg",
