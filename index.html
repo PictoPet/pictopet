@@ -219,22 +219,6 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 
 <style>
 .plan{padding-top:22px;padding-bottom:40px;user-select:text;-webkit-user-select:text}
-.plan details{background:var(--card);border-radius:22px;border:2px solid var(--line);margin-bottom:14px}
-.plan summary{cursor:pointer;padding:16px 18px;font:900 20px Nunito,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
-.plan summary::after{content:"+";font-size:26px;line-height:1}
-.plan details[open] summary::after{content:"–"}
-.pb{padding:0 18px 18px;max-width:780px}
-.pb h3{font-size:18px;margin:18px 0 6px}
-.pb p{font-weight:600;font-size:16px}
-.steps{display:grid;gap:6px;margin:8px 0}
-.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
-.st i{font-style:normal;font-weight:900;background:var(--c);color:#1d2040;border-radius:10px;text-align:center;padding:6px 0;font-size:14px}
-.st span{font-weight:600;font-size:16px}
-.rot{display:grid;gap:8px;margin-top:8px}
-.rot div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
-.rot b{font-weight:900;background:var(--bg);border-radius:10px;text-align:center;padding:4px 0}
-.rot span{font-size:16px;font-weight:600}
-.tip{background:color-mix(in srgb,var(--star) 22%,var(--card));border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
 </style>
 <section class="calma wrap" aria-label="Calma">
   <div class="cgrid">
@@ -279,50 +263,6 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
       <button class="pedit pout" id="pout">Salir de la zona de padres</button>
     </div>
   </div>
-  <details>
-    <summary>Para adultos: plan de lectura (mañana)</summary>
-    <div class="pb">
-      <p>Unos 20 minutos después del desayuno, siempre en el mismo lugar y con el mismo orden. Si todavía no lee del todo, la meta es disfrutar los libros y reconocer palabras, no "leer bien".</p>
-      <h3>Cada día, los mismos 4 pasos</h3>
-      <div class="steps" style="--c:#ffd166">
-        <div class="st"><i>2 min</i><span><b>Elegir.</b> Le ofreces dos libros y escoge uno. Elegir le da control y le baja la ansiedad.</span></div>
-        <div class="st"><i>8 min</i><span><b>Leer juntos.</b> Tú lees en voz alta y sigue la lectura con el dedo. Detente en los dibujos: "¿Qué ves aquí?"</span></div>
-        <div class="st"><i>5 min</i><span><b>Su parte.</b> Busca en la página una palabra conocida o lee una frase corta y repetida.</span></div>
-        <div class="st"><i>5 min</i><span><b>Dibujar.</b> Dibuja lo que más le gustó del cuento. Si le gusta dibujar, une las dos cosas.</span></div>
-      </div>
-      <h3>Una idea distinta para cada día</h3>
-      <div class="rot">
-        <div><b>Lun</b><span>Cuento corto con muchas imágenes. Busca 3 veces la misma palabra (por ejemplo "gato").</span></div>
-        <div><b>Mar</b><span>Palabras del día: 3 tarjetas con una palabra y su dibujo. Las lee, las separa en sílabas con aplausos y las busca en el libro.</span></div>
-        <div><b>Mié</b><span>Si ese día hay terapia u otra cita, hazlo corto: relee su libro favorito. Lo conocido tranquiliza.</span></div>
-        <div><b>Jue</b><span>Cuento nuevo. Antes de la última página, le preguntas: "¿Qué crees que pasa?" Responde con un dibujo.</span></div>
-        <div><b>Vie</b><span>Le "lee" el cuento a un peluche o a ti, contándolo con los dibujos. Así practica contar historias.</span></div>
-      </div>
-      <p class="tip">Libros que suelen funcionar: los de frases que se repiten, los de su tema favorito y los "lee conmigo" de letra grande. Si un día no quiere, basta con 5 minutos mirando imágenes: lo importante es no saltarse el momento de lectura.</p>
-    </div>
-  </details>
-  <details>
-    <summary>Para adultos: actividad con números (tarde, 30 min)</summary>
-    <div class="pb">
-      <p>Treinta minutos con un temporizador visible (la tarjeta "Números" trae uno). Así sabe cuándo termina y que después viene dibujar. Usa objetos de verdad: bloques, porotos, monedas, dados. Adapta el nivel a lo que hace en el colegio.</p>
-      <h3>Los 30 minutos, siempre en el mismo orden</h3>
-      <div class="steps" style="--c:#2ec4b6">
-        <div class="st"><i>5 min</i><span><b>Calentar.</b> Contar en voz alta saltando de 2 en 2, de 5 en 5 o de 10 en 10, aplaudiendo o saltando.</span></div>
-        <div class="st"><i>15 min</i><span><b>Actividad del día</b> (lista de abajo), con objetos primero y en papel después.</span></div>
-        <div class="st"><i>5 min</i><span><b>Dibujar los números.</b> Dibuja el problema que resolvió (por ejemplo, 3 platos con 4 galletas).</span></div>
-        <div class="st"><i>5 min</i><span><b>Cerrar.</b> Juego corto con dados y marcar la tarjeta como lograda.</span></div>
-      </div>
-      <h3>Una actividad distinta para cada día</h3>
-      <div class="rot">
-        <div><b>Lun</b><span>Liviano si ese día hay una cita: sumas con bloques o porotos y lanzar dos dados para sumarlos.</span></div>
-        <div><b>Mar</b><span>A la tiendita: con monedas de verdad, "compra" juguetes con precio y calcula el vuelto (restas).</span></div>
-        <div><b>Mié</b><span>Tablas del 2, 5 y 10 con grupos: arma grupos con objetos, cuenta los saltos y dibuja la tabla.</span></div>
-        <div><b>Jue</b><span>Medir y comparar: ¿qué es más largo? Usa una regla, cuenta pasos y ordena de menor a mayor.</span></div>
-        <div><b>Vie</b><span>La hora: un reloj de papel con los horarios de su día ("a las 4 vamos a la plaza"). Termina con un juego de mesa con dado.</span></div>
-      </div>
-      <p class="tip">Si se frustra, vuelve a lo concreto (objetos) y baja la dificultad. Termina siempre con algo que le salga bien, para que se quede con la sensación de logro.</p>
-    </div>
-  </details>
 </section>
 
 <style>
@@ -783,7 +723,6 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .pcard small{color:var(--soft);font-weight:800;font-size:15px}
 .pedit{background:#5A1A6E;color:#fff;border:0;border-radius:20px;padding:18px;font-weight:900;font-size:20px;min-height:64px}
 .pedit.pout{background:var(--card);color:var(--ink);border:3px solid var(--line)}
-body[data-view=padres]:not(.padok) .plan details{display:none}
 body.padok .gate{display:none}
 body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
 .rail .logo{display:block;width:auto;min-height:0;border:0;background:none;color:inherit;padding:4px;white-space:nowrap;font:900 22px/1 Nunito,sans-serif}
@@ -1984,7 +1923,6 @@ $('tkdel').addEventListener('click',e=>{
   buildDEF();save();drawSet();render();tkClose();
 });
 
-if(BB)document.querySelectorAll('.plan details').forEach(d=>d.hidden=true);
 
 /* ===== ¿Cómo me siento? ===== */
 const FC={feliz:['Feliz','#FFC93C'],triste:['Triste','#6CC4EE'],rabia:['Con rabia','#FF8F4C'],miedo:['Con miedo','#C9A7E8'],nervios:['Con nervios','#7FD6C9'],sueno:['Con sueño','#F4D8C2'],calma:['Tranquilidad','#8ACB6E'],sorpresa:['Sorpresa','#F7A8C4']};
