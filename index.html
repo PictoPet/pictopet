@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="PictoPet">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FFF1E4">
-<title>PictoPet con Kirbu (prueba)</title>
+<title>PictoPet</title>
 <meta name="claude:search" content="Tablero de rutinas diarias con pictogramas para niños, pensado para tablet. El niño elige si hoy toca colegio, casa o vacaciones, toca cada pictograma al terminar una tarea, junta puntos del mes para un premio y cuida una mascota virtual que crece con sus logros. Tiene temas por mes (Navidad, Halloween, cumpleaños, Fiestas Patrias), temporizador visual, voz y un plan de actividades para adultos. Parecido a una agenda visual, tabla de recompensas o tamagotchi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
@@ -273,7 +273,8 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
   </div>
 </section>
 <section class="plan wrap" aria-label="Plan para adultos">
-  <div class="vhead"><h2>Zona de padres</h2><div class="pchips" id="pchips"></div></div>
+  <div class="vhead"><h2>Zona de padres</h2></div>
+  <div class="pkids" id="pkids"><p id="pkl" aria-live="polite"></p><div class="pchips" id="pchips" role="group" aria-label="Elegir a quién ver y editar"></div></div>
   <div class="gate" id="gate"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b id="gt" aria-live="polite">Solo para adultos</b><p id="gq" aria-live="polite"></p><div class="gdots" id="gdots" role="img"><i></i><i></i><i></i><i></i></div><p class="gbad" id="gbad" role="alert" hidden></p><div class="gans" id="gans"></div><button class="glink" type="button" id="gfor">Olvidé mi contraseña</button><button class="glink" type="button" id="gback">Volver</button></div>
   <div class="pdash" id="pdash" hidden>
     <div class="pcol">
@@ -322,7 +323,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
       <div class="pcard"><b class="pt">Cómo se ha sentido</b><div class="pfeel" id="pfeel"></div><small>Lo que marca en Mi día en la mañana, la tarde y la noche, últimos 7 días.</small></div>
       <button class="pedit" id="rset">Editar rutinas y pictogramas</button>
       <button class="pedit pout" type="button" id="gchg">Cambiar contraseña</button>
-      <div class="pcard"><b class="pt">Perfiles</b><div id="pperf"></div><small>Se pueden tener hasta dos perfiles. Al eliminar uno se borra también todo lo que tiene guardado.</small></div>
+      <div class="pcard"><b class="pt">Perfiles</b><div id="pperf"></div><small>Los perfiles y la contraseña son para toda la familia. Se pueden tener hasta dos perfiles. Al eliminar uno se borra también todo lo que tiene guardado.</small></div>
       <button class="pedit pout" id="pout">Salir de la zona de padres</button>
     </div>
   </div>
@@ -847,6 +848,17 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .pchips{display:flex;gap:10px;flex-wrap:wrap}
 .pchips button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 20px;font-weight:900;font-size:17px;min-height:48px}
 .pchips button[aria-pressed=true]{background:#1B1420;color:#fff;border-color:#1B1420}
+.pchips button{display:flex;align-items:center;gap:10px;padding:6px 20px 6px 6px;min-height:60px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.pchips .kav{border-color:#1B1420;color:#1B1420}.pchips button[aria-pressed=true] .kav{border-color:#fff}
+/* a quién se está viendo y editando: queda fijo arriba mientras se baja por la Zona de padres */
+.pkids{display:none}
+body.padok .pkids{display:flex;position:sticky;top:0;z-index:4;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;margin-top:16px;padding:12px 18px;background:#FFC93C;color:#1B1420;border:4px solid #1B1420;border-radius:24px}
+body:not([data-view=padres]) .pkids{display:none!important}
+.pkids p{margin:0;font-size:19px;font-weight:800;overflow-wrap:anywhere}.pkids p b{font-weight:900}
+.pkt{display:inline-flex;align-items:center;gap:8px;margin:4px 0 8px;padding:4px 16px 4px 4px;border:3px solid #1B1420;border-radius:999px;background:#FFC93C;color:#1B1420;font:900 16px/1.2 Nunito,sans-serif;max-width:100%;overflow-wrap:anywhere}
+.pkt[hidden]{display:none}
+.pkt .kav{width:34px;height:34px;font-size:17px}
+@media (max-width:759px){body.padok .pkids{padding:8px 10px;gap:6px;border-width:3px;border-radius:20px}.pkids p{font-size:16px;flex:1 1 100%}.pchips{gap:8px;width:100%}.pchips button{flex:1 1 0;min-width:0;min-height:52px;font-size:16px;padding:4px 10px 4px 4px;gap:8px}.pchips .kav{width:38px;height:38px;font-size:19px}}
 .gate{max-width:520px;margin:40px auto;background:var(--card);border:3px solid var(--ol);border-radius:32px;padding:32px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .gate svg{width:68px;height:68px}.gate b{font-size:26px}.gate p{margin:0;font-size:19px;color:var(--soft)}
 .gans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
@@ -861,7 +873,7 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .pcard .pt{font-size:19px}
 #pperf .row b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:18px}
 #pperf .row i{width:48px;height:48px;flex:none;border-radius:50%;border:3px solid #1B1420;display:grid;place-items:center;font:800 22px/1 'Baloo 2',Nunito,sans-serif;color:#1B1420}
-#dpno{background:#7FD6C9;color:#1B1420}
+#dpno,#pkno{background:#7FD6C9;color:#1B1420}
 #pperf .btn2,.btn2.dpdel{color:#C62828;border-color:#C62828}
 .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pstats div{display:flex;flex-direction:column}.pstats strong{font:800 38px/1 'Baloo 2',Nunito,sans-serif}.pstats span{font-size:15px;color:var(--soft);font-weight:800}
@@ -1083,6 +1095,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   <div id="obody"></div>
 </div></div>
 <div class="ov" id="ovDelP"><div class="party" role="dialog" aria-labelledby="dptitle" aria-describedby="dptext"><h2 id="dptitle"></h2><p id="dptext"></p><p class="hint2" id="dpmsg" style="color:#C62828;font-weight:800" aria-live="polite"></p><div class="tacts"><button class="big" id="dpno">Cancelar</button><button class="btn2 dpdel" id="dpyes">Sí, eliminar</button></div></div></div>
+<div class="ov" id="ovPk"><div class="party" role="dialog" aria-labelledby="pktitle" aria-describedby="pktext"><h2 id="pktitle"></h2><p id="pktext"></p><div class="tacts"><button class="big" id="pkno">Seguir editando</button><button class="btn2 dpdel" id="pkyes">Salir sin guardar</button></div></div></div>
 <div class="ov" id="ovUn"><div class="party"><div class="pic" id="unpic"></div><h2 id="untitle"></h2><p id="untext">Si no lo hiciste, lo quitamos.</p><div class="tacts"><button class="big" id="unyes">Sí, lo hice</button><button class="big" id="unno">No lo hice</button></div></div></div>
 <div class="ov" id="ovCita"><div class="party"><div class="pic" id="cipic"></div><h2 id="cititle"></h2><p id="citext"></p><div class="tacts"><button class="big" id="ciyes">Sí, hay</button><button class="big" id="cino">No, se canceló</button></div><div class="tacts"><button class="btn2" id="ciclose">Cerrar</button></div></div></div>
 <div class="ov" id="ovName"><div class="party"><div class="pic" id="nmpic"></div><h2>¿Cómo se llama tu mascota?</h2><input id="nmin" maxlength="16" aria-label="Nombre de la mascota"><div class="sugg" id="nmsug"></div><div class="tacts"><button class="big" id="nmok">Guardar</button><button class="btn2" id="nmx">Cancelar</button></div></div></div>
@@ -1458,7 +1471,13 @@ const STG=[0,5,30,80,160],SN=['Apagado','Versión 1.0','Versión 2.0','Versión 
 let RESTORING=false;const BKKEY='pictopet-ultimo-respaldo';
 const PKEY='pictopet-perfiles-v1';let PR=null;try{PR=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 if(!PR||!Array.isArray(PR.list)||!PR.list.length){let o=null;try{o=JSON.parse(localStorage.getItem('rutina-rafaela-v1'))}catch(e){}PR=o&&typeof o==='object'?{list:[{id:'p1',name:o.name||'Rafaela',k:'rutina-rafaela-v1'}],cur:'p1'}:{list:[{id:'p1',name:'',k:'rutina-p1-v1',onb:1}],cur:'p1'}}
-const PCUR=PR.list.find(p=>p.id===PR.cur)||PR.list[0];
+if(!PR.list.some(p=>p.id===PR.cur))PR.cur=PR.list[0].id;
+/* PR.cur es el niño que está usando la app. PCUR es el que está cargado: casi siempre el mismo, pero en la Zona de padres
+   el adulto puede elegir a otro. Ese pase (pp-pad) se usa una sola vez al recargar, así cada niño se carga y se guarda por
+   separado y, si la app se cierra, vuelve a abrir con el niño que la estaba usando */
+let PADT=null;try{PADT=JSON.parse(sessionStorage.getItem('pp-pad'));sessionStorage.removeItem('pp-pad')}catch(e){}
+if(!PADT||!(Date.now()-PADT.t<2e4)||!PR.list.some(p=>p.id===PADT.id&&!p.onb))PADT=null;
+const PCUR=PR.list.find(p=>p.id===(PADT?PADT.id:PR.cur));
 const savePR=()=>{if(RESTORING)return;try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}};savePR();
 const KEY=PCUR.k;
 let S=null;
@@ -1871,8 +1890,8 @@ let b2=null;
 document.body.dataset.view='dia';
 $('rail').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.id==='rpad')return;document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=b;setView(b.dataset.v)});
 document.querySelectorAll('#rail [data-v]').forEach(b=>b.removeAttribute('aria-current'));
-b2=document.querySelector('#rail [data-v=dia]');setView('dia');
-if(location.hash==='#kirbu'){b2=document.querySelector('#rail [data-v=kirbu]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('kirbu')}
+b2=document.querySelector('#rail [data-v=dia]');setView('dia');if(PADT)setView('padres');
+else if(location.hash==='#kirbu'){b2=document.querySelector('#rail [data-v=kirbu]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('kirbu')}
 $('rsal').addEventListener('click',openOut);
 $('mini').addEventListener('click',()=>showWel());
 $('rset').addEventListener('click',openSet);
@@ -1899,7 +1918,7 @@ function gDone(){const v=gV;
   gOpen();say(ok?'Contraseña guardada.':'No se pudo guardar la contraseña en este dispositivo.')}
 function gKey(n){if(gBusy)return;if(n==='x')gV=gV.slice(0,-1);else if(gV.length<4)gV+=n;$('gbad').hidden=true;gDots();if(gV.length===4){gBusy=true;setTimeout(()=>{if(gBusy)gDone()},180)}}
 function drawDash(){try{drawFeelDash();drawCitas();drawSq();drawDz()}catch(e){}
-  $('pchips').innerHTML=PR.list.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===PCUR.id}">${esc(p.name)}</button>`).join('');
+  drawPk();
   const now=new Date();let full=0,got=0;const sx={m:[0,0],t:[0,0],n:[0,0]};
   for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=dk(d),l=forDay(d.getDay(),k),dn=S.log[k]||[];got+=dn.length;if(l.length&&l.every(x=>dn.includes(x.id)))full++;l.forEach(x=>{if(sx[x.s]){sx[x.s][1]++;if(dn.includes(x.id))sx[x.s][0]++}})}
   $('pstats').innerHTML=`<div><strong>${got}</strong><span>logros</span></div><div><strong>${full}</strong><span>días completos</span></div><div><strong>${S.pet.xp}</strong><span>cuidados a ${esc(S.pet.name)}</span></div>`;
@@ -1915,15 +1934,40 @@ $('gchg').addEventListener('click',()=>{gChg=true;document.body.classList.remove
 document.addEventListener('keydown',e=>{if(document.body.dataset.view!=='padres'||document.body.classList.contains('padok')||document.querySelector('.ov.on')||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key))gKey(e.key);else if(e.key==='Backspace')gKey('x')});
 $('bedm').addEventListener('click',()=>{S.bed=Math.max(19,(S.bed||21)-1);save();drawDash();renderPet()});
 $('bedp').addEventListener('click',()=>{S.bed=Math.min(22,(S.bed||21)+1);save();drawDash();renderPet()});
-$('pout').addEventListener('click',()=>{document.body.classList.remove('padok');b2=document.querySelector('#rail [data-v=dia]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('dia')});
-$('pchips').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)pickProf(b.dataset.p)});
+/* una sola Zona de padres para todos: arriba se elige a quién ver y editar */
+let padW=!!(PADT&&PADT.w);/* se entró desde la bienvenida, sin elegir niño */
+const pkAv=p=>`<i class="kav" style="${avBg(p,PR.list.indexOf(p))};font-style:normal">${avTx(p)}</i>`;
+function drawPk(){const l=PR.list.filter(p=>!p.onb);
+  $('pkl').innerHTML=PCUR.onb?'':'Estás viendo y editando a <b>'+esc(PCUR.name)+'</b>';
+  $('pchips').innerHTML=l.length>1?l.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${p===PCUR}">${pkAv(p)}<span>${esc(p.name)}</span></button>`).join(''):'';
+  ['ovSet','ovSq','ovFe','ovTask'].forEach(id=>{const h=$(id).querySelector('h2');let t=$(id).querySelector('.pkt');if(!t){t=document.createElement('div');t.className='pkt';h.after(t)}t.hidden=!!PCUR.onb;t.innerHTML=pkAv(PCUR)+'<span>Para '+esc(PCUR.name)+'</span>'})}
+const padPass=id=>{try{sessionStorage.setItem('pp-pad',JSON.stringify({id,t:Date.now(),w:padW}));return true}catch(e){return false}};
+/* si hay una cita o una desregulación a medio anotar, pregunta antes de perderla */
+let pkGo=null;
+function padAsk(go){const n=!$('cform').hidden?'una cita':!$('dzform').hidden?'una desregulación':'';if(!n||!document.body.classList.contains('padok'))return go();
+  pkGo=go;$('pktitle').textContent='Falta guardar';$('pktext').textContent='Tienes '+n+' de '+PCUR.name+' sin guardar. Si sales ahora, se pierde.';$('ovPk').classList.add('on');$('pkno').focus()}
+$('pkno').addEventListener('click',()=>{pkGo=null;$('ovPk').classList.remove('on')});
+$('pkyes').addEventListener('click',()=>{const g=pkGo;pkGo=null;$('ovPk').classList.remove('on');$('cfx').click();$('dzx').click();if(g)g()});
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.dataset.p===PCUR.id||!document.body.classList.contains('padok'))return;
+  padAsk(()=>{save();if(padPass(b.dataset.p))location.reload();else say('No se pudo cambiar de niño en este dispositivo.')})});
+/* al salir vuelve el niño que estaba usando la app; si se entró desde la bienvenida, se pregunta quién va a jugar */
+function padLeave(v){padAsk(()=>{const ask=padW&&PR.list.filter(p=>!p.onb).length>1,other=PCUR.id!==PR.cur;padW=false;
+  if(other){save();try{if(ask)sessionStorage.removeItem('pp-wel');else sessionStorage.setItem('pp-ir',v)}catch(e){}location.reload();return}
+  padHome(ask?'dia':v);if(ask)showWel()})}
+function padHome(v){padW=false;document.body.classList.remove('padok');const b=document.querySelector('#rail [data-v=dia]');if(v==='salir'){b.click();$('rsal').click()}else (document.querySelector('#rail [data-v='+v+']')||b).click()}
+$('pout').addEventListener('click',()=>padLeave('dia'));
+$('rail').addEventListener('click',e=>{const b=e.target.closest('#rsal,button[data-v]');if(!b||b.id==='rpad'||document.body.dataset.view!=='padres'||(PCUR.id===PR.cur&&!padW))return;
+  e.stopPropagation();padLeave(b.id==='rsal'?'salir':b.dataset.v)},true);
+$('rpad').addEventListener('click',()=>{if(PCUR.id===PR.cur)padW=false});
+$('sclose').addEventListener('click',()=>{if(document.body.dataset.view==='padres'){drawDash();drawPf()}});
+$('nombre').addEventListener('input',()=>setTimeout(drawPk,0));
 /* bienvenida y perfiles */
 const PC=['#E85281','#7FD6C9','#FFC93C','#A99BFF','#FF8A65'];
 const avBg=(p,i)=>p.img?`background:${PC[i%PC.length]} url(${p.img}) center/cover`:`background:${PC[i%PC.length]}`;
 const avTx=p=>p.img?'':esc(p.name.trim().charAt(0).toUpperCase()||'?');
 /* máximo de perfiles (niños y bebés). Si ya había más, o un respaldo trae más, se conservan todos y solo no se puede sumar otro */
 const MAXP=2,canAddP=()=>PR.list.filter(p=>!p.onb).length<MAXP;
-function drawWel(){$('profs').innerHTML=PR.list.filter(p=>!p.onb).map((p,i)=>`<div class="pwr"><button class="prof${p.id===PCUR.id?' on':''}" data-p="${p.id}"><i style="${avBg(p,i)}">${avTx(p)}</i>${esc(p.name)}</button><button class="pcam" data-ph="${p.id}" aria-label="Poner foto o dibujo de ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>`).join('')+(canAddP()?`<button class="prof add" id="padd"><i>+</i>Agregar perfil</button>`:'')}
+function drawWel(){$('profs').innerHTML=PR.list.filter(p=>!p.onb).map((p,i)=>`<div class="pwr"><button class="prof${p.id===PR.cur?' on':''}" data-p="${p.id}"><i style="${avBg(p,i)}">${avTx(p)}</i>${esc(p.name)}</button><button class="pcam" data-ph="${p.id}" aria-label="Poner foto o dibujo de ${esc(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>`).join('')+(canAddP()?`<button class="prof add" id="padd"><i>+</i>Agregar perfil</button>`:'')}
 /* eliminar un perfil con todos sus registros (Zona de padres) */
 let dpId=null;
 function drawPf(){$('pperf').innerHTML=PR.list.map((p,i)=>p.onb?'':`<div class="row"><i style="${avBg(p,i)}">${avTx(p)}</i><b>${esc(p.name)}</b><button class="btn2" data-del="${p.id}" aria-label="Eliminar el perfil de ${esc(p.name)}">Eliminar</button></div>`).join('')}
@@ -1931,17 +1975,17 @@ $('pperf').addEventListener('click',e=>{const b=e.target.closest('[data-del]'),p
 $('dpno').addEventListener('click',()=>{dpId=null;$('ovDelP').classList.remove('on')});
 $('dpyes').addEventListener('click',()=>{const p=PR.list.find(x=>x.id===dpId);if(!p)return;
   let list=PR.list.filter(x=>x!==p);if(!list.length){const id='p'+Date.now();list=[{id,name:'',k:'rutina-'+id+'-v1',onb:1}]}
-  const mine=p===PCUR,nx={...PR,list,cur:mine?list[0].id:PR.cur};
+  const mine=p===PCUR,nx={...PR,list,cur:list.some(x=>x.id===PR.cur)?PR.cur:list[0].id};
   try{localStorage.setItem(PKEY,JSON.stringify(nx));localStorage.removeItem(p.k)}catch(err){$('dpmsg').textContent='No se pudo eliminar. Inténtalo de nuevo.';return}
   dpId=null;$('ovDelP').classList.remove('on');
   if(mine){RESTORING=true;try{sessionStorage.removeItem('pp-wel')}catch(e){}location.reload();return}
-  PR.list=list;drawDash();drawPf();drawKav();say('Perfil eliminado.')});
+  PR.list=list;PR.cur=nx.cur;drawDash();drawPf();drawKav();say('Perfil eliminado.')});
 function showWel(){drawWel();$('addp').hidden=true;$('ovWel').classList.add('on')}
-function pickProf(id){if(PCUR.onb&&id===PCUR.id)return;try{sessionStorage.setItem('pp-wel','1')}catch(e){}if(id===PCUR.id){$('ovWel').classList.remove('on');say('¡Hola, '+S.name+'!');return}PR.cur=id;savePR();location.reload()}
+function pickProf(id){if(PCUR.onb&&id===PCUR.id)return;try{sessionStorage.setItem('pp-wel','1')}catch(e){}if(id===PCUR.id){PR.cur=id;savePR();$('ovWel').classList.remove('on');if(document.body.dataset.view==='padres')padHome('dia');say('¡Hola, '+S.name+'!');return}PR.cur=id;savePR();location.reload()}
 $('profs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='padd'){$('ovWel').classList.remove('on');openOnb(!!PCUR.onb);return;phNew=null;$('addph').style.backgroundImage='';$('addph').classList.remove('has');$('addp').hidden=false;$('addn').value='';$('addn').focus();return}pickProf(b.dataset.p)});
 $('addp').addEventListener('submit',e=>{e.preventDefault();const n=$('addn').value.trim();if(!n||!canAddP())return;const id='p'+Date.now();PR.list.push(Object.assign({id,name:n,k:'rutina-'+id+'-v1'},phNew?{img:phNew}:{}));phNew=null;savePR();pickProf(id)});
 $('addx').addEventListener('click',()=>{$('addp').hidden=true});
-$('wadult').addEventListener('click',()=>{try{sessionStorage.setItem('pp-wel','1')}catch(e){}$('ovWel').classList.remove('on');if(getComputedStyle($('rail')).display!=='none')openPadres();else say('Mantén presionado el botón Adultos.')});
+$('wadult').addEventListener('click',()=>{try{sessionStorage.setItem('pp-wel','1')}catch(e){}$('ovWel').classList.remove('on');$('rpad').click();padW=true});
 $('rlogo').addEventListener('click',showWel);
 function drawKav(){const i=Math.max(0,PR.list.findIndex(p=>p.id===PCUR.id));['rkav','hkav'].forEach(id=>{const e=$(id);e.textContent=PCUR.img?'':(S.name||PCUR.name||'?').trim().charAt(0).toUpperCase()||'?';e.style.cssText=avBg(PCUR,i)})}
 drawKav();['rkid','kidsw'].forEach(id=>$(id).addEventListener('click',showWel));
@@ -1976,7 +2020,7 @@ $('profs').addEventListener('click',e=>{const b=e.target.closest('.pcam');if(!b)
 $('addph').addEventListener('click',()=>{phFor='new';$('phin').click()});
 $('phin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;readPh(f,url=>{if(phFor==='new'){phNew=url;$('addph').style.backgroundImage=`url(${url})`;$('addph').classList.add('has');return}const p=PR.list.find(x=>x.id===phFor);if(!p)return;p.img=url;savePR();drawWel();drawKav();if(p===PCUR)renderPet();say('¡Qué linda foto!')})});
 let welSeen=null;try{welSeen=sessionStorage.getItem('pp-wel')}catch(e){}
-if(!welSeen)showWel();
+if(!welSeen&&!PADT)showWel();
 try{if(sessionStorage.getItem('pp-set')){sessionStorage.removeItem('pp-set');setTimeout(openSet,0)}}catch(e){}
 
 
@@ -2048,7 +2092,7 @@ $('list').addEventListener('click',e=>{
 });
 $('modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();drawSet();render()});
 $('voz').addEventListener('click',()=>{S.sound=!S.sound;save();drawSet()});
-$('tipo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.kind)return;S.kind=b.dataset.k;save();try{sessionStorage.setItem('pp-wel','1');sessionStorage.setItem('pp-set','1')}catch(err){}location.reload()});
+$('tipo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===S.kind)return;S.kind=b.dataset.k;save();try{sessionStorage.setItem('pp-wel','1');sessionStorage.setItem('pp-set','1')}catch(err){}if(document.body.dataset.view==='padres')padPass(PCUR.id);location.reload()});
 $('nombre').addEventListener('input',e=>{S.name=e.target.value.trim()||PCUR.name||S.name;save();render()});
 $('tema').addEventListener('change',e=>{S.theme=e.target.value;save();render()});
 $('prem').addEventListener('input',e=>{S.prize.name=e.target.value.trim();save();renderPts()});
@@ -2575,6 +2619,9 @@ S._miss=false;S._dmiss=0;decay();save();
 const tick=()=>{const k=dk(new Date());if(k!==today){today=k;S._miss=false;S._dmiss=0;decay();render()}};
 setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{tick();tickTimer()});
 render();
+/* después de recargar: seguir en la Zona de padres con el niño elegido, o ir a la sección que se tocó al salir */
+if(PADT){const w=padW;$('rpad').click();padW=w;gOpen()}
+else{let v=null;try{v=sessionStorage.getItem('pp-ir');sessionStorage.removeItem('pp-ir')}catch(e){}if(v&&!PCUR.onb)padHome(v)}
 }
 </script>
 <style>
