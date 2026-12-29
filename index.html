@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="PictoPet">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FFF1E4">
-<title>PictoPet</title>
+<title>PictoPet con Kirbu (prueba)</title>
 <meta name="claude:search" content="Tablero de rutinas diarias con pictogramas para niños, pensado para tablet. El niño elige si hoy toca colegio, casa o vacaciones, toca cada pictograma al terminar una tarea, junta puntos del mes para un premio y cuida una mascota virtual que crece con sus logros. Tiene temas por mes (Navidad, Halloween, cumpleaños, Fiestas Patrias), temporizador visual, voz y un plan de actividades para adultos. Parecido a una agenda visual, tabla de recompensas o tamagotchi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
@@ -231,22 +231,6 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 
 <style>
 .plan{padding-top:22px;padding-bottom:40px;user-select:text;-webkit-user-select:text}
-.plan details{background:var(--card);border-radius:22px;border:2px solid var(--line);margin-bottom:14px}
-.plan summary{cursor:pointer;padding:16px 18px;font:900 20px Nunito,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
-.plan summary::after{content:"+";font-size:26px;line-height:1}
-.plan details[open] summary::after{content:"–"}
-.pb{padding:0 18px 18px;max-width:780px}
-.pb h3{font-size:18px;margin:18px 0 6px}
-.pb p{font-weight:600;font-size:16px}
-.steps{display:grid;gap:6px;margin:8px 0}
-.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
-.st i{font-style:normal;font-weight:900;background:var(--c);color:#1d2040;border-radius:10px;text-align:center;padding:6px 0;font-size:14px}
-.st span{font-weight:600;font-size:16px}
-.rot{display:grid;gap:8px;margin-top:8px}
-.rot div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
-.rot b{font-weight:900;background:var(--bg);border-radius:10px;text-align:center;padding:4px 0}
-.rot span{font-size:16px;font-weight:600}
-.tip{background:color-mix(in srgb,var(--star) 22%,var(--card));border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
 </style>
 <section class="desv wrap" aria-label="Desvelos">
   <h2 id="dvh2">Desvelos</h2>
@@ -290,7 +274,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 </section>
 <section class="plan wrap" aria-label="Plan para adultos">
   <div class="vhead"><h2>Zona de padres</h2><div class="pchips" id="pchips"></div></div>
-  <div class="gate" id="gate"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b>Solo para adultos</b><p id="gq"></p><div class="gans" id="gans"></div><p class="gbad" id="gbad" hidden>Esa no es. Inténtalo de nuevo.</p></div>
+  <div class="gate" id="gate"><svg viewBox="0 0 24 24" fill="none" stroke="#5A1A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b id="gt" aria-live="polite">Solo para adultos</b><p id="gq" aria-live="polite"></p><div class="gdots" id="gdots" role="img"><i></i><i></i><i></i><i></i></div><p class="gbad" id="gbad" role="alert" hidden></p><div class="gans" id="gans"></div><button class="glink" type="button" id="gfor">Olvidé mi contraseña</button><button class="glink" type="button" id="gback">Volver</button></div>
   <div class="pdash" id="pdash" hidden>
     <div class="pcol">
       <div class="pcard"><b class="pt">Esta semana</b><div class="pstats" id="pstats"></div></div>
@@ -337,54 +321,11 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
         <small>Kirbu las anuncia en Mi día. Si un día no hay, se marca "Hoy no hay" en Ajustes.</small></div>
       <div class="pcard"><b class="pt">Cómo se ha sentido</b><div class="pfeel" id="pfeel"></div><small>Lo que marca en Mi día en la mañana, la tarde y la noche, últimos 7 días.</small></div>
       <button class="pedit" id="rset">Editar rutinas y pictogramas</button>
+      <button class="pedit pout" type="button" id="gchg">Cambiar contraseña</button>
       <div class="pcard"><b class="pt">Perfiles</b><div id="pperf"></div><small>Se pueden tener hasta dos perfiles. Al eliminar uno se borra también todo lo que tiene guardado.</small></div>
       <button class="pedit pout" id="pout">Salir de la zona de padres</button>
     </div>
   </div>
-  <details>
-    <summary>Para adultos: plan de lectura (mañana)</summary>
-    <div class="pb">
-      <p>Unos 20 minutos después del desayuno, siempre en el mismo lugar y con el mismo orden. Si todavía no lee del todo, la meta es disfrutar los libros y reconocer palabras, no "leer bien".</p>
-      <h3>Cada día, los mismos 4 pasos</h3>
-      <div class="steps" style="--c:#ffd166">
-        <div class="st"><i>2 min</i><span><b>Elegir.</b> Le ofreces dos libros y escoge uno. Elegir le da control y le baja la ansiedad.</span></div>
-        <div class="st"><i>8 min</i><span><b>Leer juntos.</b> Tú lees en voz alta y sigue la lectura con el dedo. Detente en los dibujos: "¿Qué ves aquí?"</span></div>
-        <div class="st"><i>5 min</i><span><b>Su parte.</b> Busca en la página una palabra conocida o lee una frase corta y repetida.</span></div>
-        <div class="st"><i>5 min</i><span><b>Dibujar.</b> Dibuja lo que más le gustó del cuento. Si le gusta dibujar, une las dos cosas.</span></div>
-      </div>
-      <h3>Una idea distinta para cada día</h3>
-      <div class="rot">
-        <div><b>Lun</b><span>Cuento corto con muchas imágenes. Busca 3 veces la misma palabra (por ejemplo "gato").</span></div>
-        <div><b>Mar</b><span>Palabras del día: 3 tarjetas con una palabra y su dibujo. Las lee, las separa en sílabas con aplausos y las busca en el libro.</span></div>
-        <div><b>Mié</b><span>Si ese día hay terapia u otra cita, hazlo corto: relee su libro favorito. Lo conocido tranquiliza.</span></div>
-        <div><b>Jue</b><span>Cuento nuevo. Antes de la última página, le preguntas: "¿Qué crees que pasa?" Responde con un dibujo.</span></div>
-        <div><b>Vie</b><span>Le "lee" el cuento a un peluche o a ti, contándolo con los dibujos. Así practica contar historias.</span></div>
-      </div>
-      <p class="tip">Libros que suelen funcionar: los de frases que se repiten, los de su tema favorito y los "lee conmigo" de letra grande. Si un día no quiere, basta con 5 minutos mirando imágenes: lo importante es no saltarse el momento de lectura.</p>
-    </div>
-  </details>
-  <details>
-    <summary>Para adultos: actividad con números (tarde, 30 min)</summary>
-    <div class="pb">
-      <p>Treinta minutos con un temporizador visible (la tarjeta "Números" trae uno). Así sabe cuándo termina y que después viene dibujar. Usa objetos de verdad: bloques, porotos, monedas, dados. Adapta el nivel a lo que hace en el colegio.</p>
-      <h3>Los 30 minutos, siempre en el mismo orden</h3>
-      <div class="steps" style="--c:#2ec4b6">
-        <div class="st"><i>5 min</i><span><b>Calentar.</b> Contar en voz alta saltando de 2 en 2, de 5 en 5 o de 10 en 10, aplaudiendo o saltando.</span></div>
-        <div class="st"><i>15 min</i><span><b>Actividad del día</b> (lista de abajo), con objetos primero y en papel después.</span></div>
-        <div class="st"><i>5 min</i><span><b>Dibujar los números.</b> Dibuja el problema que resolvió (por ejemplo, 3 platos con 4 galletas).</span></div>
-        <div class="st"><i>5 min</i><span><b>Cerrar.</b> Juego corto con dados y marcar la tarjeta como lograda.</span></div>
-      </div>
-      <h3>Una actividad distinta para cada día</h3>
-      <div class="rot">
-        <div><b>Lun</b><span>Liviano si ese día hay una cita: sumas con bloques o porotos y lanzar dos dados para sumarlos.</span></div>
-        <div><b>Mar</b><span>A la tiendita: con monedas de verdad, "compra" juguetes con precio y calcula el vuelto (restas).</span></div>
-        <div><b>Mié</b><span>Tablas del 2, 5 y 10 con grupos: arma grupos con objetos, cuenta los saltos y dibuja la tabla.</span></div>
-        <div><b>Jue</b><span>Medir y comparar: ¿qué es más largo? Usa una regla, cuenta pasos y ordena de menor a mayor.</span></div>
-        <div><b>Vie</b><span>La hora: un reloj de papel con los horarios de su día ("a las 4 vamos a la plaza"). Termina con un juego de mesa con dado.</span></div>
-      </div>
-      <p class="tip">Si se frustra, vuelve a lo concreto (objetos) y baja la dificultad. Termina siempre con algo que le salga bien, para que se quede con la sensación de logro.</p>
-    </div>
-  </details>
 </section>
 
 <style>
@@ -911,6 +852,8 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .gans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
 .gans button{min-height:72px;border-radius:20px;border:3px solid var(--line);background:var(--card);font-weight:900;font-size:28px}
 .gate .gbad{color:#B53864;font-weight:800}
+.gdots{display:flex;gap:16px;margin:6px 0}.gdots i{width:22px;height:22px;border-radius:50%;border:3px solid #5A1A6E}.gdots i.on{background:#5A1A6E}
+.gate .glink{border:0!important;background:none!important;color:#5A1A6E!important;font-weight:800;font-size:17px;text-decoration:underline;min-height:48px;padding:8px 16px}.gate .glink[hidden]{display:none}
 .pdash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin:22px 0}
 .pdash[hidden]{display:none}
 .pcol{display:flex;flex-direction:column;gap:22px}
@@ -931,7 +874,6 @@ header{background-image:radial-gradient(rgba(27,20,32,.12) 1.5px,transparent 1.8
 .pcard small{color:var(--soft);font-weight:800;font-size:15px}
 .pedit{background:#5A1A6E;color:#fff;border:0;border-radius:20px;padding:18px;font-weight:900;font-size:20px;min-height:64px}
 .pedit.pout{background:var(--card);color:var(--ink);border:3px solid var(--line)}
-body[data-view=padres]:not(.padok) .plan details{display:none}
 body.padok .gate{display:none}
 body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
 .rail .logo{display:block;width:auto;min-height:0;border:0;background:none;color:inherit;padding:4px;white-space:nowrap;font:900 22px/1 Nunito,sans-serif}
@@ -1936,8 +1878,26 @@ $('mini').addEventListener('click',()=>showWel());
 $('rset').addEventListener('click',openSet);
 
 /* zona de padres */
-let gA=0;
-function drawGate(){const x=3+Math.floor(Math.random()*6),y=3+Math.floor(Math.random()*6);gA=x*y;const nm=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];$('gq').textContent='Para entrar, responde: ¿cuánto es '+nm[x]+' por '+nm[y]+'?';const o=[gA,gA+x,gA-y].sort(()=>Math.random()-.5);$('gans').innerHTML=o.map(n=>`<button data-n="${n}">${n}</button>`).join('');$('gbad').hidden=true}
+/* contraseña de 4 números, una para todo el dispositivo. Vive solo aquí: no va en el respaldo ni sale del dispositivo.
+   Al crearla o si se olvida se pide el año de nacimiento de un adulto; ese año no se guarda ni borra nada */
+const GKEY='pictopet-clave-v1';let gP=null,gM='in',gV='',gN='',gChg=false,gBusy=false;
+try{gP=localStorage.getItem(GKEY)}catch(e){}if(!/^\d{4}$/.test(gP||''))gP=null;
+$('gans').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'x'].map(n=>n===''?'<span></span>':`<button type="button" data-n="${n}"${n==='x'?' aria-label="Borrar">⌫':'>'+n}</button>`).join('');
+function gDots(){[...$('gdots').children].forEach((d,i)=>d.classList.toggle('on',i<gV.length));$('gdots').setAttribute('aria-label',gV.length+' de 4 números')}
+function gStep(m,bad){gM=m;gV='';gBusy=false;
+  $('gt').textContent=m==='in'?'Solo para adultos':gP?'Crea una contraseña nueva':'Crea tu contraseña';
+  $('gq').textContent={in:'Escribe tu contraseña de 4 números.',year:'Para confirmar que eres adulto, escribe el año en que naciste. No se guarda.',new:'Elige 4 números que recuerdes.',rep:'Escríbela otra vez para confirmar.'}[m];
+  $('gbad').textContent=bad||'';$('gbad').hidden=!bad;$('gfor').hidden=m!=='in';$('gback').hidden=!gP||m==='in';gDots()}
+function drawGate(){gChg=false;gN='';gStep(gP?'in':'year')}
+function gOpen(){gV=gN='';gChg=false;document.body.classList.add('padok');$('pdash').hidden=false;drawDash()}
+function gDone(){const v=gV;
+  if(gM==='in')return v===gP?gOpen():gStep('in','Esa no es. Inténtalo de nuevo.');
+  if(gM==='year'){const a=new Date().getFullYear()-v;return a>=18&&a<=100?gStep('new'):gStep('year','Ese año no sirve. Inténtalo de nuevo.')}
+  if(gM==='new'){gN=v;return gStep('rep')}
+  if(v!==gN)return gStep('new','No coincidieron. Elígela otra vez.');
+  gP=v;let ok=true;try{localStorage.setItem(GKEY,v)}catch(e){ok=false}
+  gOpen();say(ok?'Contraseña guardada.':'No se pudo guardar la contraseña en este dispositivo.')}
+function gKey(n){if(gBusy)return;if(n==='x')gV=gV.slice(0,-1);else if(gV.length<4)gV+=n;$('gbad').hidden=true;gDots();if(gV.length===4){gBusy=true;setTimeout(()=>{if(gBusy)gDone()},180)}}
 function drawDash(){try{drawFeelDash();drawCitas();drawSq();drawDz()}catch(e){}
   $('pchips').innerHTML=PR.list.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===PCUR.id}">${esc(p.name)}</button>`).join('');
   const now=new Date();let full=0,got=0;const sx={m:[0,0],t:[0,0],n:[0,0]};
@@ -1948,7 +1908,11 @@ function drawDash(){try{drawFeelDash();drawCitas();drawSq();drawDz()}catch(e){}
 }
 function openPadres(){document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));b2=$('rpad');document.body.classList.remove('padok');$('pdash').hidden=true;setView('padres');drawGate();drawDash();drawPf()}
 $('rpad').addEventListener('click',openPadres);
-$('gans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.n===gA){document.body.classList.add('padok');$('pdash').hidden=false;drawDash()}else{$('gbad').hidden=false;drawGate();$('gbad').hidden=false}});
+$('gans').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gKey(b.dataset.n)});
+$('gfor').addEventListener('click',()=>gStep('year'));
+$('gback').addEventListener('click',()=>{if(gChg)gOpen();else drawGate()});
+$('gchg').addEventListener('click',()=>{gChg=true;document.body.classList.remove('padok');$('pdash').hidden=true;gStep('new');window.scrollTo(0,0)});
+document.addEventListener('keydown',e=>{if(document.body.dataset.view!=='padres'||document.body.classList.contains('padok')||document.querySelector('.ov.on')||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key))gKey(e.key);else if(e.key==='Backspace')gKey('x')});
 $('bedm').addEventListener('click',()=>{S.bed=Math.max(19,(S.bed||21)-1);save();drawDash();renderPet()});
 $('bedp').addEventListener('click',()=>{S.bed=Math.min(22,(S.bed||21)+1);save();drawDash();renderPet()});
 $('pout').addEventListener('click',()=>{document.body.classList.remove('padok');b2=document.querySelector('#rail [data-v=dia]');document.querySelectorAll('#rail [data-v]').forEach(x=>x.removeAttribute('aria-current'));setView('dia')});
@@ -2208,7 +2172,6 @@ $('tkdel').addEventListener('click',e=>{
   buildDEF();save();drawSet();render();tkClose();
 });
 
-if(BB)document.querySelectorAll('.plan details').forEach(d=>d.hidden=true);
 
 /* ===== ¿Cómo me siento? ===== */
 const FC={feliz:['Feliz','#FFC93C'],triste:['Triste','#6CC4EE'],rabia:['Con rabia','#FF8F4C'],miedo:['Con miedo','#C9A7E8'],nervios:['Con nervios','#7FD6C9'],sueno:['Con sueño','#F4D8C2'],calma:['Tranquilidad','#8ACB6E'],sorpresa:['Sorpresa','#F7A8C4']};
