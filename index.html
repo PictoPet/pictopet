@@ -558,6 +558,11 @@ body:not([data-view=calma]) .calma{display:none!important}
 .tkgrid button{border:3px solid transparent;background:var(--bg);border-radius:14px;padding:4px;aspect-ratio:1;min-height:60px}
 .tkgrid button[aria-pressed=true]{border-color:var(--n);background:var(--card)}
 .tkgrid svg{width:100%;height:100%;display:block}
+.tkgrid button[hidden]{display:none}
+.pcat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pcat button{display:flex;align-items:center;gap:6px;min-height:44px;padding:3px 12px 3px 6px;border:3px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:800 14px/1.1 Nunito,sans-serif;cursor:pointer}
+.pcat button svg{width:32px;height:32px;flex:none}
+.pcat button[aria-pressed=true]{background:#5A1A6E;border-color:#5A1A6E;color:#fff}
 .pk button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px 4px 4px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;min-height:44px}
 .pk button :is(svg,img){width:32px;height:32px}
 .pk button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -1172,7 +1177,7 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   <div class="acts" style="margin-top:4px"><button class="big alt" type="button" id="tkcam">Tomar o elegir foto</button></div>
   <input type="file" id="tkin" accept="image/*" hidden>
   <p class="hint2" style="margin-top:10px">O elige un pictograma:</p>
-  <div class="tkgrid" id="tkgrid"></div>
+  <div id="tkgrid"></div>
   <p class="hint2" id="tkmsg"></p>
   <div class="acts"><button class="big" type="button" id="tkok">Guardar</button><button class="btn2" type="button" id="tkx">Cancelar</button><button class="btn2" type="button" id="tkdel">Borrar tarea</button></div>
 </div></div>
@@ -1269,6 +1274,31 @@ const svg=(k,c='p')=>`<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true"
 // Pictogramas básicos: dibujos propios de los conceptos del vocabulario básico de ARASAAC que faltaban
 const PN={'ayuda':'Pedir ayuda','esperar':'Esperar','terminar':'Terminé','mas':'Quiero más','parar':'Parar','hola':'Saludar','ducha':'Ducharse','cantar':'Cantar','bailar':'Bailar','saltar':'Saltar','cocinar':'Cocinar','television':'Ver televisión','plastilina':'Plastilina','puzle':'Rompecabezas','pan':'Pan','manzana':'Manzana','platano':'Plátano','yogur':'Yogur','galletas':'Galletas','sopa':'Sopa','pizza':'Pizza','cono_helado':'Helado','abuela':'Abuela','abuelo':'Abuelo','familia':'Familia','amigos':'Amigos','perro':'Perro','gato':'Gato','auto':'Auto','bus':'Bus','bicicleta':'Bicicleta','avion':'Avión','piscina':'Piscina','playa':'Playa','compras':'Ir a comprar','peluqueria':'Peluquería','cumpleanos':'Cumpleaños','pantalon':'Pantalón','calcetines':'Calcetines','toalla':'Toalla','lentes':'Lentes','paraguas':'Paraguas'};
 Object.keys(PN).forEach(k=>PIC.add(k));
+// Categorías para elegir pictograma. Un pictograma nuevo se suma aquí; si se olvida, aparece en "Otros".
+const PCAT=[
+['Comunicar','ayuda','hola ayuda esperar mas terminar parar si no'],
+['Higiene','dientes','wc bano ducha tina cara manos dientes dientes2 cepillo_bebe pelo nariz panuelos panal toalla burbujas'],
+['Día y noche','dormir','sol manana tarde noche cama pijama dormir siesta cuna chupete tuto luz'],
+['Comer','almuerzo','desayuno almuerzo colacion cena agua mamadera papilla cuchara vaso babero silla_comer pan manzana platano yogur galletas sopa pizza cono_helado cocinar'],
+['Ropa','ropa','ropa pantalon calcetines zapatos chaqueta gorro lentes paraguas'],
+['Jugar','pelota','juguetes juguete bloques pelota puzle plastilina crayones dibujar musica cantar bailar saltar television tablet control bateria'],
+['Colegio','colegio','colegio jardin mochila estuche cuaderno libreta tarea numeros libro libro_carton'],
+['Salud y terapias','medico','medico remedio terapia difer fono ocupacional psicologo kinesiologia psicopedagogia neurologo psiquiatra musicoterapia equinoterapia hidroterapia audifonos protector'],
+['Familia y cariño','familia','mama papa abuela abuelo familia amigos perro gato abrazo beso corazon'],
+['Salir','auto','casa puerta paseo plaza compras peluqueria piscina playa vacaciones auto silla_auto bus bicicleta avion carrito'],
+['Fiestas y premios','cumpleanos','cumpleanos regalos viejito gente cena_familia doce fuegos estrella']
+].map(([n,i,l])=>({n,i,l:l.split(' ').filter(k=>PIC.has(k))}));
+{const ya=new Set(PCAT.flatMap(c=>c.l)),o=[...PIC].filter(k=>!ya.has(k));if(o.length)PCAT.push({n:'Otros',i:o[0],l:o})}
+// Botones de categoría + pictogramas; abre en la categoría del que ya está elegido
+const picPicker=sel=>{
+  const c=Math.max(0,PCAT.findIndex(x=>x.l.includes(sel)));
+  return `<div class="pcat" role="group" aria-label="Categorías">${PCAT.map((x,j)=>`<button type="button" data-pcat="${j}" aria-pressed="${j===c}">${svg(x.i,'')}${x.n}</button>`).join('')}</div><div class="tkgrid">${PCAT.map((x,j)=>x.l.map(k=>`<button type="button" data-pi="${k}" data-c="${j}" ${j===c?'':'hidden'} aria-pressed="${k===sel}" aria-label="Pictograma ${PN[k]||k}">${svg(k,'')}</button>`).join('')).join('')}</div>`;
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pcat]');if(!b)return;e.stopPropagation();
+  [...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const g=b.parentNode.nextElementSibling;[...g.children].forEach(x=>{x.hidden=x.dataset.c!==b.dataset.pcat});g.scrollTop=0;
+},true);
 function pal(s){const a=new Set(['#2b2d42','#ffffff']);(s.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)||[]).forEach(h=>a.add(h.toLowerCase()));return [...a].map(h=>{if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]})}
 function pixelate(inner,vb,n){return new Promise(res=>{
   const im=new Image();
@@ -2049,7 +2079,7 @@ const tkDraw=()=>{
   $('tkpic').innerHTML=svg(tk.img||tk.i||'estrella','');
   [...$('tksec').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===tk.s));
   const md=tk.med||(tk.own&&!tk.img&&tk.i==='remedio');$('tkhint').textContent=md?'Es un medicamento: la hora se muestra en la tarjeta en rojo, para no olvidarlo.':'Si le pones hora, se muestra como cita: Kirbu la anuncia y puedes marcar "Hoy no hay" si se cancela.';
-  $('tkgrid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!tk.img&&b.dataset.pi===picF(tk.i||'')));
+  $('tkgrid').querySelectorAll('[data-pi]').forEach(b=>b.setAttribute('aria-pressed',!tk.img&&b.dataset.pi===picF(tk.i||'')));
 };
 function openTask(id,s){
   const d=id?DEF.find(x=>x.id===id):null;if(id&&!d)return;
@@ -2061,7 +2091,7 @@ function openTask(id,s){
   const del=$('tkdel');delete del.dataset.c;del.textContent=own?'Borrar tarea':'Volver a la original';
   del.style.display=(!id||(!own&&!S.edit[id]))?'none':'';
   $('tkmsg').textContent='';
-  if(!$('tkgrid').children.length)$('tkgrid').innerHTML=[...PIC].map(k=>`<button type="button" data-pi="${k}" aria-label="Pictograma ${PN[k]||k}">${svg(k,'')}</button>`).join('');
+  $('tkgrid').innerHTML=picPicker(picF(tk.i||''));
   tkDraw();$('ovTask').classList.add('on');if(!id)setTimeout(()=>$('tkname').focus(),50);
 }
 const tkClose=()=>{$('ovTask').classList.remove('on');tk=null};
@@ -2162,7 +2192,7 @@ function drawSq(){$('sqlist').innerHTML=CAL().map(c=>`<div class="row">${svg(c.s
 let sq=null,sqP=-1;
 const sqRead=()=>{sq.n=$('sqn').value.trim();$('sql').querySelectorAll('input').forEach((x,j)=>{sq.st[j].t=x.value.trim()})};
 function sqDraw(){
-  $('sql').innerHTML=sq.st.map((s,j)=>`<div class="row"><span class="mv"><button type="button" data-up="${j}" ${j?'':'disabled'} aria-label="Subir">▲</button><button type="button" data-dn="${j}" ${j<sq.st.length-1?'':'disabled'} aria-label="Bajar">▼</button></span><button class="sqp" type="button" data-pc="${j}" aria-expanded="${sqP===j}" aria-label="Cambiar pictograma">${svg(s.img||s.i,'')}</button><input type="text" maxlength="50" value="${esc(s.t)}" placeholder="Qué hace para calmarse" aria-label="Paso ${j+1}"><button class="sqx" type="button" data-sx="${j}" aria-label="Quitar paso">✕</button></div>`+(sqP===j?`<div class="sqg"><button class="big alt" type="button" data-ph="1" style="margin-bottom:10px">Tomar o elegir foto</button><div class="tkgrid">${[...PIC].map(k=>`<button type="button" data-pi="${k}" aria-pressed="${!s.img&&picF(s.i)===k}" aria-label="Pictograma ${k}">${svg(k,'')}</button>`).join('')}</div></div>`:'')).join('');
+  $('sql').innerHTML=sq.st.map((s,j)=>`<div class="row"><span class="mv"><button type="button" data-up="${j}" ${j?'':'disabled'} aria-label="Subir">▲</button><button type="button" data-dn="${j}" ${j<sq.st.length-1?'':'disabled'} aria-label="Bajar">▼</button></span><button class="sqp" type="button" data-pc="${j}" aria-expanded="${sqP===j}" aria-label="Cambiar pictograma">${svg(s.img||s.i,'')}</button><input type="text" maxlength="50" value="${esc(s.t)}" placeholder="Qué hace para calmarse" aria-label="Paso ${j+1}"><button class="sqx" type="button" data-sx="${j}" aria-label="Quitar paso">✕</button></div>`+(sqP===j?`<div class="sqg"><button class="big alt" type="button" data-ph="1" style="margin-bottom:10px">Tomar o elegir foto</button>${picPicker(s.img?'':picF(s.i))}</div>`:'')).join('');
   $('sqpa').hidden=sq.st.length>=8;$('sqmsg').textContent=''}
 function sqOpen(c){sq=c?JSON.parse(JSON.stringify(c)):{id:null,n:'',st:[{t:'',i:'corazon'}]};sqP=-1;
   $('sqt').textContent=c?'Editar: '+c.n:'Nueva secuencia de calma';$('sqn').value=sq.n;$('sqmsg').textContent='';
@@ -2402,7 +2432,7 @@ const feRead=()=>{fe.n=$('fen').value.trim();fe.f=$('fed').value;fe.hs=[...$('fe
 function feDraw(){
   [...$('fer').children].forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.r===!!fe.r));
   $('fehs').innerHTML=fe.hs.map((h,j)=>`<span><input type="time" value="${esc(h)}" aria-label="Hora de aviso ${j+1}">${fe.hs.length>1?`<button class="fex" type="button" data-hx="${j}" aria-label="Quitar hora">✕</button>`:''}</span>`).join('')+(fe.hs.length<4?'<button class="btn2" type="button" data-ha="1">+ Otra hora</button>':'');
-  $('fesl').innerHTML=fe.st.map((s,j)=>`<div class="row"><span class="mv"><button type="button" data-up="${j}" ${j?'':'disabled'} aria-label="Subir">▲</button><button type="button" data-dn="${j}" ${j<fe.st.length-1?'':'disabled'} aria-label="Bajar">▼</button></span><button class="fepic" type="button" data-pc="${j}" aria-expanded="${feP===j}" aria-label="Cambiar pictograma">${svg(s.img||s.i,'')}</button><input type="text" maxlength="50" value="${esc(s.t)}" placeholder="Qué va a pasar" aria-label="Paso ${j+1}"><button class="fex" type="button" data-sx="${j}" aria-label="Quitar paso">✕</button></div>`+(feP===j?`<div class="fegr"><button class="big alt" type="button" data-ph="1" style="margin-bottom:10px">Tomar o elegir foto</button><div class="tkgrid">${[...PIC].reverse().map(k=>`<button type="button" data-pi="${k}" aria-pressed="${!s.img&&picF(s.i)===k}" aria-label="Pictograma ${k}">${svg(k,'')}</button>`).join('')}</div></div>`:'')).join('');
+  $('fesl').innerHTML=fe.st.map((s,j)=>`<div class="row"><span class="mv"><button type="button" data-up="${j}" ${j?'':'disabled'} aria-label="Subir">▲</button><button type="button" data-dn="${j}" ${j<fe.st.length-1?'':'disabled'} aria-label="Bajar">▼</button></span><button class="fepic" type="button" data-pc="${j}" aria-expanded="${feP===j}" aria-label="Cambiar pictograma">${svg(s.img||s.i,'')}</button><input type="text" maxlength="50" value="${esc(s.t)}" placeholder="Qué va a pasar" aria-label="Paso ${j+1}"><button class="fex" type="button" data-sx="${j}" aria-label="Quitar paso">✕</button></div>`+(feP===j?`<div class="fegr"><button class="big alt" type="button" data-ph="1" style="margin-bottom:10px">Tomar o elegir foto</button>${picPicker(s.img?'':picF(s.i))}</div>`:'')).join('');
   $('feadd').hidden=fe.st.length>=10;
 }
 function feOpen(f){
