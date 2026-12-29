@@ -1874,7 +1874,12 @@ const needBag=k=>(S.pack[k]||[]).length>0;
 const itI=k=>ITI[k]||k;
 const STEPTX={panal:['Cambiar pañal','panal'],nariz:['Limpiar la nariz','nariz'],auto:['Subir a la silla del auto','silla_auto'],wc:['Ir al baño','wc'],dientes:['Lavarme los dientes','dientes'],cara:['Lavarme la cara','cara'],zapatos:['Ponerme las zapatillas','zapatos']};
 function outSteps(){const a=BB?['dest','panal','nariz','zapatos','mochila']:['dest','wc','dientes','cara','zapatos','mochila'];if(O&&O.dest&&needBag(O.dest))a.push('pack');if(BB)a.push('auto');a.push('fin');return a}
-function openOut(){O={st:0,dest:null,packed:[],busy:false};$('ovOut').classList.add('on');outRender()}
+/* "Voy a salir" es una página más: parte desde Mi día, deja el menú a la vista y marca Salir */
+function openOut(){if(O&&O.st<outSteps().length-1)return;if(document.body.dataset.view!=='dia')document.querySelector('#rail [data-v=dia]').click();
+  O={st:0,dest:null,packed:[],busy:false};$('ovOut').classList.add('on');$('rsal').setAttribute('aria-current','page');if(b2)b2.removeAttribute('aria-current');outRender()}
+function closeOut(){if(!O)return;$('ovOut').classList.remove('on');O=null;$('rsal').removeAttribute('aria-current');if(b2)b2.setAttribute('aria-current','page');try{speechSynthesis.cancel()}catch(e){}}
+/* tocar otra parte del menú cierra "Voy a salir" antes de ir para allá */
+$('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='rsal')closeOut()},true);
 function outRender(){
   const steps=outSteps(),k=steps[O.st];
   $('odots').innerHTML=steps.map((s,i)=>`<i class="${i<O.st?'on':i===O.st?'cur':''}"></i>`).join('');
@@ -1910,13 +1915,13 @@ function outRender(){
 }
 $('obody').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!O||O.busy)return;
-  if(b.id==='ovamos'||b.id==='oback'){$('ovOut').classList.remove('on');O=null;try{speechSynthesis.cancel()}catch(e){}return}
+  if(b.id==='ovamos'||b.id==='oback'){closeOut();return}
   if(b.id==='olisten'){say(O.tx);return}
   if(b.dataset.dest){O.dest=b.dataset.dest;O.st++;outRender();return}
   if(b.dataset.next){O.st++;outRender();return}
   if(b.dataset.bag!==undefined){
     const yes=b.dataset.bag==='1',need=needBag(O.dest),lugar=DEST[O.dest].t.toLowerCase();
-    if(yes===need){b.classList.add('ok');say(need?'¡Sí! Llevo mochila.':'¡Bien! Hoy no necesito mochila.');O.busy=true;setTimeout(()=>{if(!O)return;O.busy=false;O.st++;outRender()},1400)}
+    if(yes===need){b.classList.add('ok');say(need?'¡Sí! Llevo mochila.':'¡Bien! Hoy no necesito mochila.');const o=O;O.busy=true;setTimeout(()=>{if(O!==o)return;O.busy=false;O.st++;outRender()},1400)}
     else{const bk=$('bagk');if(bk){bk.src=KI('p_almost');$('bags').style.display='none';setTimeout(()=>{bk.src=KI('p_present');$('bags').style.display=''},1800)}b.classList.add('no');const r=$('obody').querySelector(`[data-bag="${need?1:0}"]`);if(r)r.classList.add('hint');say(need?'Mmm, para ir a '+lugar+' sí llevo mochila.':'Mmm, para ir a '+lugar+' no necesito mochila.')}
     return;
   }
@@ -1924,10 +1929,10 @@ $('obody').addEventListener('click',e=>{
     const it=b.dataset.it;if(O.packed.includes(it))return;
     if(!S.pack[O.dest].includes(it)){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');say(ITEMS[it]+' no va hoy.');return}
     O.packed.push(it);b.classList.add('ok');say(ITEMS[it]);{const n=S.pack[O.dest].length,q=$('obody').querySelector('.oprog');if(q){q.querySelector('i').style.width=Math.round(O.packed.length/n*100)+'%';q.querySelector('span').textContent=O.packed.length+'/'+n}}
-    if(S.pack[O.dest].every(x=>O.packed.includes(x))){O.busy=true;setTimeout(()=>{if(!O)return;O.busy=false;O.st++;outRender()},1000)}
+    if(S.pack[O.dest].every(x=>O.packed.includes(x))){const o=O;O.busy=true;setTimeout(()=>{if(O!==o)return;O.busy=false;O.st++;outRender()},1000)}
   }
 });
-$('oclose').addEventListener('click',()=>{$('ovOut').classList.remove('on');O=null;try{speechSynthesis.cancel()}catch(e){}});
+$('oclose').addEventListener('click',closeOut);
 $('salir').addEventListener('click',openOut);
 $('citaset').addEventListener('click',e=>{const b=e.target.closest('button[data-ck]');if(!b)return;setCancel(b.dataset.ck,b.dataset.ci,b.dataset.cv==='1');drawSet()});
 $('packset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pg){pkD=b.dataset.pg;drawSet();return}const a=S.pack[b.dataset.pd],i=a.indexOf(b.dataset.pi);i>-1?a.splice(i,1):a.push(b.dataset.pi);save();drawSet()});
@@ -3003,6 +3008,12 @@ html:has(.ov.on),html:has(.ov.on) body{overflow:hidden}
 @media (max-width:759px){
   #ovOnb .onbbody .f{flex-wrap:wrap}
   #onbn{flex:1 1 150px;width:100%}
+}
+/* "Voy a salir" deja libre el menú: al costado en tablet, abajo en celular */
+@media (min-width:760px){#ovOut{left:104px}}
+@media (max-width:759px){
+  #ovOut{bottom:calc(88px + env(safe-area-inset-bottom));z-index:4}
+  #ovOut .out{padding-bottom:16px!important}
 }
 </style>
 </body>
