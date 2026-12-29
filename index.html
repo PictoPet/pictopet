@@ -106,7 +106,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="top">
       <button class="mini" id="mini" aria-label="Mi foto: cambiar de niño"></button>
       <h1 id="hola">¡Hola!</h1>
-      <span class="thpill" id="thpill"></span>
+      <button class="thpill" type="button" id="thpill"></button>
       <button class="kidsw" id="kidsw" aria-label="Cambiar de niño"><b class="kav" id="hkav"></b><span>Cambiar niño</span></button>
       <button class="kedit" id="kedit" aria-label="Cambiar el nombre"></button>
       <button class="adult" id="adult" aria-label="Ajustes para adultos: mantener presionado"><i></i><span>Adultos · mantener</span></button>
@@ -149,6 +149,7 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 <main class="wrap">
   <button class="salir" id="salir"><span id="salpic"></span><span class="salic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6q2-3 4 0"/><rect x="5" y="6" width="14" height="15" rx="4"/><path d="M9 14h6"/></svg></span><span><b>Voy a salir</b><small id="salsub">Prepararme paso a paso</small></span></button>
   <button class="fihoy" id="fihoy" hidden></button>
+  <button class="fihoy cuhoy" id="cuhoy" hidden></button>
   <nav class="tabs" id="tabs"></nav>
   <section class="grid" id="grid" aria-live="polite"></section>
 </main>
@@ -320,7 +321,11 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
 
     <div class="psec" data-ps="fiestas" hidden>
       <div class="pcard" id="pfiestas"><b class="pt">Anticipar fiestas</b>
-        <small>Ese día, a la hora que elijas, PictoPet muestra con pictogramas lo que va a pasar.</small>
+        <small>Ese día, a la hora que elijas, PictoPet muestra con pictogramas lo que va a pasar. Arriba, en la pantalla del niño, siempre se ve cuánto falta para la próxima. Apaga las que tu familia no celebra.</small>
+        <div class="cuask" id="cuask" hidden><span id="cuaski"></span><div><b id="cuaskt"></b><small>Con su fecha de nacimiento, PictoPet agrega la fiesta de su cumpleaños y la cuenta regresiva.</small>
+          <label class="f">Fecha de nacimiento <input type="date" id="cuaskd" style="flex:0 1 190px"></label>
+          <p class="hint2" id="cuaskm" role="alert" style="color:#C62828;font-weight:800"></p>
+          <button class="big" type="button" id="cuaskok">Agregar cumpleaños</button></div></div>
         <div id="filist"></div>
         <button class="addt" type="button" id="fiadd">+ Agregar otra fiesta</button>
         <p class="hint2" id="fist" aria-live="polite" style="font-weight:800"></p>
@@ -366,7 +371,10 @@ header{background:var(--sec);color:var(--secink);padding:16px 0 20px;transition:
     <div class="psec two" data-ps="nino" hidden>
       <div class="pcard"><b class="pt">Nombre y foto</b>
         <div class="pfoto"><i class="kav" id="pfav"></i><button class="btn2" type="button" id="pfph">Cambiar foto</button></div>
-        <label class="f">Nombre <input type="text" id="nombre" maxlength="20"></label></div>
+        <label class="f">Nombre <input type="text" id="nombre" maxlength="20"></label>
+        <label class="f">Fecha de nacimiento <input type="date" id="nac" style="flex:0 1 190px"></label>
+        <button class="big" type="button" id="nacok" hidden>Guardar fecha</button>
+        <small id="nact" aria-live="polite"></small></div>
       <div class="pcard"><b class="pt">Qué toca ahora</b>
         <span class="seg" id="modo"><button type="button" data-m="col">Período de clases</button><button type="button" data-m="vac">Vacaciones</button></span>
         <small>En período de clases, toca colegio de lunes a viernes y casa el fin de semana.</small></div>
@@ -610,6 +618,12 @@ body:not([data-view=desvelos]) .desv{display:none!important}
 .fihoy[hidden]{display:none}
 .fihoy svg{width:58px;height:58px;flex:none}
 .fihoy small{display:block;font-size:16px;font-weight:800}
+.cuhoy{background:#FFD6EA;margin-bottom:12px}
+.fihoy:not([hidden])+.cuhoy{margin-top:12px}
+.cuask{display:flex;gap:14px;align-items:flex-start;border:3px solid #1B1420;border-radius:20px;background:#FFD6EA;color:#1B1420;padding:14px;margin:10px 0}
+.cuask[hidden],#ferow[hidden],#ovFe .f[hidden],#nacok[hidden]{display:none}
+.cuask>span svg{width:72px;height:72px}.cuask>div{flex:1;min-width:0}.cuask b,.cuask small{display:block;color:inherit}
+@media (max-width:759px){.cuask>span{display:none}}
 #ovFi .fiv{max-width:920px}
 .fivh{display:flex;align-items:center;gap:16px}
 .fivh img{width:110px;height:110px;object-fit:contain;flex:none}
@@ -1026,8 +1040,9 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   .rail .rkid{width:80px;min-height:96px;font-size:13px;box-shadow:0 4px 0 #1B1420;border-width:3px}
   .rail .rkid .kav{width:44px;height:44px;font-size:22px}
   :root[data-th] .card::before,:root[data-th] .panel::before,:root[data-th] .salir::before,:root[data-th] header::after,:root[data-th] header::before{display:none!important}
-  .thpill:not(:empty){display:flex;align-items:center;gap:8px;background:#2E7D32;color:#fff;border:3px solid #1B1420;border-radius:999px;padding:6px 18px 6px 8px;font-weight:900;font-size:18px;margin-left:auto}
-  .thpill svg{width:34px;height:34px}
+  .thpill:not(:empty){display:flex;align-items:center;gap:8px;min-height:48px;text-align:left;line-height:1.15;background:#5A1A6E;color:#fff;border:3px solid #1B1420;border-radius:999px;padding:6px 18px 6px 8px;font-weight:900;font-size:18px;margin-left:auto}
+  .thpill svg{width:34px;height:34px;flex:none}
+  .thpill[data-k=navidad]{background:#2E7D32}.thpill[data-k=cu]{background:#FFD6EA;color:#1B1420}
   .thpill:not(:empty)~.hstar{margin-left:0}
   :root[data-th] .grid{padding-top:6px;row-gap:16px}
   header{padding:22px 0 6px}
@@ -1210,15 +1225,16 @@ body:not([data-view=padres]) :is(.gate,.pdash){display:none!important}
   <div class="onbnav"><button class="btn2" type="button" id="onbback">Atrás</button><button class="big" type="button" id="onbnext">Siguiente</button></div>
 </div></div>
 <div class="ov" id="ovFi"><div class="set fiv" role="dialog" aria-labelledby="fivt">
-  <div class="fivh"><img id="fivk" alt=""><div><h2 id="fivt"></h2><p>Esto es lo que va a pasar:</p></div></div>
+  <div class="fivh"><img id="fivk" alt=""><div><h2 id="fivt"></h2><p id="fivs"></p></div></div>
   <ol class="fisteps" id="fisteps"></ol>
   <div class="acts" style="justify-content:center"><button class="big" type="button" id="fivok">¡Entendido!</button><button class="btn2" type="button" id="fivsay">Escuchar</button></div>
 </div></div>
 <div class="ov" id="ovFe"><div class="set" role="dialog" aria-labelledby="fet">
   <h2 id="fet"></h2>
   <label class="f">Nombre <input type="text" id="fen" maxlength="30" placeholder="Ej.: Cumpleaños de la abuela"></label>
-  <label class="f">Fecha <input type="date" id="fed" style="flex:0 1 190px"></label>
-  <div class="f">Se repite <span class="seg" id="fer"><button type="button" data-r="1">Todos los años</button><button type="button" data-r="0">Solo esta vez</button></span></div>
+  <label class="f"><span id="fedl">Fecha</span> <input type="date" id="fed" style="flex:0 1 190px"></label>
+  <p class="hint2" id="fevn" hidden></p>
+  <div class="f" id="ferow">Se repite <span class="seg" id="fer"><button type="button" data-r="1">Todos los años</button><button type="button" data-r="0">Solo esta vez</button></span></div>
   <h3>Horas de aviso</h3>
   <div class="fehs" id="fehs"></div>
   <h3>Qué va a pasar</h3>
@@ -1685,18 +1701,14 @@ function renderPts(){
 }
 
 /* tema */
+/* saludo del mes: con la fecha de nacimiento, el mes de cumpleaños es el del niño y no siempre julio */
+const gMes=()=>{const t=TH[mon()].g,b=/^\d{4}-\d\d-\d\d$/.test(S.born||'')?+S.born.slice(5,7)-1:-1;
+  return b<0||(b===6&&mon()===6)?t:S.theme==='auto'&&mon()===b?'¡Es el mes de mi cumpleaños!':mon()===6?TH[7].g:t};
 function renderTheme(){
   const t=TH[mon()],n=new Date();
   document.documentElement.style.setProperty('--thbg',t.bg);
   const th=THK[mon()];if(document.documentElement.dataset.th!==th){document.documentElement.dataset.th=th;deco(th)}
   $('thlab').textContent=MN[mon()][0].toUpperCase()+MN[mon()].slice(1)+' · '+t.n;
-  let cd='';
-  if(mon()===11&&n.getMonth()===11&&n.getDate()<25){const d=25-n.getDate();cd=d===1?'¡Mañana es Navidad!':'Faltan '+d+' días para Navidad'}
-  if(mon()===11&&n.getMonth()===11&&n.getDate()===25)cd='¡Hoy es Navidad!';
-  if(mon()===9&&n.getMonth()===9&&n.getDate()<31){const d=31-n.getDate();cd='Faltan '+d+' días para Halloween'}
-  if(mon()===8&&n.getMonth()===8&&n.getDate()<18){const d=18-n.getDate();cd='Faltan '+d+' días para el 18'}
-  $('thcd').textContent=cd;
-  $('thpill').innerHTML=cd?svg(t.d[0],'')+'<span>'+cd+'</span>':'';
   const r=[];for(let i=0;i<14;i++)r.push(svg(t.d[i%t.d.length],''));
   $('throw').innerHTML=r.join('');
 }
@@ -1754,7 +1766,7 @@ function render(){
   const w=new Date().getDay(),list=forDay(w,today),dn=done(),s=SEC[sec];
   const R=document.documentElement.style;
   R.setProperty('--sec',s.c);R.setProperty('--secink',s.ink);R.setProperty('--dc',DC[w]);
-  $('hola').innerHTML=esc('¡Hola, '+S.name+'!')+`<small>${esc(TH[mon()].g)}</small>`;
+  $('hola').innerHTML=esc('¡Hola, '+S.name+'!')+`<small>${esc(gMes())}</small>`;
   renderTheme();renderToday();
   const ok=list.filter(d=>dn.includes(d.id)).length;
   $('bar').style.width=(list.length?ok/list.length*100:0)+'%';
@@ -2123,7 +2135,7 @@ const hst=document.createElement('div');hst.className='hstar';hst.id='hstar';
 const mdh=document.createElement('div');mdh.className='mdh';const salHome=$('salir').parentNode,salNext=$('salir').nextSibling;
 function place(){
   const m=document.querySelector('main.wrap'),hw=document.querySelector('header .wrap'),td=document.querySelector('.today'),pg=document.querySelector('.prog'),top=document.querySelector('.top');
-  if(WIDE.matches){m.prepend(hero2);m.append(dcol);dcol.append($('fihoy'),td,pg,$('tabs'),mdh,$('grid'),$('salir'));top.append(hst);hero2.style.display='';document.querySelector('.h2c').style.display=''}
+  if(WIDE.matches){m.prepend(hero2);m.append(dcol);dcol.append($('fihoy'),$('cuhoy'),td,pg,$('tabs'),mdh,$('grid'),$('salir'));top.append(hst);hero2.style.display='';document.querySelector('.h2c').style.display=''}
   else{hw.append(td,pg);m.append($('tabs'),$('grid'));mdh.remove();(salNext&&salNext.parentNode===salHome?salHome.insertBefore($("salir"),salNext):salHome.append($("salir")));hero2.remove();dcol.remove();hst.remove();document.querySelector('.h2c').style.display='none'}
 }
 const POSE={sol:'k_sleepy',cama:'p_cleaning',bano:'p_cleaning',dientes:'p_cleaning',dientes2:'p_cleaning',panal:'p_cleaning',tina:'p_cleaning',nariz:'p_cleaning',cepillo_bebe:'p_cleaning',mamadera:'p_charging',papilla:'p_charging',cuchara:'p_charging',vaso:'p_charging',silla_comer:'p_charging',siesta:'p_sleeping',cuna:'p_sleeping',luz:'k_sleepy',bloques:'p_playing',pelota:'p_playing',musica:'p_playing',crayones:'p_playing',libro_carton:'p_thinking',plaza:'p_ready',jardin:'p_ready',silla_auto:'p_ready',abrazo:'k_veryhappy',pelo:'p_cleaning',manos:'p_cleaning',juguetes:'p_cleaning',ropa:'p_ready',zapatos:'p_ready',mochila:'p_ready',colegio:'p_ready',pijama:'k_sleepy',desayuno:'p_charging',almuerzo:'p_charging',cena:'p_charging',remedio:'p_charging',libro:'p_thinking',tarea:'p_thinking',numeros:'p_thinking',terapia:'p_wave',difer:'p_wave',tablet:'p_playing',dibujar:'p_playing',dormir:'p_sleeping'};
@@ -2526,7 +2538,7 @@ const medT=t=>{t=(t||'').trim().replace(/^tomar\s+/i,'');return t?'Tomar '+(/^[A
 const CPIC=['terapia','fono','ocupacional','psicologo','kinesiologia','psicopedagogia','neurologo','psiquiatra','musicoterapia','equinoterapia','hidroterapia','difer','medico','musica','pelota','libro','dibujar','plaza','colegio','casa'];
 const CPN={terapia:'Terapia',fono:'Fonoaudiología',ocupacional:'Terapia ocupacional',psicologo:'Psicología',kinesiologia:'Kinesiología',psicopedagogia:'Psicopedagogía',neurologo:'Neurólogo',psiquiatra:'Psiquiatra',musicoterapia:'Musicoterapia',equinoterapia:'Equinoterapia',hidroterapia:'Hidroterapia',difer:'Educación diferencial',medico:'Médico',musica:'Música',pelota:'Deporte',libro:'Biblioteca',dibujar:'Taller de arte',plaza:'Plaza',colegio:'Colegio',casa:'Visita'};
 let ob=null;
-function openOnb(first){if(!canAddP()){showWel();return}ob={first,st:0,name:'',img:null,kind:'nino',mode:'col',med:{on:null,list:[],nm:{t:'',hr:'',d:ALL.slice()}},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
+function openOnb(first){if(!canAddP()){showWel();return}ob={first,st:0,name:'',born:'',img:null,kind:'nino',mode:'col',med:{on:null,list:[],nm:{t:'',hr:'',d:ALL.slice()}},citas:[],nc:{t:'',d:[],hr:'',i:'terapia'}};$('ovOnb').classList.add('on');drawOnb()}
 const obSteps=()=>ob.kind==='bebe'?['nombre','tipo','citas','remedio','listo']:['nombre','tipo','modo','citas','remedio','listo'];
 function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');$('onbmsg').textContent='';
   $('onbdots').innerHTML=sts.map((x,i)=>`<i class="${i<=ob.st?'on':''}"></i>`).join('');
@@ -2534,7 +2546,7 @@ function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');
   $('onbnext').textContent=k==='listo'?'¡Empezar!':'Siguiente';
   let T='',B='';
   if(k==='nombre'){$('onbk').src=KI('p_wave');T=ob.first?'¡Bienvenidos a PictoPet!':'Agregar un niño o niña';
-    B=`<p>${ob.first?'Soy Kirbu y voy a acompañar sus rutinas. Primero, cuéntame quién va a jugar.':'Vamos a preparar su rutina en pocos pasos.'}</p><div class="f" style="gap:16px"><button type="button" class="onbph${ob.img?' has':''}" id="onbph" style="${ob.img?`background-image:url(${ob.img})`:''}">Foto</button><label class="f" style="flex:1;margin:0">Nombre <input id="onbn" maxlength="20" value="${esc(ob.name)}" placeholder="Nombre del niño o niña"></label></div><p class="hint2">La foto es opcional. También puede ser un dibujo.</p>`}
+    B=`<p>${ob.first?'Soy Kirbu y voy a acompañar sus rutinas. Primero, cuéntame quién va a jugar.':'Vamos a preparar su rutina en pocos pasos.'}</p><div class="f" style="gap:16px"><button type="button" class="onbph${ob.img?' has':''}" id="onbph" style="${ob.img?`background-image:url(${ob.img})`:''}">Foto</button><label class="f" style="flex:1;margin:0">Nombre <input id="onbn" maxlength="20" value="${esc(ob.name)}" placeholder="Nombre del niño o niña"></label></div><p class="hint2">La foto es opcional. También puede ser un dibujo.</p><label class="f">Fecha de nacimiento <input type="date" id="onbd" min="${dvAdd(today,-36525)}" max="${today}" value="${esc(ob.born)}" style="flex:0 1 190px"></label><p class="hint2" id="onbdt">${cuHint(ob.born)}</p>`}
   if(k==='tipo'){$('onbk').src=KI('k_curious');T='¿Qué tipo de rutina necesita '+nm+'?';
     B=`<div class="choice" id="onbc"><button data-v="nino" aria-pressed="${ob.kind==='nino'}">${svg('colegio','')}Niño o niña<small>Colegio, tareas, mochila</small></button><button data-v="bebe" aria-pressed="${ob.kind==='bebe'}">${svg('mamadera','')}Bebé<small>Mamadera, pañal, siesta, cuna</small></button></div>`}
   if(k==='modo'){$('onbk').src=KI('p_thinking');T='¿Qué toca ahora?';
@@ -2557,6 +2569,7 @@ function drawOnb(){const sts=obSteps(),k=sts[ob.st],nm=esc(ob.name||'tu peque');
   if(k==='listo'){$('onbk').src=KI('p_celebrate');T='¡Todo listo, '+nm+'!';
     B=`<p>Kirbu ya tiene la rutina de ${nm}${ob.kind==='bebe'?' (bebé)':''}${ob.citas.length?' con '+ob.citas.length+(ob.citas.length===1?' cita fija':' citas fijas'):''}${ob.med.on&&ob.med.list.length?(ob.citas.length?' y ':' con ')+ob.med.list.length+(ob.med.list.length===1?' medicamento':' medicamentos')+' a su hora':''}.</p><p>En la <b>Zona de padres</b> puedes cambiar tareas, horas y fotos, agregar tareas propias y guardar un respaldo.</p>`}
   $('onbt').innerHTML=T;$('onbb').innerHTML=B;
+  const bi=$('onbd');if(bi)bi.addEventListener('input',()=>{ob.born=bi.value;$('onbdt').textContent=cuHint(bi.value);$('onbmsg').textContent=''});
   const ni=$('onbn');if(ni){ni.addEventListener('input',()=>{ob.name=ni.value});if(!ob.name)setTimeout(()=>ni.focus(),50)}
 }
 $('onbb').addEventListener('click',e=>{const k=obSteps()[ob.st];
@@ -2578,14 +2591,15 @@ $('onbb').addEventListener('click',e=>{const k=obSteps()[ob.st];
 $('onbin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f||!ob)return;readPh(f,url=>{ob.img=url;drawOnb()})});
 $('onbback').addEventListener('click',()=>{if(ob.st===0){const f=ob.first;$('ovOnb').classList.remove('on');ob=null;if(f)showWel();return}ob.st--;drawOnb()});
 $('onbnext').addEventListener('click',()=>{const sts=obSteps(),k=sts[ob.st];
-  if(k==='nombre'){ob.name=($('onbn').value||'').trim();if(!ob.name){$('onbmsg').textContent='Escribe el nombre para seguir.';$('onbn').focus();return}}
+  if(k==='nombre'){ob.name=($('onbn').value||'').trim();if(!ob.name){$('onbmsg').textContent='Escribe el nombre para seguir.';$('onbn').focus();return}
+    const bm=$('onbd').validity.badInput?'Completa la fecha de nacimiento, o bórrala para seguir sin ella.':bornBad(ob.born=$('onbd').value);if(bm){$('onbmsg').textContent=bm;$('onbd').focus();return}}
   if(k==='citas'&&$('ocn')&&$('ocn').value.trim()&&!ob.citas.length){$('onbmsg').textContent='Toca "Agregar esta cita" para guardarla, o borra el nombre para seguir sin citas.';return}
   if(k==='remedio'){const md=ob.med;if(md.on===null){$('onbmsg').textContent='Elige Sí o No para seguir.';return}
     if(md.on&&$('omh')&&$('omh').value&&!md.list.some(c=>c.hr===$('omh').value)){$('onbmsg').textContent='Toca "Agregar este medicamento" para guardarlo, o borra la hora para seguir.';return}
     if(md.on&&!md.list.length){$('onbmsg').textContent='Anota la hora y toca "Agregar este medicamento", o elige "No toma".';return}}
   if(k!=='listo'){ob.st++;drawOnb();if(ob.st===sts.length-1)say('¡Todo listo!');return}
   // crear el perfil
-  const st={name:ob.name,kind:ob.kind==='bebe'?'bebe':'nino',mode:ob.mode,items:{},cust:[],edit:{}};
+  const st={name:ob.name,kind:ob.kind==='bebe'?'bebe':'nino',mode:ob.mode,items:{},cust:[],edit:{}};if(ob.born)st.born=ob.born;
   if(st.kind==='nino'){st.items.terapia={on:false,days:[3]};st.items.difer={on:false,days:[1]};st.items.remedio1={on:false,days:ALL.slice()};st.items.remedio2={on:false,days:ALL.slice()}}
   /* medicamentos: tarjeta propia con su hora, en el momento del día que corresponde, después de la comida de ese momento */
   const mids={m:[],t:[],n:[]};
@@ -2606,17 +2620,65 @@ if(PCUR.onb)showWel();
 const FIB=()=>[
 {id:'anonuevo',n:'Año Nuevo',i:'fuegos',f:'2026-12-31',r:1,on:1,hs:['12:00'],st:[
   {t:'Viene gente a la casa',i:'gente'},{t:'Cenamos todos juntos',i:'cena_familia'},{t:'Esperamos a las 12 de la noche',i:'doce'},{t:'Puede haber fuegos artificiales',i:'fuegos'},{t:'Busco mi protector de oídos',i:'protector'}]},
+{id:'pascua',v:'pascua',n:'Pascua',i:'conejo_pascua',r:1,on:1,hs:['09:00'],st:[
+  {t:'Viene el conejo de Pascua',i:'conejo_pascua'},{t:'Busco los huevitos',i:'huevitos'},{t:'Como un poco de chocolate',i:'dulces'},{t:'Comemos en familia',i:'cena_familia'}]},
+{id:'mama',v:'mama',n:'Día de la mamá',i:'dia_mama',r:1,on:1,hs:['10:00'],st:[
+  {t:'Hago un dibujo para mamá',i:'dibujar'},{t:'Le doy un abrazo',i:'abrazo'},{t:'Le entrego un regalo',i:'regalos'},{t:'Comemos en familia',i:'cena_familia'}]},
+{id:'papa',v:'papa',n:'Día del papá',i:'papa',r:1,on:1,hs:['10:00'],st:[
+  {t:'Hago un dibujo para papá',i:'dibujar'},{t:'Le doy un abrazo',i:'abrazo'},{t:'Le entrego un regalo',i:'regalos'},{t:'Comemos en familia',i:'cena_familia'}]},
+{id:'nino',v:'nino',n:'Día del niño',i:'globos',r:1,on:1,hs:['10:00'],st:[
+  {t:'Vamos a la plaza',i:'plaza'},{t:'Juego con lo que me gusta',i:'juguetes'},{t:'Puede haber un regalo',i:'regalos'}]},
+{id:'patrias',n:'Fiestas Patrias',i:'fiestas_patrias',f:'2026-09-18',r:1,on:1,hs:['12:00'],st:[
+  {t:'Hay banderas y mucha música',i:'fiestas_patrias'},{t:'La gente baila cueca',i:'bailar'},{t:'Comemos en familia',i:'cena_familia'},{t:'Encumbramos volantines',i:'encumbrar'},{t:'Si hay ruido, uso mi protector',i:'protector'}]},
+{id:'halloween',n:'Halloween',i:'halloween',f:'2026-10-31',r:1,on:1,hs:['12:00'],st:[
+  {t:'Veo gente disfrazada',i:'halloween'},{t:'Tocamos puertas',i:'puerta'},{t:'Pedimos dulces',i:'dulces'},{t:'Volvemos a la casa',i:'casa'}]},
 {id:'navidad',n:'Nochebuena',i:'regalos',f:'2026-12-24',r:1,on:1,hs:['12:00'],st:[
-  {t:'Viene gente a la casa',i:'gente'},{t:'Vamos a cenar',i:'cena_familia'},{t:'Esperamos al Viejito Pascuero',i:'viejito'},{t:'Abrimos los regalos',i:'regalos'}]}];
+  {t:'Viene gente a la casa',i:'gente'},{t:'Vamos a cenar',i:'cena_familia'},{t:'Esperamos al Viejito Pascuero',i:'viejito'},{t:'Abrimos los regalos',i:'regalos'}]},
+{id:'navidad25',n:'Navidad',i:'arbol_navidad',f:'2026-12-25',r:1,on:1,hs:['10:00'],st:[
+  {t:'Juego con mis regalos',i:'juguetes'},{t:'Almorzamos en familia',i:'cena_familia'},{t:'Descansamos en la casa',i:'casa'}]}];
+/* fiestas que cambian de fecha cada año en Chile: Pascua, mamá (2.º domingo de mayo), papá (3.º de junio) y niño (2.º de agosto) */
+const fvD=(y,m,n)=>dk(new Date(y,m,1+(7-new Date(y,m,1).getDay())%7+7*(n-1)));
+const FV={mama:y=>fvD(y,4,2),papa:y=>fvD(y,5,3),nino:y=>fvD(y,7,2),pascua:y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,q=h+l-7*((a+11*h+22*l)/451|0)+114;return dk(new Date(y,(q/31|0)-1,q%31+1))}};
+/* S.fiB: ids de fiestas de fábrica ya entregadas. Las nuevas se suman una vez, salvo que la familia ya tenga esa fiesta creada a mano */
+function fiSeed(){const L=FI(),had=S.fiB||['anonuevo','navidad'],B=FIB(),w=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  B.forEach(b=>{if(had.includes(b.id)||L.some(f=>f.id===b.id))return;
+    const o=L.find(f=>!f.cu&&fiNext(f)===fiNext(b)&&b.n.split(' ').some(x=>x.length>3&&w(f.n).includes(w(x))));if(!o)L.push(b)});
+  if(had.length!==B.length||!S.fiB){S.fiB=B.map(b=>b.id);save()}}
 const FI=()=>{if(!Array.isArray(S.fi))S.fi=FIB();if(!S.fv||typeof S.fv!=='object')S.fv={};return S.fi};
-const fiIs=(f,k)=>f.r?f.f.slice(5)===k.slice(5):f.f===k;
+/* cumpleaños: S.born es la fecha de nacimiento 'AAAA-MM-DD' y la fiesta marcada con cu:1 la sigue (f.f===S.born).
+   Al quitar la fecha, la fiesta se guarda en S.cuF para no perder los pasos editados. Nacidos un 29 de febrero: el 28 en años no bisiestos */
+const CUB=b=>({id:'cumple',cu:1,n:'Mi cumpleaños',i:'cumpleanos',f:b,r:1,on:1,hs:['09:00'],st:[
+  {t:'Adornamos con globos',i:'globos'},{t:'Vienen invitados',i:'gente'},{t:'Me cantan cumpleaños feliz',i:'cantar'},{t:'Soplo las velas de la torta',i:'cumpleanos'},{t:'Abro mis regalos',i:'regalos'}]});
+const cuOn=(b,y)=>{const m=b.slice(5);return y+'-'+(m==='02-29'&&new Date(y,1,29).getMonth()!==1?'02-28':m)};
+const cuNext=b=>{const y=Math.max(+today.slice(0,4),+b.slice(0,4)+1),k=cuOn(b,y);return k<today?cuOn(b,y+1):k};
+const cuAge=b=>cuNext(b).slice(0,4)-b.slice(0,4);
+const cuDays=b=>Math.round((dvD(cuNext(b))-dvD(today))/864e5);
+const cuY=b=>{const n=cuAge(b);return n===1?'1 año':n+' años'};
+const cuFalta=b=>{const n=cuDays(b);return !n?'es hoy':n===1?'falta 1 día':'faltan '+n+' días'};
+const bornBad=v=>!v?'':!/^\d{4}-\d\d-\d\d$/.test(v)||dk(dvD(v))!==v||v<dvAdd(today,-36525)?'Revisa la fecha de nacimiento.':v>today?'La fecha de nacimiento no puede ser en el futuro.':'';
+const cuHint=v=>!v?'La fecha es opcional. Sirve para la cuenta regresiva de su cumpleaños.':bornBad(v)||(cuDays(v)?'Va a cumplir '+cuY(v)+' el '+fechaTxt(cuNext(v)).toLowerCase()+': '+cuFalta(v)+'.':'¡Hoy cumple '+cuY(v)+'!')+(v.slice(5)==='02-29'?' Los años sin 29 de febrero se celebra el 28.':'');
+const cuGet=()=>FI().find(f=>f.cu);
+/* ¿es el mismo cumpleaños, creado a mano? Mismo día y dice "cumpleaños" solo o con el nombre del niño, no el de otra persona */
+const cuSame=(f,b)=>{if(f.cu||f.v||(f.r?f.f.slice(5)!==b.slice(5):f.f!==cuNext(b)))return false;
+  const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[],w=nz(f.n);
+  return w.some(x=>x.startsWith('cumple'))&&(w.includes(nz(S.name)[0])||w.every(x=>/^(cumple.*|mi|el|su|feliz)$/.test(x)))};
+function setBorn(v){const L=FI(),c=cuGet();let m='';
+  if(!v){delete S.born;if(c){S.cuF=c;S.fi=L.filter(x=>x!==c)}}
+  else{S.born=v;if(c)c.f=v;else{const o=L.find(f=>cuSame(f,v));
+    if(o){Object.assign(o,{cu:1,f:v,r:1});m=' Usamos la fiesta que ya tenías: '+o.n+'.'}else L.push(S.cuF?Object.assign(S.cuF,{f:v}):CUB(v))}delete S.cuF}
+  save();return m}
+const fiIs=(f,k)=>f.v?FV[f.v](+k.slice(0,4))===k:f.cu?+k.slice(0,4)>+f.f.slice(0,4)&&cuOn(f.f,+k.slice(0,4))===k:f.r?f.f.slice(5)===k.slice(5):f.f===k;
 /* próxima fecha; el 29 de febrero espera al siguiente año bisiesto */
-const fiNext=f=>{if(!f.r)return f.f;for(let y=+today.slice(0,4),j=0;j<9;j++,y++){const k=y+f.f.slice(4),a=k.split('-').map(Number);if(k>=today&&dk(new Date(a[0],a[1]-1,a[2]))===k)return k}return f.f};
+const fiNext=f=>{if(f.cu)return cuNext(f.f);if(f.v){const y=+today.slice(0,4),k=FV[f.v](y);return k<today?FV[f.v](y+1):k}if(!f.r)return f.f;for(let y=+today.slice(0,4),j=0;j<9;j++,y++){const k=y+f.f.slice(4),a=k.split('-').map(Number);if(k>=today&&dk(new Date(a[0],a[1]-1,a[2]))===k)return k}return f.f};
 const fiHM=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
 const fiSteps=f=>f.st.map(s=>s.t);
-const fiSay=f=>say('Hoy: '+f.n+'. Esto es lo que va a pasar. '+fiSteps(f).map((t,j)=>(j?(j===f.st.length-1?'Al final: ':'Después: '):'Primero: ')+t+'.').join(' '));
+const fiSay=f=>say((f.cu?fiFalta(f)+'. '+cuSub(f):fiFalta(f)+'.')+' Esto es lo que va a pasar. '+fiSteps(f).map((t,j)=>(j?(j===f.st.length-1?'Al final: ':'Después: '):'Primero: ')+t+'.').join(' '));
+const fiDays=f=>Math.round((dvD(fiNext(f))-dvD(today))/864e5);
+const fiPara=f=>f.cu?'mi cumpleaños':/^(d[ií]a|cumplea)/i.test(f.n)?'el '+f.n[0].toLowerCase()+f.n.slice(1):f.n;
+const fiFalta=f=>{const n=fiDays(f),p=fiPara(f);return n<1?(f.cu?'¡Hoy es mi cumpleaños!':'Hoy: '+f.n):n===1?(f.cu?'¡Mañana es mi cumpleaños!':'Mañana: '+f.n):'Faltan '+n+' días para '+p};
+const cuSub=f=>(cuDays(f.f)?'Voy a cumplir ':'Cumplo ')+cuY(f.f)+'.';
 let fiCur=null,fiPre=0;
-function fiShow(f,pre){fiCur=f;fiPre=pre;$('fivk').src=KI('k_happy');$('fivt').textContent=(pre?'':'Hoy: ')+f.n;
+function fiShow(f,pre){fiCur=f;fiPre=pre;$('fivk').src=KI('k_happy');$('fivt').textContent=pre<0||!pre||f.cu?fiFalta(f):f.n;$('fivs').textContent=(f.cu?cuSub(f)+' ':'')+'Esto es lo que va a pasar:';
   $('fisteps').innerHTML=f.st.map((s,j)=>`<li><button type="button" data-j="${j}"><i>${j+1}</i>${svg(s.img||s.i,'')}<span>${esc(s.t)}</span></button></li>`).join('');
   $('ovFi').classList.add('on');$('ovFi').firstElementChild.scrollTop=0;fiSay(f)}
 /* da por avisadas las horas que ya pasaron, para no repetir la misma fiesta dos veces seguidas */
@@ -2627,10 +2689,21 @@ $('fivok').addEventListener('click',fiClose);
 $('fivsay').addEventListener('click',()=>{if(fiCur)fiSay(fiCur)});
 /* fiestas de hoy cuya hora de aviso ya llegó */
 const fiDue=()=>{const k=dk(new Date()),h=fiHM();return FI().filter(f=>f.on&&fiIs(f,k)&&f.hs.some(x=>x<=h))};
-function fiBanner(){const f=fiDue(),b=$('fihoy');b.hidden=!f.length;
+/* arriba va siempre el próximo evento. El cumpleaños tiene además su tarjeta mientras no sea el próximo, así no lo tapa otra fiesta */
+const fiProx=()=>PCUR.onb?null:FI().filter(f=>f.on&&fiNext(f)>=today).sort((a,b)=>fiNext(a).localeCompare(fiNext(b))||(a.cu||0)-(b.cu||0))[0]||null;
+function cuCard(){const x=fiProx(),t=$('thpill'),th=x?fiFalta(x)+x.i+x.f:'';
+  if(t._h!==th){t._h=th;t.dataset.k=!x?'':x.cu?'cu':/^navidad/.test(x.id)?'navidad':'f';t.innerHTML=x?svg(x.i,'')+`<span>${esc(fiFalta(x))}</span>`:'';$('thcd').textContent=x?fiFalta(x):''}
+  const f=cuGet(),b=$('cuhoy');b.hidden=!f||!f.on||!!PCUR.onb||(f===x&&fiDays(f)>0);if(b.hidden)return;
+  const h=fiFalta(f)+f.f+f.i;if(b._h===h)return;b._h=h;
+  b.innerHTML=svg(f.i,'')+`<span>${fiFalta(f)}<small>${cuSub(f)} Ver qué va a pasar</small></span>`}
+/* pre: 0 el mismo día · 1 vista previa de los padres · -1 el niño mira un evento que todavía no llega */
+const fiPeek=f=>{if(f)fiShow(f,fiDays(f)>0?-1:0)};
+$('thpill').addEventListener('click',()=>fiPeek(fiProx()));
+$('cuhoy').addEventListener('click',()=>fiPeek(cuGet()));
+function fiBanner(){cuCard();const f=fiDue().filter(x=>!x.cu),b=$('fihoy');b.hidden=!f.length;
   const h=f.map(x=>x.id+x.n+x.i).join();if(b._h===h)return;b._h=h;
   b.innerHTML=f.length?svg(f[0].i,'')+`<span>Hoy: ${esc(f.map(x=>x.n).join(' y '))}<small>Ver qué va a pasar</small></span>`:''}
-$('fihoy').addEventListener('click',()=>{const f=fiDue();if(f.length)fiShow(f[0])});
+$('fihoy').addEventListener('click',()=>{const f=fiDue().filter(x=>!x.cu);if(f.length)fiShow(f[0])});
 function fiCheck(){
   if(PCUR.onb)return;fiBanner();
   if(document.hidden||document.querySelector('.ov.on')||document.body.dataset.view==='padres')return;
@@ -2638,6 +2711,7 @@ function fiCheck(){
   for(const f of fiDue()){if(f.hs.every(x=>x>h||seen.includes(f.id+'@'+x)))continue;
     fiSeen(f);chime();fiShow(f);return}
 }
+if(S.born&&bornBad(S.born))delete S.born;if(S.born&&(cuGet()||{}).f!==S.born)setBorn(S.born);fiSeed();
 Object.keys((FI(),S.fv)).forEach(k=>{if(k<today)delete S.fv[k]});
 setInterval(fiCheck,10000);document.addEventListener('visibilitychange',()=>setTimeout(fiCheck,300));
 $('ovWel').addEventListener('click',()=>setTimeout(fiCheck,900));$('pout').addEventListener('click',()=>setTimeout(fiCheck,900));
@@ -2648,9 +2722,9 @@ const fiIcs=f=>{
   const fold=l=>{let o='',c=0;for(const ch of l){const w=n.encode(ch).length;if(c+w>73){o+='\r\n ';c=1}o+=ch;c+=w}return o};
   const st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),d=fiNext(f).replace(/-/g,'');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PictoPet//Fiestas//ES','CALSCALE:GREGORIAN'];
-  f.hs.forEach((h,j)=>L.push('BEGIN:VEVENT','UID:'+PCUR.id+'-'+f.id+'-'+j+'@pictopet','DTSTAMP:'+st,'DTSTART:'+d+'T'+h.replace(':','')+'00','DURATION:PT15M',...(f.r?['RRULE:FREQ=YEARLY']:[]),
-    'SUMMARY:'+q('PictoPet: anticipar '+f.n),'DESCRIPTION:'+q('Abre PictoPet y muestra los pictogramas:\n'+f.st.map((s,i)=>(i+1)+'. '+s.t).join('\n')),
-    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q('Anticipar '+f.n+' con PictoPet'),'TRIGGER:PT0M','END:VALARM','END:VEVENT'));
+  f.hs.forEach((h,j)=>L.push('BEGIN:VEVENT','UID:'+PCUR.id+'-'+f.id+'-'+j+'@pictopet','DTSTAMP:'+st,'DTSTART:'+d+'T'+h.replace(':','')+'00','DURATION:PT15M',...(f.r&&f.v!=='pascua'?['RRULE:FREQ=YEARLY'+(f.v?';BYMONTH='+{mama:'5;BYDAY=2SU',papa:'6;BYDAY=3SU',nino:'8;BYDAY=2SU'}[f.v]:f.cu&&f.f.slice(5)==='02-29'?';BYMONTH=2;BYMONTHDAY=-1':'')]:[]),
+    'SUMMARY:'+q('PictoPet: '+(f.cu?'cumpleaños de '+S.name:'anticipar '+f.n)),'DESCRIPTION:'+q('Abre PictoPet y muestra los pictogramas:\n'+f.st.map((s,i)=>(i+1)+'. '+s.t).join('\n')),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(f.cu?'Cumpleaños de '+S.name:'Anticipar '+f.n+' con PictoPet'),'TRIGGER:PT0M','END:VALARM','END:VEVENT'));
   return L.concat('END:VCALENDAR').map(fold).join('\r\n')+'\r\n'};
 function fiCal(f){
   const t=fiIcs(f),a=document.createElement('a'),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let u=null;
@@ -2658,17 +2732,24 @@ function fiCal(f){
   if(ios){a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t);a.target='_self'}
   else{u=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.href=u;a.download='PictoPet-'+f.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-')+'.ics'}
   document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();if(u)URL.revokeObjectURL(u)},4000);
-  $('fist').textContent=(ios?'Toca "Agregar" en la ventana del Calendario. Si no se abre, crea':'Abre el archivo descargado para agregarlo. Si no funciona, crea')+' el aviso a mano: '+fechaTxt(fiNext(f))+' a las '+f.hs.join(' y ')+'.';
+  $('fist').textContent=(ios?'Toca "Agregar" en la ventana del Calendario. Si no se abre, crea':'Abre el archivo descargado para agregarlo. Si no funciona, crea')+' el aviso a mano: '+fechaTxt(fiNext(f))+' a las '+f.hs.join(' y ')+'.'+(f.v==='pascua'?' La Pascua cambia de fecha: agrégala de nuevo el próximo año.':'');
 }
 
 /* lista y editor en Zona de padres */
-function drawFi(){
-  $('filist').innerHTML=FI().slice().sort((a,b)=>fiNext(a).localeCompare(fiNext(b))).map(f=>{const past=fiNext(f)<today;return `<div class="row">${svg(f.i,'')}<span class="nm">${esc(f.n)}<small>${past?'Ya pasó: ':''}${fechaTxt(fiNext(f))} · ${f.hs.join(' y ')}</small></span><button class="sw" type="button" data-fo="${f.id}" aria-pressed="${!!f.on}" aria-label="Avisar ${esc(f.n)}"></button><span class="fib"><button class="btn2" type="button" data-fe="${f.id}">Editar</button><button class="btn2" type="button" data-fp="${f.id}">Ver</button>${past?'':`<button class="btn2" type="button" data-fc="${f.id}">Avisar en el Calendario</button>`}</span></div>`}).join('')||'<p class="hint2">No hay fiestas. Agrega la primera.</p>'}
+function drawNac(){$('nac').max=$('cuaskd').max=today;$('nac').min=$('cuaskd').min=dvAdd(today,-36525);$('nac').value=S.born||'';$('nacok').hidden=true;$('nact').textContent=cuHint(S.born);
+  $('cuask').hidden=!!S.born||!!PCUR.onb;$('cuaski').innerHTML=svg('cumpleanos','');$('cuaskt').textContent='¿Cuándo nació '+S.name+'?'}
+$('nac').addEventListener('input',()=>{$('nacok').hidden=$('nac').value===(S.born||'')&&!$('nac').validity.badInput;$('nact').textContent=cuHint($('nac').value)});
+$('nacok').addEventListener('click',()=>{const v=$('nac').value,m=$('nac').validity.badInput?'Completa la fecha de nacimiento.':bornBad(v);if(m){$('nact').textContent=m;return}
+  const x=setBorn(v);drawFi();fiBanner();render();$('nact').textContent=v?'Guardado. '+cuHint(v)+x:'Se quitó la fecha y la cuenta regresiva.'});
+$('cuaskok').addEventListener('click',()=>{const v=$('cuaskd').value,m=!v?'Elige la fecha de nacimiento.':bornBad(v);$('cuaskm').textContent=m;if(m)return;
+  const x=setBorn(v);$('cuaskd').value='';drawFi();fiBanner();render();$('fist').textContent='Guardado. '+cuHint(v)+x});
+function drawFi(){drawNac();
+  $('filist').innerHTML=FI().slice().sort((a,b)=>fiNext(a).localeCompare(fiNext(b))).map(f=>{const past=fiNext(f)<today;return `<div class="row">${svg(f.i,'')}<span class="nm">${esc(f.n)}<small>${f.cu?'Cumple '+cuY(f.f)+', '+cuFalta(f.f)+' · ':past?'Ya pasó: ':['Hoy','Falta 1 día'][fiDays(f)]||'Faltan '+fiDays(f)+' días'}${past||f.cu?'':' · '}${fechaTxt(fiNext(f))} · ${f.hs.join(' y ')}</small></span><button class="sw" type="button" data-fo="${f.id}" aria-pressed="${!!f.on}" aria-label="Avisar ${esc(f.n)}"></button><span class="fib"><button class="btn2" type="button" data-fe="${f.id}">Editar</button><button class="btn2" type="button" data-fp="${f.id}">Ver</button>${past?'':`<button class="btn2" type="button" data-fc="${f.id}">Avisar en el Calendario</button>`}</span></div>`}).join('')||'<p class="hint2">No hay fiestas. Agrega la primera.</p>'}
 $('filist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=FI().find(x=>x.id===(d.fo||d.fe||d.fp||d.fc));if(!f)return;
   if(d.fo){f.on=f.on?0:1;save();drawFi();fiBanner()}else if(d.fe)feOpen(f);else if(d.fp)fiShow(f,1);else fiCal(f)});
 $('rpad').addEventListener('click',()=>{$('fist').textContent='';drawFi()});
 let fe=null,feP=-1;
-const feRead=()=>{fe.n=$('fen').value.trim();fe.f=$('fed').value;fe.hs=[...$('fehs').querySelectorAll('input')].map(x=>x.value);$('fesl').querySelectorAll('input').forEach((x,j)=>{fe.st[j].t=x.value.trim()})};
+const feRead=()=>{fe.n=$('fen').value.trim();if(!fe.v)fe.f=$('fed').value;fe.hs=[...$('fehs').querySelectorAll('input')].map(x=>x.value);$('fesl').querySelectorAll('input').forEach((x,j)=>{fe.st[j].t=x.value.trim()})};
 function feDraw(){
   [...$('fer').children].forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.r===!!fe.r));
   $('fehs').innerHTML=fe.hs.map((h,j)=>`<span><input type="time" value="${esc(h)}" aria-label="Hora de aviso ${j+1}">${fe.hs.length>1?`<button class="fex" type="button" data-hx="${j}" aria-label="Quitar hora">✕</button>`:''}</span>`).join('')+(fe.hs.length<4?'<button class="btn2" type="button" data-ha="1">+ Otra hora</button>':'');
@@ -2677,8 +2758,8 @@ function feDraw(){
 }
 function feOpen(f){
   fe=f?JSON.parse(JSON.stringify(f)):{id:null,n:'',i:'estrella',f:'',r:1,on:1,hs:['12:00'],st:[{t:'Viene gente a la casa',i:'gente'}]};feP=-1;
-  $('fet').textContent=f?'Editar: '+f.n:'Nueva fiesta';$('fen').value=fe.n;$('fed').value=f?fiNext(fe):'';$('femsg').textContent='';
-  const d=$('fedel'),base=f&&FIB().some(x=>x.id===f.id);d.style.display=f?'':'none';delete d.dataset.c;d.textContent=base?'Volver a la original':'Borrar fiesta';
+  $('fet').textContent=f?'Editar: '+f.n:'Nueva fiesta';$('fen').value=fe.n;$('fed').value=f?(fe.cu?fe.f:fiNext(fe)):'';$('fedl').textContent=fe.cu?'Fecha de nacimiento':'Fecha';$('ferow').hidden=!!(fe.cu||fe.v);$('fed').parentNode.hidden=!!fe.v;$('fevn').hidden=!fe.v;$('fevn').textContent=fe.v?'Cae el '+fechaTxt(fiNext(fe)).toLowerCase()+'. La fecha se ajusta sola cada año.':'';$('femsg').textContent='';
+  const d=$('fedel'),base=f&&(f.cu||FIB().some(x=>x.id===f.id));d.style.display=f?'':'none';delete d.dataset.c;d.textContent=base?'Volver a la original':'Borrar fiesta';
   feDraw();$('ovFe').classList.add('on');$('ovFe').firstElementChild.scrollTop=0}
 const feClose=()=>{$('ovFe').classList.remove('on');fe=null};
 $('fer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!fe)return;feRead();fe.r=+b.dataset.r;feDraw()});
@@ -2692,16 +2773,16 @@ $('fesl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   else if(d.ph){$('fein').click();return}
   feDraw()});
 $('fein').addEventListener('change',e=>{const f=e.target.files[0],j=feP;e.target.value='';if(!f||!fe||j<0)return;readPh(f,url=>{if(!fe||!fe.st[j])return;feRead();fe.st[j].img=url;feP=-1;feDraw()},false)});
-const feBad=()=>{feRead();return !fe.n?'Escribe el nombre de la fiesta.':!fe.f?'Elige la fecha.':!fe.r&&fe.f<today?'Esa fecha ya pasó.':fe.hs.some(h=>!h)?'Elige la hora del aviso.':!fe.st.length?'Agrega al menos un paso.':fe.st.some(s=>!s.t)?'Escribe qué va a pasar en cada paso.':''};
+const feBad=()=>{feRead();return !fe.n?'Escribe el nombre de la fiesta.':!fe.v&&!fe.f?'Elige la fecha.':fe.cu&&bornBad(fe.f)?bornBad(fe.f):S.born&&cuSame(fe,S.born)?'Ese cumpleaños ya está en la lista de fiestas.':!fe.r&&fe.f<today?'Esa fecha ya pasó.':fe.hs.some(h=>!h)?'Elige la hora del aviso.':!fe.st.length?'Agrega al menos un paso.':fe.st.some(s=>!s.t)?'Escribe qué va a pasar en cada paso.':''};
 $('fev').addEventListener('click',()=>{if(!fe)return;const m=feBad();$('femsg').textContent=m;if(!m)fiShow(JSON.parse(JSON.stringify(fe)),1)});
 $('fex').addEventListener('click',feClose);$('fiadd').addEventListener('click',()=>feOpen(null));
 $('feok').addEventListener('click',()=>{if(!fe)return;const m=feBad();$('femsg').textContent=m;if(m)return;
   fe.hs=[...new Set(fe.hs)].sort();const L=FI(),j=L.findIndex(x=>x.id===fe.id);
-  if(j<0){fe.id='f'+Date.now().toString(36);const s=fe.st.find(x=>!x.img);fe.i=s?s.i:'estrella';L.push(fe)}else L[j]=fe;
+  if(j<0){fe.id='f'+Date.now().toString(36);const s=fe.st.find(x=>!x.img);fe.i=s?s.i:'estrella';L.push(fe)}else L[j]=fe;if(fe.cu)S.born=fe.f;
   save();fiSeen(fe);$('fist').textContent='Guardado: '+fe.n+'.';feClose();drawFi();fiBanner()});
 $('fedel').addEventListener('click',e=>{if(!fe)return;const b=e.currentTarget;if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez';return}
-  const o=FIB().find(x=>x.id===fe.id),j=FI().findIndex(x=>x.id===fe.id);if(o)S.fi[j]=o;else S.fi.splice(j,1);save();$('fist').textContent=o?'Volvió a la original: '+o.n+'.':'Fiesta borrada.';feClose();drawFi();fiBanner()});
-drawFi();setTimeout(fiCheck,900);
+  const o=fe.cu?Object.assign(CUB(S.born),{id:fe.id}):FIB().find(x=>x.id===fe.id),j=FI().findIndex(x=>x.id===fe.id);if(o)S.fi[j]=o;else S.fi.splice(j,1);save();$('fist').textContent=o?'Volvió a la original: '+o.n+'.':'Fiesta borrada.';feClose();drawFi();fiBanner()});
+drawFi();cuCard();setTimeout(fiCheck,900);
 
 /* ===== Informe de los últimos 30 días =====
    Todo se calcula y se dibuja en este equipo: no se manda nada a ningún servicio.
