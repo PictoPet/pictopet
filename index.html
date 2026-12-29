@@ -2187,5 +2187,37 @@ setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{tick()
 render();
 }
 </script>
+<style>
+/* Pantalla fija y adaptable: la app no se arrastra hacia los lados, no rebota y no se amplía.
+   Solo hay scroll vertical cuando el contenido no cabe. */
+html{overflow-x:hidden;overscroll-behavior:none}
+html,body{touch-action:pan-y;overscroll-behavior:none}
+body{-webkit-touch-callout:none}
+img,svg{-webkit-user-drag:none}
+input[type=range],.cropbox{touch-action:none}
+.ov,.set,.out,.tkgrid,.rail{overscroll-behavior:contain}
+html:has(.ov.on),html:has(.ov.on) body{overflow:hidden}
+/* Tablet en vertical: "Voy a salir" se apila como en el celular para que las tarjetas no queden angostas */
+@media (min-width:760px) and (orientation:portrait){
+  #ovOut .out{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:18px!important;overflow:auto}
+  #ovOut .oL{display:grid!important;grid-template-columns:170px minmax(0,1fr);grid-template-areas:"b b" "k t" "k s" "k l";column-gap:22px;row-gap:4px;text-align:left!important;align-items:center;padding:18px 22px!important}
+  #ovOut .oL .oback{grid-area:b;justify-self:start}
+  #ovOut .oL .kbp{grid-area:k;width:170px!important;margin:0!important}
+  #ovOut .oL h2{grid-area:t;margin:0!important}
+  #ovOut .oL .sub2{grid-area:s}
+  #ovOut .oL .olisten{grid-area:l;justify-self:start;margin:6px 0 0!important}
+}
+/* En vertical, la bienvenida queda centrada */
+@media (orientation:portrait){
+  .wr{align-items:center;text-align:center}
+  .profs{justify-content:center}
+  .wadult{align-self:center}
+}
+/* Celular: el campo del nombre no se sale de la tarjeta */
+@media (max-width:759px){
+  #ovOnb .onbbody .f{flex-wrap:wrap}
+  #onbn{flex:1 1 150px;width:100%}
+}
+</style>
 </body>
 </html>
